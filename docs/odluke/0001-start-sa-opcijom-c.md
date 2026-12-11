@@ -8,6 +8,9 @@ Prvo ogledalo je lično, budžet treba da bude mali, a kasnije možda prodaja. P
 ## Odluka
 Krećemo od C: Elecrow CrowPanel Advance 7" ESP32-P4 + LD2410C + SHT31 + BH1750 + pirolitičko staklo 5 mm.
 
+## Dopuna
+Ploča je kasnije promijenjena u CrowPanel Advance 10.1" ESP32-P4, a staklo u 50×70 cm (ADR 0006). Platforma (ESP32-P4, bez Linuxa) ostaje ista, pa ostatak ove odluke važi.
+
 ## Posljedice
 - Firmware je ESP-IDF/C, bez Linuxa. MagicMirror otpada za C.
 - Staklo, senzori i config format biraju se tako da se prenesu na B.

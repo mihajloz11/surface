@@ -1,9 +1,9 @@
 # Konfiguracije A / B / C
 
-| | A. Brzi prototip | B. Proizvod v1 | **C. Kompaktno (izabrano za start)** |
+| | A. Brzi prototip | B. Proizvod v1 | **C. ESP32-P4 (izabrano za start)** |
 |---|---|---|---|
-| Ogledalo | obično staklo + ogledalska folija | pirolitičko 5 mm | pirolitičko 5 mm, ~30×40 cm |
-| Ekran | polovni monitor | 24" IPS 1080p, ≥250 nita | 7" MIPI DSI u kompletu |
+| Ogledalo | obično staklo + ogledalska folija | pirolitičko 5 mm | pirolitičko 5 mm, 50×70 cm |
+| Ekran | polovni monitor | 24" IPS 1080p, ≥250 nita | 10.1" 1024×600 MIPI DSI u kompletu |
 | Kontroler | Pi 5 1GB / Pi 4 | Raspberry Pi 5 2GB | ESP32-P4 (CrowPanel) |
 | Senzori | LD2410 | LD2410 + BH1750 + BME280 | LD2410C + SHT31 + BH1750 |
 | Softver | Linux + browser | Linux + browser kiosk | ESP-IDF + LVGL, bez Linuxa |

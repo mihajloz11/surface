@@ -18,7 +18,7 @@ firmware/esp32-p4/
   partitions.csv          nvs, otadata, ota_0, ota_1, storage (LittleFS)
   main/                   app_main: init redoslijed, ništa logike
   components/
-    bsp_crowpanel_p4/     ekran EK79007, backlight PWM GPIO31, pinovi
+    bsp_crowpanel_p4/     ekran, backlight PWM, pinovi (EK79007 i GPIO31 su iz 7" wiki-ja, za 10.1" provjeriti)
     mirror_config/
     mirror_state/
     sensors/              ld2410c, sht31, bh1750
