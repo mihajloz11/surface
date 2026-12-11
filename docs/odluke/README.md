@@ -10,5 +10,6 @@ Kratki zapisi: kontekst, odluka, posljedice. Kad se odluka promijeni, ne briše 
 | [0004](0004-mmwave-za-prisustvo.md) | mmWave LD2410C umjesto PIR-a | prihvaćeno |
 | [0005](0005-izvori-podataka.md) | Prognoza MET Norway, kalendar preko ICS linka | prijedlog |
 | [0006](0006-10-inch-p4-i-pirolitičko-staklo.md) | 10.1" CrowPanel P4 i pirolitičko staklo 50×70 | prihvaćeno |
+| [0007](0007-jeftina-linija-s3-7.md) | Osnovna (prodajna) linija: ESP32-S3 7" (8048S070), 10.1" P4 kao premium | prijedlog |
 
 "Prijedlog" znači da čeka tvoje da/ne.

@@ -1,5 +1,7 @@
 # Hardver
 
+> **Novo (11.12. uveče):** cilj je najniža cijena po komadu za prodaju. Prijedlog je da osnovna linija bude **ESP32-S3 7" (Guition ESP32-8048S070, ~25–40 €)**, a 10.1" P4 ostaje za premium/veća ogledala. Vidi [jeftina-linija.md](jeftina-linija.md) i [ADR 0007](../odluke/0007-jeftina-linija-s3-7.md).
+
 **Izabrano (11.12.2026):** ogledalo 50×70 cm za sobu, **pirolitičko polupropusno staklo**, ekran u zoni iza stakla preko **Elecrow CrowPanel Advance 10.1" ESP32-P4**, drveni ram radi stolar i u njemu je elektronika. Odluka: [ADR 0006](../odluke/0006-10-inch-p4-i-pirolitičko-staklo.md).
 
 Vizuelno poređenje varijanti sa pravim fotkama: [stranica sa varijantama](https://claude.ai/artifact/F437SXiiUwhy7mNwgqTMeg). Optika: [staklo-i-ekran.md](staklo-i-ekran.md). Upit za staklo: [upit-staklorezac.md](upit-staklorezac.md). **Kompletan BOM sa sitnicama, carinom i poređenjem prodavaca: [bom.md](bom.md).**
