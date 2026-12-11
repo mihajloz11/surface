@@ -34,6 +34,19 @@ Rezerve ako CrowPanel nije dostupan: Waveshare ESP32-P4-WIFI6 7" (~$80–90) ili
 - Wi-Fi ide preko ESP32-C6 koprocesora (`esp_hosted` / `esp_wifi_remote`). U Elecrow lekciji za ekran to nije pokriveno, treba provjeriti u Wi-Fi lekciji.
 - Izvor: [Elecrow P4 IDF 07 Turn on the Screen](https://www.elecrow.com/wiki/P4_IDF_07_Turn_on_the_Screen.html), [kurs PDF](https://www.elecrow.com/download/product/DHE04107D/Advance_HMI_P4_7inch_Course_V1.1.pdf)
 
+## Razmatra se: ESP32-S3 umjesto P4 (zbog budžeta)
+
+Hardver nit predlaže **Elecrow CrowPanel Advance 7.0 ESP32-S3** ($36.90): ESP32-S3-WROOM-1-N16R8 (16MB flash, 8MB PSRAM), IPS 800×480 RGB panel, ~400 nita, ugrađen mikrofon, UART0/UART1/I²C konektori. Nije još odlučeno.
+
+Šta to mijenja u firmware-u:
+- Arhitektura ostaje ista (ESP-IDF + LVGL), mijenja se samo BSP (`bsp_crowpanel_s3`).
+- Nema HW JPEG dekodera: Spotify omot skidati u malom formatu (64–300 px).
+- RGB panel + Wi-Fi/TLS u PSRAM-u traži bounce buffer, inače slika "drifta".
+- Manja rezolucija (800×480) znači gušći raspored widgeta.
+- Wi-Fi je na samom čipu, nema C6 koprocesora (jednostavnije).
+
+Senzori se mogu dizati odmah na postojećim ESP32 / ESP32-S3 devkitovima dok panel ne stigne.
+
 ## Otvoreno
 
 - [ ] Cijena pirolitičkog stakla 5 mm za 30×40 i 60×90 cm (Srbija)
