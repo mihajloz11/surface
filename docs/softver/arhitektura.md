@@ -3,7 +3,7 @@
 ```
             ┌──────────────── ESP32-P4 (FreeRTOS, ESP-IDF 5.5.x) ────────────────┐
  LD2410C ──UART──► presence_task ─┐                                               │
- SHT31  ──I²C───► env_task ───────┤        ┌──────────► ui (LVGL) ──► MIPI DSI ──► 7" ekran
+ SHT31  ──I²C───► env_task ───────┤        ┌──────────► ui (LVGL) ──► MIPI DSI ──► 10.1" ekran
  BH1750 ──I²C───► env_task ───────┼──► state store ───┤                             │
                                   │   (event bus)     ├──────────► backlight (PWM GPIO31)
  SNTP / MET Norway / ICS ─► net_fetch_task ┘          ├──────────► mqtt client (opciono)

@@ -6,7 +6,7 @@ Pametno ogledalo: polupropusno staklo, iza njega ekran. Prvo ogledalo pravim za 
 
 | Oblast | Stanje |
 |---|---|
-| Hardver | Izabrana **opcija C** (kompaktno, 7" ESP32-P4). Opcija B (24" + Raspberry Pi 5) dolazi kasnije. Čeka se cijena stakla. |
+| Hardver | Izabrano: **CrowPanel Advance 10.1" ESP32-P4** + pirolitičko staklo 50×70 cm (vidi ADR 0006). Opcija B (24" + Raspberry Pi 5) dolazi kasnije. Čeka se cijena stakla. |
 | Softver | Plan i struktura repoa. Nema još firmware koda. |
 | Biznis | Namjerno odloženo dok prvo ogledalo ne radi. |
 
