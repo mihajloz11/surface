@@ -1,29 +1,34 @@
 # Hardver
 
-Izabrana konfiguracija: **C, kompaktno ogledalo**. Dijelovi su birani tako da senzori, staklo (isti materijal) i način povezivanja pređu na opciju B bez bacanja.
+**Izabrano (11.12.2026):** ogledalo 50×70 cm za sobu, **pirolitičko polupropusno staklo**, ekran u zoni iza stakla preko **Elecrow CrowPanel Advance 10.1" ESP32-P4**, drveni ram radi stolar i u njemu je elektronika. Odluka: [ADR 0006](../odluke/0006-10-inch-p4-i-pirolitičko-staklo.md).
 
-Poređenje svih opcija: [konfiguracije.md](konfiguracije.md). Optika i zašto UI mora biti crn: [staklo-i-ekran.md](staklo-i-ekran.md).
+Vizuelno poređenje varijanti sa pravim fotkama: [stranica sa varijantama](https://claude.ai/artifact/F437SXiiUwhy7mNwgqTMeg). Optika: [staklo-i-ekran.md](staklo-i-ekran.md). Upit za staklo: [upit-staklorezac.md](upit-staklorezac.md).
 
-## Spisak za kupovinu (opcija C)
+## Spisak za naručivanje
 
-| Dio | Izbor | Interfejs | Cijena okvirno |
+| Dio | Izbor | Gdje | Cijena okvirno |
 |---|---|---|---|
-| Kontroler + ekran | Elecrow CrowPanel Advance 7" ESP32-P4 (1024×600, IPS, ~400 nita, Wi-Fi 6 preko ESP32-C6) | MIPI DSI interno | $45.90 + dostava/PDV, ~55–65 € |
-| Prisustvo | HLK-LD2410C mmWave | UART | 3–5 € |
-| Temperatura / vlaga | SHT31 | I²C | 3–5 € |
-| Svjetlina sobe | BH1750 | I²C | ~2 € |
-| Staklo | pirolitičko polupropusno 5 mm, ~30×40 cm | | **upit kod staklorezca** |
-| Zatamnjenje poleđine | mat crna folija ili boja, osim prozora za ekran | | ~5 € |
-| Napajanje | 5 V / 2 A USB-C | | 5–8 € |
-| Okvir | drvo ili 3D print | | 10–20 € |
+| Kontroler + ekran | CrowPanel Advance 10.1" ESP32-P4, 1024×600 IPS, 400 nita, Wi-Fi 6 (C6) | [Elecrow](https://www.elecrow.com/crowpanel-advanced-10-1inch-esp32-p4-hmi-ai-display-1024x600-ips-touch-screen-wifi-6.html) | $53.90–60.45 + dostava/PDV, ~65–75 € |
+| Prisustvo | HLK-LD2410C mmWave (UART) | AliExpress ili [TME RS](https://www.tme.eu/rs/en/katalog/sensor-modules_113690/) | 3–5 € |
+| Temperatura / vlaga | SHT31 modul (I²C) | AliExpress / TME | 3–5 € |
+| Svjetlina sobe | BH1750 modul (I²C) | AliExpress / TME | ~2 € |
+| Kablovi | Crowtail/HY2.0-4P kablovi za UART i I²C portove ploče | Elecrow (dodatak uz ploču) | ~3 € |
+| Napajanje | 5 V / 2 A USB-C, kvalitetan | lokalno | 5–8 € |
+| Staklo | pirolitičko polupropusno 5 mm, 50×70, brušene ivice | staklorezac, vidi [upit](upit-staklorezac.md) | **čeka ponudu** |
+| Zatamnjenje | mat crna folija ili boja na poleđini, osim prozora ekrana | lokalno | ~5 € |
+| Ram | drvo, falc ≥35 mm, skidiva zadnja ploča | stolar | posebno |
 
-**Ukupno ~90–120 €.** Cijena stakla je procjena, nije provjerena.
+**Bez stakla i rama ~85–100 €.** Sa staklom vjerovatno 120–150 €, što je na gornjoj granici budžeta. Staklo je jedina nepoznata stavka.
 
-**Budžet:** gornja granica za prvi prototip 150 €, cilj do 100 €. Raspberry Pi (B) zato ne ulazi u prvi prototip.
+## Za stolara
 
-**Staklo sa ramom:** ako je gotovo polupropusno ogledalo sa okvirom jeftinije od stakla + posebnog okvira, uzima se gotovo. Uslov: da se poleđina može otvoriti i da ima mjesta za ploču (~2 cm dubine) i kabl.
-
-Rezerve ako CrowPanel nije dostupan: Waveshare ESP32-P4-WIFI6 7" (~$80–90) ili Espressif ESP32-P4-Function-EV (~$55). Obje su ESP32-P4, pa firmware ostaje isti osim BSP sloja.
+- Falc iza stakla dubok **≥35 mm** (ekran + ploča + kablovi).
+- Zadnja ploča na šrafove, da se može skinuti.
+- Ventilacioni prorezi gore i dolje, otvor za kabl napajanja dolje.
+- Nosač koji pritiska ekran **direktno uz staklo** (pjena), bez razmaka, inače se vidi dupla slika i curi svjetlo.
+- LD2410C iza drvenog dijela rama, ne iza stakla sa premazom.
+- BH1750: otvor ~5 mm na prednjoj strani rama. SHT31: kod donjeg proreza, dalje od ploče.
+- Staklo 50×70×5 mm je teško ~4,4 kg.
 
 ## Poznati detalji ploče (iz Elecrow wiki-ja)
 
@@ -34,13 +39,13 @@ Rezerve ako CrowPanel nije dostupan: Waveshare ESP32-P4-WIFI6 7" (~$80–90) ili
 - Wi-Fi ide preko ESP32-C6 koprocesora (`esp_hosted` / `esp_wifi_remote`). U Elecrow lekciji za ekran to nije pokriveno, treba provjeriti u Wi-Fi lekciji.
 - Izvor: [Elecrow P4 IDF 07 Turn on the Screen](https://www.elecrow.com/wiki/P4_IDF_07_Turn_on_the_Screen.html), [kurs PDF](https://www.elecrow.com/download/product/DHE04107D/Advance_HMI_P4_7inch_Course_V1.1.pdf)
 
-## Aktuelna preporuka hardver niti (čeka potvrdu): CrowPanel Advance 10.1" ESP32-P4
+## Detalji 10.1" ploče
 
-1024×600 IPS, ~400 nita, ESP32-C6 (Wi-Fi 6), na lageru, $53.90–60.45. Vidljiva zona ~222×130 mm. Za firmware ništa se ne mijenja u odnosu na 7" P4 (ista rezolucija, MIPI DSI, HW JPEG), samo BSP pinovi i backlight treba provjeriti u Elecrow wiki-ju za 10.1" model. Staklo onda mora biti veće od 30×40 cm.
+1024×600 IPS, ~400 nita, ESP32-C6 (Wi-Fi 6), na lageru, $53.90–60.45. Vidljiva zona ~222×130 mm. Za firmware ništa se ne mijenja u odnosu na 7" P4 (ista rezolucija, MIPI DSI, HW JPEG), samo BSP pinovi i backlight treba provjeriti u Elecrow wiki-ju za 10.1" model. Za mehaniku: dimenzije ploče i položaj montažnih rupa uzeti iz Elecrow wiki-ja kad ploča stigne.
 
-## Razmatrano ranije: ESP32-S3 umjesto P4 (zbog budžeta)
+## Razmatrano: ESP32-S3 7" (odbačeno, mala zona na 50×70)
 
-Hardver nit predlaže **Elecrow CrowPanel Advance 7.0 ESP32-S3** ($36.90): ESP32-S3-WROOM-1-N16R8 (16MB flash, 8MB PSRAM), IPS 800×480 RGB panel, ~400 nita, ugrađen mikrofon, UART0/UART1/I²C konektori. Nije još odlučeno.
+**Elecrow CrowPanel Advance 7.0 ESP32-S3** ($36.90): ESP32-S3-WROOM-1-N16R8 (16MB flash, 8MB PSRAM), IPS 800×480 RGB panel, ~400 nita, ugrađen mikrofon, UART0/UART1/I²C konektori. Odbačeno jer je 7" zona (~15×9 cm) premala na 50×70, a 10.1" P4 je samo ~20 € skuplji.
 
 Šta to mijenja u firmware-u:
 - Arhitektura ostaje ista (ESP-IDF + LVGL), mijenja se samo BSP (`bsp_crowpanel_s3`).
@@ -53,7 +58,8 @@ Senzori se mogu dizati odmah na postojećim ESP32 / ESP32-S3 devkitovima dok pan
 
 ## Otvoreno
 
-- [ ] Cijena pirolitičkog stakla 5 mm za 30×40 i 60×90 cm (Srbija)
+- [ ] Cijena pirolitičkog stakla 5 mm, 50×70 (Srbija), vidi [upit](upit-staklorezac.md)
 - [ ] Koji GPIO/Crowtail port ide za UART (LD2410C) i I²C (SHT31 + BH1750). Popuniti u `hardware/sema/` kad ploča stigne.
 - [ ] Veličina flash-a i PSRAM-a na ploči (bitno za OTA particije)
-- [ ] Da li LD2410C vidi kroz 5 mm stakla + premaz (test prije lijepljenja)
+- [ ] Da li LD2410C radi iza drvenog rama (test prije montaže)
+- [ ] Dimenzije 10.1" ploče i rupe za nosač (za stolara)
