@@ -2,23 +2,23 @@
 
 **Izabrano (11.12.2026):** ogledalo 50×70 cm za sobu, **pirolitičko polupropusno staklo**, ekran u zoni iza stakla preko **Elecrow CrowPanel Advance 10.1" ESP32-P4**, drveni ram radi stolar i u njemu je elektronika. Odluka: [ADR 0006](../odluke/0006-10-inch-p4-i-pirolitičko-staklo.md).
 
-Vizuelno poređenje varijanti sa pravim fotkama: [stranica sa varijantama](https://claude.ai/artifact/F437SXiiUwhy7mNwgqTMeg). Optika: [staklo-i-ekran.md](staklo-i-ekran.md). Upit za staklo: [upit-staklorezac.md](upit-staklorezac.md).
+Vizuelno poređenje varijanti sa pravim fotkama: [stranica sa varijantama](https://claude.ai/artifact/F437SXiiUwhy7mNwgqTMeg). Optika: [staklo-i-ekran.md](staklo-i-ekran.md). Upit za staklo: [upit-staklorezac.md](upit-staklorezac.md). **Kompletan BOM sa sitnicama, carinom i poređenjem prodavaca: [bom.md](bom.md).**
 
 ## Spisak za naručivanje
 
 | Dio | Izbor | Gdje | Cijena okvirno |
 |---|---|---|---|
 | Kontroler + ekran | CrowPanel Advance 10.1" ESP32-P4, 1024×600 IPS, 400 nita, Wi-Fi 6 (C6) | [Elecrow](https://www.elecrow.com/crowpanel-advanced-10-1inch-esp32-p4-hmi-ai-display-1024x600-ips-touch-screen-wifi-6.html) | $53.90–60.45 + dostava/PDV, ~65–75 € |
-| Prisustvo | HLK-LD2410C mmWave (UART) | AliExpress ili [TME RS](https://www.tme.eu/rs/en/katalog/sensor-modules_113690/) | 3–5 € |
+| Prisustvo | HLK-LD2410C mmWave (UART), 2 kom | AliExpress ili [TME RS](https://www.tme.eu/rs/en/katalog/sensor-modules_113690/) | 3–5 € |
 | Temperatura / vlaga | SHT31 modul (I²C) | AliExpress / TME | 3–5 € |
 | Svjetlina sobe | BH1750 modul (I²C) | AliExpress / TME | ~2 € |
 | Kablovi | Crowtail/HY2.0-4P kablovi za UART i I²C portove ploče | Elecrow (dodatak uz ploču) | ~3 € |
-| Napajanje | 5 V / 2 A USB-C, kvalitetan | lokalno | 5–8 € |
+| Napajanje | 5 V / 3 A USB-C + ugaoni kabl 2 m | lokalno | 12–18 € |
 | Staklo | pirolitičko polupropusno 5 mm, 50×70, brušene ivice | staklorezac, vidi [upit](upit-staklorezac.md) | **čeka ponudu** |
 | Zatamnjenje | mat crna folija ili boja na poleđini, osim prozora ekrana | lokalno | ~5 € |
 | Ram | drvo, falc ≥35 mm, skidiva zadnja ploča | stolar | posebno |
 
-**Bez stakla i rama ~85–100 €.** Sa staklom vjerovatno 120–150 €, što je na gornjoj granici budžeta. Staklo je jedina nepoznata stavka.
+**Ploča je sama preko 50 €, pa ide ~32% carina + PDV.** Sa svim sitnicama elektronika izlazi ~135 €, a staklo i ram su posebno. Detalji su u [bom.md](bom.md).
 
 ## Za stolara
 
