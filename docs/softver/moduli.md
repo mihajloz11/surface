@@ -1,5 +1,7 @@
 # Moduli (widgeti)
 
+Zahtjevi (Mihajlo, 2026-12-11): sat, vrijeme, kalendar, notifikacije, Spotify. Paljenje kad priđeš. Bez toucha. Kamera ne za početak. Gestovi i glas su "fora, ali ne mora". Nema smart home.
+
 ## v1: za mene
 
 | Modul | Izvor | Napomena |
@@ -8,19 +10,30 @@
 | Prognoza (sada + 3 dana) | MET Norway | ikonice kao LVGL slike, atribucija u ćošku |
 | Unutrašnja temp/vlaga | SHT31 | korisno za kupatilo |
 | Kalendar (danas + sutra) | ICS link | max 5 događaja |
-| Poruka / podsjetnik | config ili MQTT `notify` | |
-| Prisustvo | LD2410C | gasi/pali ekran, nije vidljiv widget |
+| Notifikacije | [ntfy](https://ntfy.sh) tema (vidi ispod) | poruka sa telefona ili iz skripte se pojavi na ogledalu |
+| Spotify "trenutno svira" | Spotify Web API | naslov, izvođač, omot. Samo prikaz u v1, kontrola kasnije |
+| Prisustvo | LD2410C | pali/gasi ekran kad priđeš, nije vidljiv widget |
 | Auto osvjetljenje | BH1750 | mapiranje lux → PWM, sa min/max iz configa |
+
+### Notifikacije bez smart home-a
+Pošto nema Home Assistanta, notifikacije idu preko ntfy: ogledalo je pretplaćeno na jednu tajnu temu, a poruku šalješ iz ntfy aplikacije na telefonu, curl-om ili iz bilo koje skripte/automatizacije (npr. Tasker, iOS Shortcuts). Besplatno, open source, može se kasnije hostovati na svom serveru. MQTT ostaje opcija za kupce koji imaju smart home.
+
+Prosljeđivanje **svih** notifikacija sa telefona (Viber, WhatsApp...) traži posebnu Android aplikaciju i nije u v1.
+
+### Spotify: realno ograničenje
+Od februara 2026. Spotify developer mode traži **Premium nalog vlasnika aplikacije i najviše 5 korisnika po aplikaciji**, a prošireni pristup dobijaju samo registrovane firme sa 250.000+ mjesečnih korisnika ([Spotify blog](https://developer.spotify.com/blog/2026-02-06-update-on-developer-access-and-platform-security), [TechCrunch](https://techcrunch.com/2026/02/06/spotify-changes-developer-mode-api-to-require-premium-accounts-limits-test-users/)).
+- Za tebe: radi, ako imaš Premium. OAuth se uradi jednom preko config stranice, ogledalo čuva refresh token.
+- Za prodaju: ne skalira. Ili kupac pravi svoju Spotify dev aplikaciju (komplikovano), ili Spotify ostaje "lični" modul. Ne obećavati ga kupcima.
 
 ## v2: kad se pravi za druge
 
-- Home Assistant entiteti preko MQTT-a (svjetla, alarm, temperatura po sobama)
-- Vijesti / kursna lista / gradski prevoz Beograd (ako postoji otvoren izvor)
-- Više rasporeda (jutro / veče) po satu ili po prisustvu
+- Gestovi: provjeriti da li išta (APDS-9960, ToF) radi kroz premaz. Ako ne, mmWave samo za prisustvo.
+- Glasovna kontrola: ESP32-P4 ima podršku za mikrofon i ESP-SR (wake word), ali to je ozbiljan posao. Tek posle stabilne v1.
+- Više rasporeda (jutro / veče)
+- MQTT / Home Assistant za kupce sa smart home-om
 - Brendiranje: logo kupca na boot ekranu, boje akcenta
 
 ## Ne radimo
 
 - Touch (ne radi kroz staklo)
-- Kamera i prepoznavanje lica (rupa u premazu, privatnost, komplikacija)
-- Glasovni asistent u v1
+- Kamera (nije potrebna za početak, traži rupu u premazu)

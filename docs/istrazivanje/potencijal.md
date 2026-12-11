@@ -16,6 +16,10 @@ Biznis se radi tek kad moje ogledalo radi stabilno. Ovdje samo bilješke šta tr
 - OTA sa rollbackom prije prvog kupca.
 - BSP izdvojen, da nestašica jedne ploče ne zaustavi proizvodnju.
 
+## Šta ne obećavati kupcima
+
+- Spotify: dev mode od 2/2026 traži Premium i max 5 korisnika po aplikaciji. Lični modul, ne prodajna funkcija.
+
 ## Otvorena pitanja za kasnije
 
 - Kalendar preko OAuth-a (Google verifikacija aplikacije je spor proces)

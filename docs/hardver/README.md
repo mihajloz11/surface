@@ -19,6 +19,10 @@ Poređenje svih opcija: [konfiguracije.md](konfiguracije.md). Optika i zašto UI
 
 **Ukupno ~90–120 €.** Cijena stakla je procjena, nije provjerena.
 
+**Budžet:** gornja granica za prvi prototip 150 €, cilj do 100 €. Raspberry Pi (B) zato ne ulazi u prvi prototip.
+
+**Staklo sa ramom:** ako je gotovo polupropusno ogledalo sa okvirom jeftinije od stakla + posebnog okvira, uzima se gotovo. Uslov: da se poleđina može otvoriti i da ima mjesta za ploču (~2 cm dubine) i kabl.
+
 Rezerve ako CrowPanel nije dostupan: Waveshare ESP32-P4-WIFI6 7" (~$80–90) ili Espressif ESP32-P4-Function-EV (~$55). Obje su ESP32-P4, pa firmware ostaje isti osim BSP sloja.
 
 ## Poznati detalji ploče (iz Elecrow wiki-ja)

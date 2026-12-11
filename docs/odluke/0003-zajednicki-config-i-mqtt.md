@@ -8,7 +8,7 @@ C (ESP32-P4) i B (Raspberry Pi) imaju potpuno različit kod. Ako config i poruke
 ## Odluka
 - **Config:** jedan JSON dokument po ogledalu, validiran šemom `config/schema/mirror-config.schema.json`. ESP ga čuva u NVS/LittleFS, Pi u fajlu. Profil kupca = jedan JSON u `config/profiles/`.
 - **Izmjena configa:** web stranica koju servira samo ogledalo (`http://surface-xxxx.local`), sa telefona. Isti HTML/JS na obje platforme.
-- **MQTT (opciono, kad kupac ima broker / Home Assistant):**
+- **MQTT (opciono, samo za kupce sa smart home-om; ja ga nemam, pa nije u v1):**
 
 | Tema | Smjer | Sadržaj |
 |---|---|---|
@@ -17,7 +17,7 @@ C (ESP32-P4) i B (Raspberry Pi) imaju potpuno različit kod. Ako config i poruke
 | `surface/<id>/env` | ogledalo → | `{"temp_c":22.4,"rh":41,"lux":120}` |
 | `surface/<id>/display/set` | → ogledalo | `{"on":true,"brightness":70}` |
 | `surface/<id>/config/set` | → ogledalo | djelimični config JSON |
-| `surface/<id>/notify` | → ogledalo | `{"text":"Iznesi smeće","ttl_s":3600}` |
+| `surface/<id>/notify` | → ogledalo | `{"text":"Iznesi smeće","ttl_s":3600}` (isto što i ntfy poruka) |
 
 Home Assistant MQTT discovery se dodaje preko ovih tema, bez posebnog koda za HA.
 

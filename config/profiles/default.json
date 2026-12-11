@@ -1,26 +1,71 @@
 {
   "version": 1,
-  "device": { "name": "surface", "profile": "default" },
+  "device": {
+    "name": "surface",
+    "profile": "default"
+  },
   "locale": {
     "language": "sr-Latn",
     "timezone": "CET-1CEST,M3.5.0,M10.5.0/3",
-    "location": { "label": "Beograd", "lat": 44.8125, "lon": 20.4612 }
+    "location": {
+      "label": "Beograd",
+      "lat": 44.8125,
+      "lon": 20.4612
+    }
   },
   "display": {
     "brightness_min": 10,
     "brightness_max": 100,
     "auto_brightness": true,
     "off_after_s": 120,
-    "quiet_hours": { "from": "00:30", "to": "06:30" },
+    "quiet_hours": {
+      "from": "00:30",
+      "to": "06:30"
+    },
     "accent_color": "#FFFFFF"
   },
   "layout": [
-    { "widget": "clock", "region": "top_left" },
-    { "widget": "weather", "region": "top_right", "options": { "days": 3 } },
-    { "widget": "indoor_climate", "region": "bottom_left" },
-    { "widget": "calendar", "region": "bottom_right" },
-    { "widget": "message", "region": "bottom_center" }
+    {
+      "widget": "clock",
+      "region": "top_left"
+    },
+    {
+      "widget": "weather",
+      "region": "top_right",
+      "options": {
+        "days": 3
+      }
+    },
+    {
+      "widget": "indoor_climate",
+      "region": "bottom_left"
+    },
+    {
+      "widget": "calendar",
+      "region": "bottom_right"
+    },
+    {
+      "widget": "now_playing",
+      "region": "bottom_center"
+    },
+    {
+      "widget": "notifications",
+      "region": "middle_center"
+    }
   ],
-  "calendar": { "ics_urls": [], "days_ahead": 2, "max_events": 5 },
-  "mqtt": { "enabled": false }
+  "calendar": {
+    "ics_urls": [],
+    "days_ahead": 2,
+    "max_events": 5
+  },
+  "mqtt": {
+    "enabled": false
+  },
+  "notifications": {
+    "ntfy_server": "https://ntfy.sh",
+    "show_s": 60
+  },
+  "spotify": {
+    "enabled": false
+  }
 }
