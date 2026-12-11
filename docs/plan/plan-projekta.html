@@ -1,0 +1,115 @@
+<!DOCTYPE html><html lang="sr-Latn"><head><meta charset="utf-8"><title>TechMirror – plan projekta</title>
+<style>
+@page{size:A4;margin:16mm 15mm 16mm 15mm}
+body{font-family:"DejaVu Sans","Noto Sans",Arial,sans-serif;font-size:9.6pt;color:#1a1a1a;line-height:1.42}
+h1{font-size:20pt;margin:0 0 2px}
+.sub{color:#666;margin-bottom:12px}
+h2{font-size:12.5pt;border-bottom:2px solid #111;padding-bottom:2px;margin:16px 0 6px;page-break-after:avoid}
+h3{font-size:10.5pt;margin:10px 0 4px;page-break-after:avoid}
+table{border-collapse:collapse;width:100%;margin:4px 0 8px}tr{page-break-inside:avoid}
+th,td{border:1px solid #ccc;padding:3.5px 6px;text-align:left;vertical-align:top}
+th{background:#111;color:#fff;font-weight:600}
+tr:nth-child(even) td{background:#f5f5f5}
+.box{border-left:4px solid #111;background:#f2f2f2;padding:6px 10px;margin:6px 0 10px}
+.warn{border-left-color:#c0392b;background:#fbeeee}
+.tag{display:inline-block;font-size:8pt;padding:0 5px;border-radius:3px;background:#ddd}
+.ok{background:#d4edda}.pend{background:#fff3cd}
+ul{margin:3px 0 6px 18px;padding:0}li{margin:1px 0}
+code{font-family:"DejaVu Sans Mono",monospace;font-size:8.6pt;background:#eee;padding:0 3px}
+.small{font-size:8.3pt;color:#555}
+</style></head><body>
+<h1>TechMirror – plan projekta</h1>
+<div class="sub">Pametno ogledalo sa ekranom iza polupropusnog stakla · stanje 11.12.2026 · repo <code>mihajloz11/surface</code></div>
+
+<div class="box"><b>Ukratko.</b> Prvo ogledalo pravim za sebe (50×70 cm, pirolitičko staklo), a cilj je da isti dizajn kasnije postane jeftin custom proizvod za kupce. Firmware je ESP-IDF + LVGL na ESP32, bez Linuxa, i pisan je tako da radi na jeftinoj ESP32-S3 ploči i na skupljoj ESP32-P4 ploči. Biznis dio se radi tek kad ogledalo radi stabilno na zidu.</div>
+
+<h2>1. Ciljevi i ograničenja</h2>
+<table>
+<tr><th style="width:30%">Stavka</th><th>Odluka</th></tr>
+<tr><td>Funkcije v1</td><td>sat, vrijeme, kalendar, notifikacije, Spotify „trenutno svira”, paljenje ekrana kad priđeš</td></tr>
+<tr><td>Ne radimo</td><td>touch (ne radi kroz staklo), kamera, smart home integracija u v1</td></tr>
+<tr><td>Kasnije (v2)</td><td>gestovi, glasovna kontrola, MQTT/Home Assistant za kupce koji ga imaju</td></tr>
+<tr><td>Budžet prototipa</td><td>gornja granica 150 €, poželjno do 100 € (bez stakla i rama)</td></tr>
+<tr><td>Prodaja</td><td>najniža moguća cijena po komadu, custom dimenzije po kupcu, isti firmware za sve</td></tr>
+</table>
+
+<h2>2. Hardver: stanje odluka</h2>
+<table>
+<tr><th style="width:22%">Dio</th><th>Izbor</th><th style="width:16%">Status</th></tr>
+<tr><td>Ogledalo</td><td>pirolitičko polupropusno staklo 5 mm, 50×70 cm, brušene ivice (~70% refleksija, ~30% prolaz)</td><td><span class="tag ok">izabrano</span> čeka ponudu</td></tr>
+<tr><td>Ram</td><td>drvo (stolar), falc ≥35 mm, skidiva zadnja ploča, ventilacija, ekran pritisnut direktno uz staklo</td><td><span class="tag ok">izabrano</span></td></tr>
+<tr><td>Kontroler + ekran</td><td><b>Jeftina linija:</b> ESP32-S3 (N16R8) + 7" IPS 800×480 RGB (npr. Guition ESP32-8048S070 ili DIY: njegov S3 + goli panel), ~25–40 €<br><b>Premium linija:</b> Elecrow CrowPanel Advance 10.1" ESP32-P4, 1024×600, ~65–75 € sa carinom</td><td><span class="tag pend">istražuje se</span></td></tr>
+<tr><td>Prisustvo</td><td>HLK-LD2410C mmWave (UART), iza drvenog dijela rama. PIR ne vidi kroz staklo.</td><td><span class="tag ok">izabrano</span></td></tr>
+<tr><td>Okolina</td><td>SHT31 (temp/vlaga, I²C), BH1750 (svjetlina sobe, I²C)</td><td><span class="tag ok">izabrano</span></td></tr>
+<tr><td>Napajanje</td><td>5 V / 3 A USB-C</td><td><span class="tag ok">izabrano</span></td></tr>
+</table>
+<p class="small">Detaljan spisak komponenti, cijene i carina su u posebnom PDF-u komponenti i u <code>docs/hardver/bom.md</code>.</p>
+
+<div class="box warn"><b>Optika diktira UI.</b> Kroz staklo prođe ~30% svjetla (400 nita → ~120 nita). Pozadina mora biti čisto crna (#000), tekst bijel i debeo. Sve sivo se vidi kao pravougaonik kroz ogledalo.</div>
+
+<h2>3. Softver: arhitektura</h2>
+<table>
+<tr><th style="width:26%">Sloj</th><th>Rješenje</th></tr>
+<tr><td>Platforma</td><td>ESP-IDF 5.5.x + FreeRTOS, LVGL preko <code>esp_lvgl_port</code></td></tr>
+<tr><td>BSP (jedino vezano za ploču)</td><td><code>bsp_s3_rgb</code> (RGB panel, bounce buffer, bez HW JPEG) i <code>bsp_p4_dsi</code> (MIPI DSI, HW JPEG, Wi-Fi preko ESP32-C6)</td></tr>
+<tr><td>Stanje i događaji</td><td>centralni state store + <code>esp_event</code>, taskovi ne pričaju direktno</td></tr>
+<tr><td>Senzori</td><td>drajveri LD2410C, SHT31, BH1750</td></tr>
+<tr><td>Mreža</td><td>Wi-Fi provisioning (SoftAP + QR kod na ekranu), SNTP, HTTPS, keš poslednjih podataka</td></tr>
+<tr><td>Podešavanje</td><td>web stranica sa telefona (<code>surface-xxxx.local</code>), config u JSON-u po zajedničkoj šemi</td></tr>
+<tr><td>Update</td><td>OTA sa dvije particije i rollbackom</td></tr>
+</table>
+
+<h3>Izvori podataka</h3>
+<table>
+<tr><th style="width:26%">Podatak</th><th>Izvor</th><th style="width:34%">Napomena</th></tr>
+<tr><td>Sat</td><td>SNTP + TZ Europe/Belgrade</td><td>bez ključa</td></tr>
+<tr><td>Prognoza</td><td>MET Norway (api.met.no)</td><td>besplatno i komercijalno uz atribuciju. Open-Meteo je besplatan samo nekomercijalno.</td></tr>
+<tr><td>Kalendar</td><td>ICS link (Google tajna iCal adresa)</td><td>bez OAuth-a. Google ICS može imati više MB → parser koji čita samo narednih 7 dana</td></tr>
+<tr><td>Notifikacije</td><td>ntfy tema (aplikacija na telefonu, curl, skripte)</td><td>ne treba smart home</td></tr>
+<tr><td>Spotify</td><td>Spotify Web API (OAuth + refresh token)</td><td>samo lično: od 2/2026 dev mode traži Premium i max 5 korisnika. Ne obećavati kupcima.</td></tr>
+</table>
+
+<h2>4. Faze</h2>
+<table>
+<tr><th style="width:7%">Faza</th><th style="width:44%">Softver</th><th style="width:27%">Hardver</th><th>Gotovo kad</th></tr>
+<tr><td>0</td><td>Struktura repoa, odluke (ADR), config šema <span class="tag ok">gotovo</span></td><td>izbor stakla i rama, upit staklorezcu</td><td>odluke potvrđene</td></tr>
+<tr><td>1</td><td>ESP-IDF projekat, LVGL, crna pozadina, font sa č ć š ž đ, sat. Prvo u LVGL simulatoru i na S3 devkitu.</td><td>naručiti ploču za jeftinu liniju i senzore</td><td>sat radi na ekranu iza stakla</td></tr>
+<tr><td>2</td><td>Wi-Fi, SNTP, MET Norway prognoza, keš</td><td>bring-up senzora na devkitu</td><td>preživi pad interneta</td></tr>
+<tr><td>3</td><td>LD2410C, SHT31, BH1750, gašenje ekrana, auto osvjetljenje</td><td>test LD2410C kroz ram/staklo</td><td>ekran se pali kad priđem</td></tr>
+<tr><td>4</td><td>config stranica sa telefona, kalendar, ntfy notifikacije, Spotify, provisioning</td><td>montaža u ram</td><td>sve se podešava bez kabla</td></tr>
+<tr><td>5</td><td>OTA, watchdog, test 7 dana bez intervencije</td><td>ogledalo na zidu</td><td>v1 završen</td></tr>
+<tr><td>6</td><td>drugi BSP (P4 10.1" premium), isti config i UI</td><td>premium varijanta</td><td>isti JSON radi na obje ploče</td></tr>
+<tr><td>v2</td><td>gestovi (ako rade kroz premaz), glas (ESP-SR), MQTT/HA</td><td>mikrofon, senzor gestova</td><td>po želji</td></tr>
+<tr><td>Biznis</td><td colspan="2">cijena po komadu, profili kupaca, landing, sopstveni PCB od ~20+ komada</td><td>tek posle faze 5</td></tr>
+</table>
+
+<h2>5. Odluke (ADR)</h2>
+<table>
+<tr><th style="width:8%">#</th><th>Odluka</th><th style="width:16%">Status</th></tr>
+<tr><td>0001</td><td>Start na ESP32 bez Linuxa; Raspberry Pi tek kao eventualna velika varijanta</td><td><span class="tag ok">prihvaćeno</span></td></tr>
+<tr><td>0002</td><td>ESP-IDF + LVGL, ne ESPHome / MagicMirror (proizvod mora raditi bez Home Assistanta)</td><td><span class="tag pend">prijedlog</span></td></tr>
+<tr><td>0003</td><td>Zajednički JSON config i MQTT teme za sve ploče</td><td><span class="tag pend">prijedlog</span></td></tr>
+<tr><td>0004</td><td>mmWave LD2410C za prisustvo umjesto PIR-a</td><td><span class="tag ok">prihvaćeno</span></td></tr>
+<tr><td>0005</td><td>MET Norway, ICS, ntfy; Spotify samo lično</td><td><span class="tag pend">prijedlog</span></td></tr>
+<tr><td>0006</td><td>50×70 pirolitičko staklo, 10.1" P4</td><td><span class="tag ok">prihvaćeno</span> (staklo)</td></tr>
+<tr><td>0007</td><td>Osnovna linija ESP32-S3 7", P4 10.1" kao premium</td><td><span class="tag pend">prijedlog</span></td></tr>
+</table>
+
+<h2>6. Rizici</h2>
+<ul>
+<li><b>Mala zona ekrana na 50×70:</b> 7" (~15×9 cm) izgleda skromno na velikom ogledalu. Raspored widgeta mora biti kompaktan, ili premium sa 10.1".</li>
+<li><b>S3 + RGB panel:</b> Wi-Fi/TLS u PSRAM-u može izazvati „drift” slike. Rješenje je bounce buffer, testirati rano.</li>
+<li><b>LD2410C kroz materijal:</b> testirati iza rama prije konačne montaže.</li>
+<li><b>Spotify:</b> nije skalabilan za prodaju (Premium + 5 korisnika po aplikaciji).</li>
+<li><b>Cijena stakla:</b> još nema ponude staklorezca, to je najveća nepoznanica u budžetu.</li>
+<li><b>Carina:</b> pošiljke preko ~50 € (npr. P4 10.1") nose carinu i PDV.</li>
+</ul>
+
+<h2>7. Sljedeći koraci</h2>
+<ul>
+<li>Potvrditi ADR 0002, 0003, 0005 i 0007.</li>
+<li>Dobiti ponudu za staklo 50×70 i dogovor sa stolarom.</li>
+<li>Faza 1 odmah na postojećem ESP32-S3 devkitu dok ploča ne stigne.</li>
+</ul>
+<p class="small">Izvori: Elecrow wiki (CrowPanel P4), Spotify for Developers blog 6.2.2026, MET Norway API uslovi. Cijene okvirne, decembar 2026.</p>
+</body></html>
