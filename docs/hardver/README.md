@@ -34,7 +34,11 @@ Rezerve ako CrowPanel nije dostupan: Waveshare ESP32-P4-WIFI6 7" (~$80–90) ili
 - Wi-Fi ide preko ESP32-C6 koprocesora (`esp_hosted` / `esp_wifi_remote`). U Elecrow lekciji za ekran to nije pokriveno, treba provjeriti u Wi-Fi lekciji.
 - Izvor: [Elecrow P4 IDF 07 Turn on the Screen](https://www.elecrow.com/wiki/P4_IDF_07_Turn_on_the_Screen.html), [kurs PDF](https://www.elecrow.com/download/product/DHE04107D/Advance_HMI_P4_7inch_Course_V1.1.pdf)
 
-## Razmatra se: ESP32-S3 umjesto P4 (zbog budžeta)
+## Aktuelna preporuka hardver niti (čeka potvrdu): CrowPanel Advance 10.1" ESP32-P4
+
+1024×600 IPS, ~400 nita, ESP32-C6 (Wi-Fi 6), na lageru, $53.90–60.45. Vidljiva zona ~222×130 mm. Za firmware ništa se ne mijenja u odnosu na 7" P4 (ista rezolucija, MIPI DSI, HW JPEG), samo BSP pinovi i backlight treba provjeriti u Elecrow wiki-ju za 10.1" model. Staklo onda mora biti veće od 30×40 cm.
+
+## Razmatrano ranije: ESP32-S3 umjesto P4 (zbog budžeta)
 
 Hardver nit predlaže **Elecrow CrowPanel Advance 7.0 ESP32-S3** ($36.90): ESP32-S3-WROOM-1-N16R8 (16MB flash, 8MB PSRAM), IPS 800×480 RGB panel, ~400 nita, ugrađen mikrofon, UART0/UART1/I²C konektori. Nije još odlučeno.
 
