@@ -1,0 +1,94 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/mihajloz11/surface/config/schema/mirror-config.schema.json",
+  "title": "Surface mirror config",
+  "description": "Jedan dokument po ogledalu. Isti format za ESP32-P4 (opcija C) i Raspberry Pi (opcija B).",
+  "type": "object",
+  "required": ["version", "device", "locale", "display", "layout"],
+  "additionalProperties": false,
+  "properties": {
+    "version": { "const": 1 },
+    "device": {
+      "type": "object",
+      "required": ["name"],
+      "additionalProperties": false,
+      "properties": {
+        "name": { "type": "string", "maxLength": 32 },
+        "profile": { "type": "string", "description": "Ime profila kupca iz config/profiles/" }
+      }
+    },
+    "locale": {
+      "type": "object",
+      "required": ["language", "timezone", "location"],
+      "additionalProperties": false,
+      "properties": {
+        "language": { "enum": ["sr-Latn", "en"] },
+        "timezone": { "type": "string", "description": "POSIX TZ string, npr. CET-1CEST,M3.5.0,M10.5.0/3" },
+        "location": {
+          "type": "object",
+          "required": ["lat", "lon"],
+          "additionalProperties": false,
+          "properties": {
+            "label": { "type": "string" },
+            "lat": { "type": "number", "minimum": -90, "maximum": 90 },
+            "lon": { "type": "number", "minimum": -180, "maximum": 180 }
+          }
+        }
+      }
+    },
+    "display": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "brightness_min": { "type": "integer", "minimum": 0, "maximum": 100, "default": 10 },
+        "brightness_max": { "type": "integer", "minimum": 0, "maximum": 100, "default": 100 },
+        "auto_brightness": { "type": "boolean", "default": true },
+        "off_after_s": { "type": "integer", "minimum": 10, "default": 120, "description": "Gasi ekran posle N sekundi bez prisustva" },
+        "quiet_hours": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "from": { "type": "string", "pattern": "^[0-2][0-9]:[0-5][0-9]$" },
+            "to": { "type": "string", "pattern": "^[0-2][0-9]:[0-5][0-9]$" }
+          }
+        },
+        "accent_color": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$", "default": "#FFFFFF" }
+      }
+    },
+    "layout": {
+      "type": "array",
+      "description": "Widgeti i region u kom stoje. Pozadina je uvijek crna.",
+      "items": {
+        "type": "object",
+        "required": ["widget", "region"],
+        "additionalProperties": false,
+        "properties": {
+          "widget": { "enum": ["clock", "weather", "indoor_climate", "calendar", "message"] },
+          "region": { "enum": ["top_left", "top_center", "top_right", "middle_center", "bottom_left", "bottom_center", "bottom_right"] },
+          "options": { "type": "object" }
+        }
+      }
+    },
+    "calendar": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "ics_urls": { "type": "array", "items": { "type": "string", "format": "uri" }, "maxItems": 3 },
+        "days_ahead": { "type": "integer", "minimum": 1, "maximum": 7, "default": 2 },
+        "max_events": { "type": "integer", "minimum": 1, "maximum": 10, "default": 5 }
+      }
+    },
+    "mqtt": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "enabled": { "type": "boolean", "default": false },
+        "uri": { "type": "string", "description": "mqtt://host:1883" },
+        "username": { "type": "string" },
+        "password": { "type": "string" },
+        "base_topic": { "type": "string", "default": "surface" },
+        "ha_discovery": { "type": "boolean", "default": true }
+      }
+    }
+  }
+}

@@ -1,0 +1,13 @@
+# ESP-IDF
+firmware/**/build/
+firmware/**/managed_components/
+firmware/**/sdkconfig
+firmware/**/sdkconfig.old
+firmware/**/dependencies.lock
+
+# lokalni config sa tajnama
+config/profiles/*.local.json
+*.env
+
+.DS_Store
+.vscode/

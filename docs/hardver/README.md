@@ -1,0 +1,38 @@
+# Hardver
+
+Izabrana konfiguracija: **C, kompaktno ogledalo**. Dijelovi su birani tako da senzori, staklo (isti materijal) i način povezivanja pređu na opciju B bez bacanja.
+
+Poređenje svih opcija: [konfiguracije.md](konfiguracije.md). Optika i zašto UI mora biti crn: [staklo-i-ekran.md](staklo-i-ekran.md).
+
+## Spisak za kupovinu (opcija C)
+
+| Dio | Izbor | Interfejs | Cijena okvirno |
+|---|---|---|---|
+| Kontroler + ekran | Elecrow CrowPanel Advance 7" ESP32-P4 (1024×600, IPS, ~400 nita, Wi-Fi 6 preko ESP32-C6) | MIPI DSI interno | $45.90 + dostava/PDV, ~55–65 € |
+| Prisustvo | HLK-LD2410C mmWave | UART | 3–5 € |
+| Temperatura / vlaga | SHT31 | I²C | 3–5 € |
+| Svjetlina sobe | BH1750 | I²C | ~2 € |
+| Staklo | pirolitičko polupropusno 5 mm, ~30×40 cm | | **upit kod staklorezca** |
+| Zatamnjenje poleđine | mat crna folija ili boja, osim prozora za ekran | | ~5 € |
+| Napajanje | 5 V / 2 A USB-C | | 5–8 € |
+| Okvir | drvo ili 3D print | | 10–20 € |
+
+**Ukupno ~90–120 €.** Cijena stakla je procjena, nije provjerena.
+
+Rezerve ako CrowPanel nije dostupan: Waveshare ESP32-P4-WIFI6 7" (~$80–90) ili Espressif ESP32-P4-Function-EV (~$55). Obje su ESP32-P4, pa firmware ostaje isti osim BSP sloja.
+
+## Poznati detalji ploče (iz Elecrow wiki-ja)
+
+- ESP-IDF **v5.5.4+** po Elecrow uputstvu
+- LCD drajver **EK79007**, 1024×600 RGB565 preko MIPI DSI
+- Pozadinsko svjetlo: **PWM na GPIO31** (ovim gasimo ekran kad nema nikoga)
+- LVGL preko `lvgl` + `esp_lvgl_port` managed komponenti
+- Wi-Fi ide preko ESP32-C6 koprocesora (`esp_hosted` / `esp_wifi_remote`). U Elecrow lekciji za ekran to nije pokriveno, treba provjeriti u Wi-Fi lekciji.
+- Izvor: [Elecrow P4 IDF 07 Turn on the Screen](https://www.elecrow.com/wiki/P4_IDF_07_Turn_on_the_Screen.html), [kurs PDF](https://www.elecrow.com/download/product/DHE04107D/Advance_HMI_P4_7inch_Course_V1.1.pdf)
+
+## Otvoreno
+
+- [ ] Cijena pirolitičkog stakla 5 mm za 30×40 i 60×90 cm (Srbija)
+- [ ] Koji GPIO/Crowtail port ide za UART (LD2410C) i I²C (SHT31 + BH1750). Popuniti u `hardware/sema/` kad ploča stigne.
+- [ ] Veličina flash-a i PSRAM-a na ploči (bitno za OTA particije)
+- [ ] Da li LD2410C vidi kroz 5 mm stakla + premaz (test prije lijepljenja)
