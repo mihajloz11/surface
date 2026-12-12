@@ -1,4 +1,28 @@
-# Korpa za prvi komad (Guition ESP32-8048S070 + senzori)
+# Korpa za prvi komad
+
+> **ODLUKA 12.12. (poslije provjere Maline314):** ploča je **Waveshare ESP32-S3-LCD-7 bez touch-a iz Maline314, 3.990 RSD sa PDV-om** (1 na stanju). Guition ESP32-8048S070 sa AliExpress-a je rezerva. Sve ispod o Guition-u važi samo ako Malina nema ploču.
+
+## Finalna korpa (najpovoljnije po stavci)
+
+| Stavka | Izvor | Cijena (sa PDV) |
+|---|---|---|
+| [Waveshare ESP32-S3-LCD-7, bez touch-a](https://malina314.com/proizvod/esp32-s3-7inch-display-nt/) (IPS 800×480, 345 nita) | Malina314 | 3.990 RSD |
+| [Waveshare HMMD mmWave 24 GHz](https://malina314.com/proizvod/human-micro-motion-detection/) × 2 | Malina314 | 718 RSD |
+| [Adapter USB-C 5 V / 3 A](https://malina314.com/proizvod/strujni-adapter-napajanje-usb-tip-c-5v-3a/) | Malina314 | 790 RSD |
+| [USB-C produžni ugaoni](https://malina314.com/proizvod/usb-c-extension-cable-b/) (opciono) | Malina314 | 490 RSD |
+| SHT31 + BH1750 + Dupont | AliExpress | ~1.040 RSD sa PDV |
+| Pjena, traka, crna boja/filc, odbojnice, 1000 µF, kuke | gvožđara/Kelco | ~1.950 RSD |
+| **Elektronika + sitnice** | | **~8.980 RSD (~77 €)** |
+| Staklo 50×70, 4 mm, ~20% | staklorezac | ~3.500–6.000 RSD |
+| **Prvi komad bez stolara** | | **~107–127 €** |
+
+Poređenje: Guition na Ali-ju sa PDV ~4.820 RSD; Elektroleum LD2410B 1.300 RSD; Malina BME280 1.790 RSD; Malina nema SHT31/BH1750.
+
+Minus Waveshare ploče: backlight samo on/off (CH422G EXIO2), bez PWM zatamnjenja. Noću radar gasi ekran, UI spušta svjetlinu teksta. Radar: OUT pin na digitalni ulaz (sensor header), UART samo za podešavanje.
+
+---
+
+# Stara verzija: Guition ESP32-8048S070 (rezerva)
 
 > **Dopuna 12.12. (lekcije iz tuđih buildova):** konačan plan sa redoslijedom, tabelom grešaka i dopunjenom korpom je u [Surface-plan-kupovine.pdf](Surface-plan-kupovine.pdf). Dodato: 2. LD2410C (test kroz staklo, rezerva), ploča i senzori kao **dvije odvojene narudžbe** (ploča sama sigurno ispod 50 €), crna mat boja/filc za unutrašnjost rama, silikonske odbojnice za staklo, kondenzator 1000 µF/10 V na 5 V ulaz. Novi zbir: elektronika ~80–87 €, sa pirolitičkim staklom ~110–140 €.
 
