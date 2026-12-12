@@ -1,6 +1,25 @@
 # BSP napomene po pločama
 
-## Guition ESP32-8048S070 (ESP32-S3, 7" 800×480 RGB): osnovna linija
+## Waveshare ESP32-S3-LCD-7 (bez touch-a): osnovna linija, prva ploča
+
+Kupuje se u Malini314 (Beograd). Wiki: [ESP32-S3-Touch-LCD-7](https://www.waveshare.com/wiki/ESP32-S3-Touch-LCD-7). Pinovi nisu provjereni na fizičkoj ploči.
+
+| Stavka | Vrijednost / napomena |
+|---|---|
+| Ekran | 7" IPS 800×480, ~345 nita, RGB interfejs |
+| Memorija | 8 MB PSRAM, 8 ili 16 MB flash (wiki kontradiktoran, provjeriti `esptool flash_id`) |
+| Reset, backlight (EXIO2), ostalo | preko **CH422G** I/O expandera na I²C-u |
+| Backlight | **samo on/off**, nema PWM zatamnjenja |
+| Prisustvo | Waveshare HMMD mmWave (S3KM1110, 24 GHz): OUT pin na GPIO sa sensor/ADC (PH2.0) headera kao digitalni ulaz |
+| Podešavanje radara | jednom preko UART-a eksternim USB-TTL-om; UART ploče ostaje za log |
+| I²C | SHT31 (0x44) + BH1750 (0x23) na I²C headeru, dijele bus sa CH422G (bez sudara adresa) |
+
+Posljedice za firmware:
+- BSP mora imati CH422G drajver prije inicijalizacije panela (reset i backlight idu kroz njega). Ako I²C bus "zaglavi", ekran ne može ni da se upali: I²C greške moraju imati recovery (bus clear + reinit).
+- Zatamnjenje nije hardversko: radar gasi ekran, a kad je upaljen, UI noću (po BH1750 i satu) spušta svjetlinu teksta (siva umjesto bijele). Pozadina ostaje #000, pa siva ne pravi pravougaonik.
+- Sve iz sekcije o stabilnosti RGB slike ispod važi i ovdje (bounce buffer, PCLK, cache 64B, XIP iz PSRAM-a).
+
+## Guition ESP32-8048S070 (ESP32-S3, 7" 800×480 RGB): rezerva
 
 Izvor: hardver nit + [Espressif LCD FAQ](https://docs.espressif.com/projects/esp-faq/en/latest/software-framework/peripherals/lcd.html).
 

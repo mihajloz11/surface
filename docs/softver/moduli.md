@@ -12,8 +12,8 @@ Zahtjevi (Mihajlo, 2026-12-11): sat, vrijeme, kalendar, notifikacije, Spotify. P
 | Kalendar (danas + sutra) | ICS link | max 5 događaja |
 | Notifikacije | [ntfy](https://ntfy.sh) tema (vidi ispod) | poruka sa telefona ili iz skripte se pojavi na ogledalu |
 | Spotify "trenutno svira" | Spotify Web API | naslov, izvođač, omot. Samo prikaz u v1, kontrola kasnije |
-| Prisustvo | LD2410C | pali/gasi ekran kad priđeš, nije vidljiv widget |
-| Auto osvjetljenje | BH1750 | mapiranje lux → PWM, sa min/max iz configa |
+| Prisustvo | mmWave (Waveshare HMMD ili LD2410C, OUT pin) | pali/gasi ekran kad priđeš, nije vidljiv widget |
+| Auto osvjetljenje | BH1750 | na pločama sa PWM: lux → PWM. Na Waveshare S3 (samo on/off): lux → svjetlina teksta u UI-ju |
 
 ### Notifikacije bez smart home-a
 Pošto nema Home Assistanta, notifikacije idu preko ntfy: ogledalo je pretplaćeno na jednu tajnu temu, a poruku šalješ iz ntfy aplikacije na telefonu, curl-om ili iz bilo koje skripte/automatizacije (npr. Tasker, iOS Shortcuts). Besplatno, open source, može se kasnije hostovati na svom serveru. MQTT ostaje opcija za kupce koji imaju smart home.

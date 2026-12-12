@@ -16,10 +16,10 @@
 
 | Komponenta | Odgovornost |
 |---|---|
-| `bsp_crowpanel_p4` | ekran, backlight, pinovi, I²C/UART bus. Jedino mjesto vezano za ploču. |
+| `bsp_*` | ekran, backlight, I/O expander, pinovi. Jedino mjesto vezano za ploču: `bsp_waveshare_s3_lcd7` (prva), `bsp_guition_8048s070` (rezerva), `bsp_crowpanel_p4` (premium). Vidi [bsp-napomene.md](../../firmware/bsp-napomene.md). |
 | `mirror_config` | učitavanje, validacija i čuvanje JSON configa, default vrijednosti |
 | `mirror_state` | centralno stanje + event bus (`esp_event`), taskovi ne pričaju direktno jedni s drugima |
-| `sensors` | drajveri LD2410C, SHT31, BH1750 |
+| `sensors` | mmWave prisustvo (OUT pin, opciono UART), SHT31, BH1750 |
 | `net` | Wi-Fi, provisioning (SoftAP + QR na ekranu), SNTP, HTTPS klijent |
 | `providers` | prognoza (MET Norway), kalendar (ICS streaming parser), keš poslednjih podataka |
 | `ui` | LVGL ekrani i widgeti, raspored po regionima iz configa |
