@@ -2,6 +2,34 @@
 
 > **Dopuna 12.12. (lekcije iz tuđih buildova):** konačan plan sa redoslijedom, tabelom grešaka i dopunjenom korpom je u [Surface-plan-kupovine.pdf](Surface-plan-kupovine.pdf). Dodato: 2. LD2410C (test kroz staklo, rezerva), ploča i senzori kao **dvije odvojene narudžbe** (ploča sama sigurno ispod 50 €), crna mat boja/filc za unutrašnjost rama, silikonske odbojnice za staklo, kondenzator 1000 µF/10 V na 5 V ulaz. Novi zbir: elektronika ~80–87 €, sa pirolitičkim staklom ~110–140 €.
 
+> **Finalno (12.12. podne):** jedini važeći izvor je [Surface-plan-kupovine.pdf](Surface-plan-kupovine.pdf) i ovaj fajl.
+
+## Referentni izgled
+
+[Smart mirror with openHASP, 7" ESP32](https://community.home-assistant.io/t/smart-mirror-with-ha-openhasp-a-7-display-powered-by-esp32/696095) (Home Assistant community): **ista ploča ESP32-8048S070 bez touch-a**, Mirropane chrome 4 mm (8%), drveni ram, ekran zalijepljen uz staklo, jedan USB-C kabl. Ekran ugašen dok se ne aktivira. Mi: LD2410C umjesto prekidača, staklo ~20%.
+
+## Korekcija: staklo
+
+- Propuštanje je najvažniji broj. Tražiti **~20% (Pilkington MirroView)**. Klasično špijunsko Mirropane je 8–11%: radi (referentni build), ali tamnije. 50/50 (~45%) ne, vidi se unutrašnjost.
+- **Premaz okrenut ka sobi**, ekran na staklenu stranu (Pilkington ATS 191).
+- Poleđina stakla van zone ekrana mat crno.
+
+## Domaće radnje (provjereno 12.12.)
+
+| Stavka | Srbija / BiH | AliExpress |
+|---|---|---|
+| 8048S070 | nema (Kelco, Elektroleum, OLX.ba) | ~3.800 RSD |
+| LD2410 | Elektroleum LD2410B 1.300 RSD | LD2410C ~360 RSD |
+| SHT31, BH1750 | nema; Kelco AHT21 600 RSD (nema na stanju) | ~200–300 RSD |
+| Raspberry Pi Zero 2 W | Elektroleum 4.000 RSD, po porudžbini | n/a |
+| Pi 4/5 | OLX.ba 309 / 405 KM (4GB) | n/a |
+
+Raspberry Pi ne treba: Pi Zero 2 W + 7" HDMI ekran je duplo skuplje od Guition ploče.
+
+## BiH umjesto Srbije
+
+UIO BiH: pošiljka do **300 KM (~153 €)** bez carine i PDV-a; iznad 10% carina + 17% PDV. Naša korpa u BiH ~5.500 RSD (~47 €) umjesto ~7.140 RSD: **ušteda ~14 €**, sve u jednoj narudžbi. Dostava 15–30 dana.
+
 ## Lekcije iz tuđih buildova (kratko)
 
 | Greška | Mjera |
@@ -76,7 +104,7 @@ Ako prodavci šalju odvojeno (ploča i senzori iz različitih radnji), svaki pak
 ## Staklo (okvirno, nije dio ovog istraživanja)
 
 Konačnu cijenu daje staklorezac (upit: `upit-staklorezac.md`). Okvirno za 50×70:
-- pirolitičko two-way 4–6 mm: ~3.500–6.000 RSD (30–50 €), zavisi da li ga imaju na lageru;
+- pirolitičko two-way 4 mm, ~20% (MirroView): ~3.500–6.000 RSD (30–50 €), zavisi da li ga imaju na lageru;
 - obično float staklo 4 mm + mirror folija (~1.100 RSD sa Ali-ja): ~2.000–2.500 RSD (17–21 €), lošiji odsjaj.
 
 **Prvi komad komplet (bez stolara): ~100–125 € sa pirolitičkim, ~90–100 € sa folijom.**
