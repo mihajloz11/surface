@@ -1,6 +1,6 @@
 # 0007: Osnovna linija ESP32-S3 7", 10.1" P4 kao premium
 
-**Status:** prijedlog (čeka Mihajlovo da/ne)
+**Status:** prihvaćeno (12.12.2026)
 
 ## Kontekst
 

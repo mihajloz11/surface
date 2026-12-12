@@ -1,5 +1,7 @@
 # BOM: prvo ogledalo 50×70 (10.1" P4 + pirolitičko staklo)
 
+> **Zastarjelo (12.12.):** izabrana je jeftina linija, Guition ESP32-8048S070. Aktuelna korpa: [korpa-prvi-komad.md](korpa-prvi-komad.md). Ovaj BOM ostaje kao premium varijanta (10.1" P4).
+
 Stanje cijena: 11.12.2026. Kurs ~117 RSD = 1 €. ✅ = već imaš, ne kupuješ.
 
 ## 1. Ploča: CrowPanel Advance 10.1" ESP32-P4
