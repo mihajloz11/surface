@@ -12,6 +12,7 @@
 | Bijele mrlje na IPS od pritiska | meka pjena, ravnomjeran pritisak |
 | Radar ne vidi kroz premaz ogledala | LD2410C iza drveta rama, test prije zatvaranja |
 | Lažno prisustvo LD2410 | max gate 3–4, pragovi po gate-u kad je ram zatvoren |
+| UART0 (43/44) zauzet CH340 logom | LD2410C na UART1 preko GPIO17/18 (P4/P5) ili samo OUT pin; UART0 ostaje za log |
 | S3 RGB slika pliva uz Wi-Fi | bounce buffer, PCLK 12–16 MHz, cache line 64B, XIP iz PSRAM |
 | Pogrešan pinout 4,3" vs 7", revizije v1.1/v1.3 | pinout baš za 8048S070, provjeriti reviziju |
 | Brownout resetovi | dobar 5 V/2 A adapter, kabl ≤2 m, 1000 µF |
@@ -32,7 +33,7 @@ Stanje: 12.12.2026. Kurs ~117 RSD = 1 €. Zamjenjuje BOM za 10.1" P4 (`bom.md`)
 - 5 V preko USB-C; P1 konektor: 5V, GND, TX (GPIO43), RX (GPIO44).
 - I²C (SDA GPIO19, SCL GPIO20) izveden na konektor. Dijele ga touch kontroler (na no-touch verziji slobodno) i USB D-/D+ (USB i I²C istovremeno ne idu).
 - Backlight na GPIO2 (PWM preko boost drajvera) za noćno zatamnjenje.
-- Slobodnih pinova praktično nema. LD2410C ide na UART (P1), SHT31 i BH1750 dijele I²C. Ovo je dovoljno, ništa ne fali.
+- Slobodnih pinova praktično nema. LD2410C ide na UART1 preko GPIO17/18 (P4/P5, dijele se sa speaker pojačalom koje ne koristimo) ili samo OUT pin; UART0 (P1, 43/44) ostaje za CH340 log/flash. SHT31 i BH1750 dijele I²C (19/20).
 - Konektori su mali JST (na Sunton/Guition pločama najčešće 1,25 mm 4-pin; pitch provjeri na fotki oglasa prije narudžbe).
 
 ## Tabela: Srbija vs AliExpress
