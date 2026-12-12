@@ -1,5 +1,23 @@
 # Korpa za prvi komad (Guition ESP32-8048S070 + senzori)
 
+> **Dopuna 12.12. (lekcije iz tuđih buildova):** konačan plan sa redoslijedom, tabelom grešaka i dopunjenom korpom je u [Surface-plan-kupovine.pdf](Surface-plan-kupovine.pdf). Dodato: 2. LD2410C (test kroz staklo, rezerva), ploča i senzori kao **dvije odvojene narudžbe** (ploča sama sigurno ispod 50 €), crna mat boja/filc za unutrašnjost rama, silikonske odbojnice za staklo, kondenzator 1000 µF/10 V na 5 V ulaz. Novi zbir: elektronika ~80–87 €, sa pirolitičkim staklom ~110–140 €.
+
+## Lekcije iz tuđih buildova (kratko)
+
+| Greška | Mjera |
+|---|---|
+| Siv pravougaonik ekrana kroz ogledalo | crna pozadina UI, BH1750 noću spušta backlight, LD2410C gasi kad nikog nema |
+| Vidi se unutrašnjost rama | unutrašnjost i zadnja ploča mat crno, crna traka oko ekrana |
+| Ekran nije priljubljen (dupla slika) | EVA pjena pritiska ekran uz staklo |
+| Bijele mrlje na IPS od pritiska | meka pjena, ravnomjeran pritisak |
+| Radar ne vidi kroz premaz ogledala | LD2410C iza drveta rama, test prije zatvaranja |
+| Lažno prisustvo LD2410 | max gate 3–4, pragovi po gate-u kad je ram zatvoren |
+| S3 RGB slika pliva uz Wi-Fi | bounce buffer, PCLK 12–16 MHz, cache line 64B, XIP iz PSRAM |
+| Pogrešan pinout 4,3" vs 7", revizije v1.1/v1.3 | pinout baš za 8048S070, provjeriti reviziju |
+| Brownout resetovi | dobar 5 V/2 A adapter, kabl ≤2 m, 1000 µF |
+| Težina stakla (4 mm ≈ 3,5 kg) | brušene ivice, utor ≥35 mm, odbojnice, 2 kuke |
+| Ram se ne može otvoriti | zadnja ploča na šarafe, USB-C dostupan |
+
 Stanje: 12.12.2026. Kurs ~117 RSD = 1 €. Zamjenjuje BOM za 10.1" P4 (`bom.md`), koji ostaje kao premium varijanta.
 "(procjena)" = cijena nije provjerena na konkretnom oglasu danas, raspon iz pretrage.
 
