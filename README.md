@@ -1,4 +1,4 @@
-# Surface (TechMirror)
+# Surface
 
 Pametno ogledalo: polupropusno staklo, iza njega ekran. Prvo ogledalo pravim za sebe, a kasnije, ako se pokaže dobro, custom ogledala za kupce.
 
