@@ -8,15 +8,22 @@ Izvor: hardver nit + [Espressif LCD FAQ](https://docs.espressif.com/projects/esp
 | Funkcija | Pin | Napomena |
 |---|---|---|
 | Backlight | GPIO2 (PWM, LEDC) | gašenje kad nema nikoga, BH1750 za noćno zatamnjenje |
-| LD2410C | P1 konektor: GPIO43 (TX) / GPIO44 (RX) | to je UART0 (vidi rizik ispod) |
+| LD2410C | OUT na GPIO17 (UART1 na 17/18 samo za debug) | ne na P1/UART0, vidi ispod |
 | I²C (SHT31, BH1750) | GPIO19 / GPIO20 | dijeli se sa USB D-/D+ |
 
 4,3" i 7" varijante imaju različite pinove, a revizije v1.1 i v1.3 traže različit init panela. BSP mora imati izbor revizije u Kconfig-u.
 
-### Rizik: UART0 i USB su oba zauzeti
-- GPIO43/44 su UART0, preko kog ide i flash/log (CH340 na ploči). LD2410C na istim linijama znači da se log i senzor sudaraju, a flashing može smetati senzoru.
-- GPIO19/20 su USB-Serial-JTAG. Kad tu radi I²C, nema ni USB konzole.
-- Prijedlog: log isključen ili preusmjeren u produkciji (`CONFIG_ESP_CONSOLE_NONE` ili samo greške), LD2410C na UART1 preko GPIO matrice na drugi slobodan pin ako ga ploča izvodi. Provjeriti na ploči prije nego što se sve zalemi.
+### Rješenje za UART0 / USB konflikt (nije provjereno na ploči)
+Po [espboards pinoutu](https://espboards.dev/esp32/cyd-esp32-8048s070/) nijedan pin nije potpuno slobodan:
+- P4/P5: GPIO17, GPIO18 (idu i ka I2S pojačalu za zvučnik, koji ne koristimo)
+- P2: GPIO11/12/13 (SD kartica, ne koristimo)
+
+Plan:
+1. **Primarno:** LD2410C podešen jednom preko Bluetooth-a (HLKRadarTool), firmware čita samo njegov **OUT pin** (digitalno prisustvo) na GPIO17. Najmanje koda, nema UART parsiranja.
+2. Za debug energije po gate-ovima: UART1 preko GPIO matrice na GPIO17/18 (ili GPIO11/12 ako pojačalo opterećuje liniju).
+3. UART0 (43/44) ostaje za CH340 log i flash, I²C na 19/20.
+
+Bring-up: izmjeriti da li I2S pojačalo vuče GPIO17/18 (pull, ulazna impedansa).
 
 ### Stabilnost slike (RGB panel "pliva" uz Wi-Fi / flash)
 - bounce buffer u `esp_lcd_rgb_panel`
