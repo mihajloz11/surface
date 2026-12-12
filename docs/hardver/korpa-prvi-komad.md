@@ -1,24 +1,36 @@
 # Korpa za prvi komad
 
-> **ODLUKA 12.12. (poslije provjere Maline314):** ploča je **Waveshare ESP32-S3-LCD-7 bez touch-a iz Maline314, 3.990 RSD sa PDV-om** (1 na stanju). Guition ESP32-8048S070 sa AliExpress-a je rezerva. Sve ispod o Guition-u važi samo ako Malina nema ploču.
+> **ODLUKA 12.12. popodne:** sva elektronika iz **Maline314** (Beograd). AliExpress ne treba. Guition ESP32-8048S070 sa AliExpress-a je samo rezerva, ako Malina proda zadnju ploču.
 
-## Finalna korpa (najpovoljnije po stavci)
+## Finalna korpa: Malina314 (cijene sa PDV, 12.12.)
 
-| Stavka | Izvor | Cijena (sa PDV) |
-|---|---|---|
-| [Waveshare ESP32-S3-LCD-7, bez touch-a](https://malina314.com/proizvod/esp32-s3-7inch-display-nt/) (IPS 800×480, 345 nita) | Malina314 | 3.990 RSD |
-| [Waveshare HMMD mmWave 24 GHz](https://malina314.com/proizvod/human-micro-motion-detection/) × 2 | Malina314 | 718 RSD |
-| [Adapter USB-C 5 V / 3 A](https://malina314.com/proizvod/strujni-adapter-napajanje-usb-tip-c-5v-3a/) | Malina314 | 790 RSD |
-| [USB-C produžni ugaoni](https://malina314.com/proizvod/usb-c-extension-cable-b/) (opciono) | Malina314 | 490 RSD |
-| SHT31 + BH1750 + Dupont | AliExpress | ~1.040 RSD sa PDV |
-| Pjena, traka, crna boja/filc, odbojnice, 1000 µF, kuke | gvožđara/Kelco | ~1.950 RSD |
-| **Elektronika + sitnice** | | **~8.980 RSD (~77 €)** |
-| Staklo 50×70, 4 mm, ~20% | staklorezac | ~3.500–6.000 RSD |
-| **Prvi komad bez stolara** | | **~107–127 €** |
+| Stavka | Cijena |
+|---|---|
+| [Waveshare ESP32-S3-LCD-7, bez touch-a](https://malina314.com/proizvod/esp32-s3-7inch-display-nt/) (IPS 800×480, 345 nita, **1 na stanju**) | 3.990 |
+| [Waveshare HMMD mmWave 24 GHz](https://malina314.com/proizvod/human-micro-motion-detection/) × 2 | 718 |
+| [BME280](https://malina314.com/proizvod/bme280-senzor-tem-vl-vaz-prit/) (I²C; DHT22 1.190 traži slobodan GPIO kojeg nema) | 1.790 |
+| [Adapter USB-C 5 V / 3 A](https://malina314.com/proizvod/strujni-adapter-napajanje-usb-tip-c-5v-3a/) | 790 |
+| [Jumper Ž/Ž 40 kom](https://malina314.com/proizvod/set-jumper-kablova-f-f-10-boja-40-kablova-po-20cm/) | 199 |
+| **Ukupno** | **7.487 RSD (~64 €)** |
+| [USB-C produžni ugaoni](https://malina314.com/proizvod/usb-c-extension-cable-b/) (opciono) | 490 |
 
-Poređenje: Guition na Ali-ju sa PDV ~4.820 RSD; Elektroleum LD2410B 1.300 RSD; Malina BME280 1.790 RSD; Malina nema SHT31/BH1750.
+Preuzimanje: magacin Ratka Mitrovića 75V, Beograd (plaćeno na sajtu), ili kurir. Senzor svjetla izbačen (Malina nema BH1750, a Waveshare ne može PWM prigušivanje): noćni režim po satu i zalasku sunca. Kondenzator 1000 µF samo ako bude resetova (Kelco).
 
-Minus Waveshare ploče: backlight samo on/off (CH422G EXIO2), bez PWM zatamnjenja. Noću radar gasi ekran, UI spušta svjetlinu teksta. Radar: OUT pin na digitalni ulaz (sensor header), UART samo za podešavanje.
+Gvožđara: pjena, 3M traka, crna traka, crna boja/filc, odbojnice, kuke ≈ 1.900 RSD. **Elektronika + sitnice ≈ 9.400 RSD (~80 €); sa staklom ~110–132 €.**
+
+## Ista/slična ploča drugdje (do vrata)
+
+| Ploča | Gdje | Do vrata | Čekanje | PWM |
+|---|---|---|---|---|
+| Waveshare ESP32-S3-LCD-7 | Malina314 | **3.990** | odmah | ne |
+| Guition 8048S070 | AliExpress (akcija) | ~3.800–4.820 sa PDV | 2–4 sed. | da |
+| Zamjenski 7" S3 ([oglas](https://www.aliexpress.com/item/1005012795233320.html)) | AliExpress | 5.708 + PDV ako nije uračunat | 2–4 sed. | ? |
+| Elecrow CrowPanel 7" S3 touch, nekorišćen | KupujemProdajem, Novi Sad | 4.860 + pošta | dani | ? |
+| Waveshare ESP32-S3-Touch-LCD-7 | Elektroleum | 5.000 | po porudžbini | ne |
+| Guition 8048S070C | TinyTronics NL | 37 € + EU dostava + PDV | — | ukinut |
+| Temu | — | nije provjereno (sajt traži ručnu verifikaciju) | — | — |
+
+Nijedan domaći prodavac nema Guition 8048S070. Pobjednik: Malina.
 
 ---
 
