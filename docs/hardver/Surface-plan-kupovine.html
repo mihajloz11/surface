@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="sr"><head><meta charset="utf-8"><title>Surface: plan kupovine</title>
+<style>
+@page{size:A4;margin:15mm 14mm}
+body{font:10.5pt/1.45 "Helvetica Neue",Arial,sans-serif;color:#111}
+h1{font-size:24pt;margin:0 0 2px;font-weight:600}
+.sub{color:#555;margin:0 0 14px}
+h2{font-size:15pt;margin:16px 0 8px;padding-top:6px;border-top:3px solid #111;break-after:avoid}
+p{margin:4px 0}
+a{color:#0645ad;text-decoration:none}
+.opt{border:1px solid #bbb;padding:8px 10px;margin:0 0 8px;break-inside:avoid}
+.opt.win{border:3px solid #111;background:#fff8c4}
+.head{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.name{font-size:11.5pt;font-weight:700}
+.price{font-weight:700;white-space:nowrap}
+.tag{display:inline-block;background:#111;color:#ffe600;font-size:8.5pt;font-weight:700;padding:1px 7px;margin-right:6px;vertical-align:middle}
+.desc{margin:3px 0 5px;color:#333}
+.pm{display:grid;grid-template-columns:1fr 1fr;gap:10px;font-size:9.5pt}
+.pm div::before{font-weight:700;margin-right:4px}
+.plus::before{content:"+";color:#0a7d2c}
+.minus::before{content:"−";color:#b00}
+.where{font-size:9.5pt;margin-top:5px}
+.where b{margin-right:4px}
+.box{background:#111;color:#fff;padding:8px 12px;margin:4px 0 12px;font-size:10.5pt}
+.box b{color:#ffe600}
+table{width:100%;border-collapse:collapse;font-size:9.8pt;margin:6px 0}
+th{background:#111;color:#fff;text-align:left;padding:5px 6px}
+td{border-bottom:1px solid #ccc;padding:5px 6px;vertical-align:top}
+tr.sum td{font-weight:700;border-top:2px solid #111}
+.note{font-size:8.8pt;color:#555}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:6px 0 12px}
+.steps div{background:#eee;padding:7px 9px;font-size:9.5pt}
+.steps b{display:block;font-size:13pt}
+.new{background:#0a7d2c;color:#fff;font-size:8pt;font-weight:700;padding:0 5px;margin-left:4px}
+td.m{width:46%}
+pre{white-space:pre-wrap;background:#f3f3f3;padding:8px 10px;font:9.5pt/1.4 "Helvetica Neue",Arial;border-left:3px solid #111}
+ol li,ul li{margin:2px 0}
+table.k{break-inside:avoid}
+p{break-after:avoid}
+.ref{display:grid;grid-template-columns:1fr 1.25fr 1.25fr;gap:8px;margin:6px 0}
+.ref img{width:100%;height:190px;object-fit:cover;border:1px solid #999}
+.cap{font-size:8.5pt;color:#444}
+</style></head><body>
+<h1>Surface: plan kupovine prvog ogledala</h1>
+<p class="sub">50×70 cm · Waveshare ESP32-S3-LCD-7 (Malina314) + senzori + pirolitičko staklo · stanje 12.12.2026 · 1 € ≈ 117 RSD</p>
+
+<div class="box">Kratko: <b>sva elektronika iz Maline314 u Beogradu</b> (ploča, 2 radara, BME280, adapter, kablovi: 7.487 RSD, odmah, sa garancijom), <b>sitnice iz gvožđare</b>, <b>staklo kod staklorezca</b> (3 ponude). AliExpress ne treba. Sa staklom <b>~110–132 €</b>, bez stolara. Ploča: <b>1 komad na stanju</b>, naruči danas.</div>
+
+
+<h2>0. Referentni izgled: ovako će izgledati</h2>
+<div class="ref">
+<div><img src="img/build-esp32-mirror.jpg"><div class="cap">Gotovo ogledalo u hodniku, 7" zona iza stakla.</div></div>
+<div><img src="img/build-esp32-closeup.jpg"><div class="cap">Izbliza: sat, temperatura, prognoza na crnoj pozadini.</div></div>
+<div><img src="img/build-esp32-back.jpg"><div class="cap">Poleđina: crno, ekran uz staklo, jedan USB-C kabl.</div></div>
+</div>
+<p><b>Ovo je skoro naš build:</b> ista klasa ploče (ESP32-8048S070 bez touch-a; naša Waveshare ima isti čip, istu rezoluciju i isti 7" IPS), staklo Mirropane chrome 4 mm (8% propuštanja), drveni ram od lokalnog ramara, ekran u kućištu zalijepljen uz staklo, napajanje jednim USB-C kablom kroz dno rama. Ekran je ugašen dok se ne aktivira, pa pali info na 2 minuta. Mi umjesto prekidača koristimo LD2410C. Izvor: <a href="https://community.home-assistant.io/t/smart-mirror-with-ha-openhasp-a-7-display-powered-by-esp32/696095">Home Assistant community, "Smart mirror with openHASP, 7" display powered by ESP32"</a>.</p>
+<p class="note">Šta preuzimamo: info-only (bez touch-a, ostaje čisto), ekran se pali samo kad treba, mala zona u gornjem dijelu. Šta radimo drugačije: staklo sa nešto više propuštanja (vidi 4.), jer je 8% čitljivo u hodniku ali tamnije u svijetloj sobi; slova bez odsječenih repova (komentar sa foruma), veći font.</p>
+<div class="steps">
+<div><b>1. Danas</b>Malina314: cijela korpa (ploča ima 1 komad); upit za 3 staklorezca</div>
+<div><b>2. Kad preuzmeš</b>bring-up na stolu, test radara iza drveta i iza uzorka stakla, izmjeri ploču</div>
+<div><b>3. Tek onda</b>staklo po mjeri, stolar dobija tačne mjere, sitnice iz Srbije, montaža</div>
+</div>
+
+<h2>1. Greške iz tuđih buildova i naša mjera</h2>
+<p class="note">Skupljeno sa MagicMirror foruma, Espressif FAQ-a za RGB ekrane, LVGL foruma i vodiča za LD2410. Izvori su na kraju.</p>
+<table>
+<tr><th>Tipična greška</th><th>Da li nas pogađa</th><th class="m">Šta radimo</th></tr>
+<tr><td><b>Siv pravougaonik ekrana</b> se vidi kroz ogledalo, naročito noću (backlight curi i kad je slika crna)</td><td>Da, svaki LCD</td><td>UI samo na čisto crnoj pozadini. Noću (po satu i zalasku sunca) UI spušta svjetlinu teksta (Guition: i backlight preko GPIO2 PWM). Kad nikog nema, radar gasi backlight potpuno.</td></tr>
+<tr><td><b>Vidi se unutrašnjost rama</b> kroz staklo tamo gdje nema ekrana (kablovi, drvo, zid)</td><td>Da</td><td>Cijela unutrašnjost i zadnja ploča mat crno (boja ili crni filc). Oko ekrana crna mat traka da se ne vidi ivica panela.<span class="new">NOVO u korpi</span></td></tr>
+<tr><td><b>Ogledalo izgleda kao "ekran"</b>, a ne kao ogledalo, kad je stalno upaljeno (žalba ukućana u jednom buildu)</td><td>Da</td><td>Ekran ugašen dok niko ne priđe, pa ~2 minuta info. Mala zona, ne cijelo staklo.</td></tr>
+<tr><td><b>Duplikat slike / mutno</b> jer ekran nije priljubljen uz staklo</td><td>Da</td><td>Ekran pritisnut uz staklo mekom EVA pjenom sa zadnje strane. Ne lijepiti ekran za staklo.</td></tr>
+<tr><td><b>Bijele mrlje na IPS panelu</b> od prejakog pritiska</td><td>Da</td><td>Pjena 3–5 mm, bez šarafa direktno na panel, pritisak ravnomjeran po ivicama.</td></tr>
+<tr><td><b>Radar ne vidi kroz ogledalo</b> (metalni premaz guši 24 GHz; na forumu jednima radi, drugima ne)</td><td>Da, rizik</td><td>Radar ide <b>iza drveta</b> na gornjoj ili donjoj letvici rama, ne iza stakla. Test prije nego stolar zatvori ram. Kupujemo 2 komada.<span class="new">NOVO</span></td></tr>
+<tr><td><b>Lažno prisustvo</b> LD2410: ventilator, zavjese, susjedna soba, metal pored senzora</td><td>Moguće</td><td>Ograničiti daljinu na ~2–3 m (gate 3–4), podesiti pragove po gate-u u HLKRadarTool aplikaciji kad je ram zatvoren.</td></tr>
+<tr><td><b>Slika "pliva" ili treperi</b> na ESP32-S3 RGB ekranu dok radi Wi-Fi (PSRAM dijeli magistralu sa flash-om)</td><td>Da, poznato za ovu ploču</td><td>Firmware: bounce buffer, PCLK ~12–16 MHz, <code>DATA_CACHE_LINE_64B</code>, 240 MHz, XIP iz PSRAM-a, bez upisa u flash dok se crta. Javljeno softverskoj niti.</td></tr>
+<tr><td><b>Pogrešan pinout</b>: 4,3" i 7" Sunton/Guition imaju različite pinove; revizije v1.1 i v1.3 traže različit init</td><td>Da</td><td>Koristiti pinout baš za kupljenu ploču (Waveshare wiki; za Guition provjeriti reviziju v1.1/v1.3).</td></tr>
+<tr><td><b>Resetovi (brownout)</b> kad Wi-Fi šalje a backlight je pun, zbog slabog adaptera ili tankog dugog kabla</td><td>Da</td><td>Pravi 5 V / 2 A adapter, kabl max 2 m (ne najtanji). Kondenzator 1000 µF na 5 V ulaz kao rezerva.<span class="new">NOVO</span></td></tr>
+<tr><td><b>Toplota</b> zatvorena u ramu</td><td>Slabo (ploča ~2–3 W)</td><td>2 otvora (dole i gore) u zadnjoj ploči. BME280 kod donjeg otvora, dalje od ploče.</td></tr>
+<tr><td><b>Ne mogu da otvore ram</b> kad treba nešto popraviti ili flešovati</td><td>Da</td><td>Zadnja ploča na šarafe, USB-C ploče dostupan bez skidanja stakla.</td></tr>
+<tr><td><b>Teško staklo</b> ispadne ili pukne u ramu</td><td>Da (4 mm ≈ 3,5 kg)</td><td>Brušene ivice, utor ≥ 35 mm, silikonske odbojnice između stakla i drveta, dvije kuke/D-prstena.<span class="new">NOVO</span></td></tr>
+<tr><td><b>Wi-Fi slab</b> jer je ploča u metalnom kućištu ili iza metala</td><td>Ne, ram je drven</td><td>Antenu ploče ne pokrivati folijom ni metalnim nosačem.</td></tr>
+<tr><td><b>Pretamno staklo</b>: klasično špijunsko (8–11%) guta svjetlo malog ekrana</td><td>Djelimično</td><td>Tražimo ~20% (MirroView). 8% radi (referentni build), ali tamnije. Test sa uzorkom prije sječenja.</td></tr>
+<tr><td><b>Folija</b>: mjehurići, talasast odraz</td><td>Ne, idemo na staklo</td><td>Pirolitičko staklo. Folija samo kao rezerva ako staklo bude preskupo.</td></tr>
+<tr><td><b>Prevelika očekivanja od softvera</b> (gotovi buildovi završe kao "igračka")</td><td>Djelimično</td><td>Mali, jasan skup: sat, vrijeme, kalendar, notifikacije, Spotify. Velika slova, bez animacija.</td></tr>
+</table>
+
+<h2>2. Konačna korpa: sve iz Maline314</h2>
+<p>Jedna narudžba, jedna dostava, bez carine i čekanja. Cijene sa PDV-om, provjerene na sajtu 12.12. Preuzimanje: magacin Ratka Mitrovića 75V, Beograd (plaćeno na sajtu), ili kurirom.</p>
+<table class="k">
+<tr><th>Stavka</th><th>Cijena</th><th>Napomena</th></tr>
+<tr><td><a href="https://malina314.com/proizvod/esp32-s3-7inch-display-nt/">Waveshare ESP32-S3-LCD-7, bez touch-a</a></td><td>3.990</td><td>7" IPS 800×480, 345 nita. <b>1 na stanju.</b></td></tr>
+<tr><td><a href="https://malina314.com/proizvod/human-micro-motion-detection/">Waveshare HMMD mmWave 24 GHz</a> × 2</td><td>718</td><td>prisustvo; drugi za test i rezervu</td></tr>
+<tr><td><a href="https://malina314.com/proizvod/bme280-senzor-tem-vl-vaz-prit/">BME280</a> (temperatura, vlaga, pritisak)</td><td>1.790</td><td>I²C, ide na isti header. DHT22 (1.190) je jeftiniji, ali traži poseban GPIO, a slobodnog nema.</td></tr>
+<tr><td><a href="https://malina314.com/proizvod/strujni-adapter-napajanje-usb-tip-c-5v-3a/">Adapter USB-C 5 V / 3 A</a></td><td>790</td><td>sertifikovan, 1,2 m kabl</td></tr>
+<tr><td><a href="https://malina314.com/proizvod/set-jumper-kablova-f-f-10-boja-40-kablova-po-20cm/">Jumper kablovi Ž/Ž, 40 kom</a></td><td>199</td><td>senzori na header ploče</td></tr>
+<tr><td><a href="https://malina314.com/proizvod/usb-c-extension-cable-b/">USB-C produžni ugaoni</a> (opciono)</td><td>490</td><td>samo ako kabl mora da skrene uz ram</td></tr>
+<tr class="sum"><td>Ukupno Malina (bez opcionog)</td><td>7.487 RSD</td><td>~64 €, + kurir ako ne preuzimaš lično</td></tr>
+</table>
+<p class="note"><b>Senzor svjetla izbačen.</b> Malina nema BH1750 (samo set od 37 senzora za 2.890 RSD), a Waveshare ploča ionako ne može da priguši backlight. Noćni režim radimo po satu i zalasku sunca (iz prognoze), a radar gasi ekran kad nikog nema. <b>Kondenzator 1000 µF</b> Malina nema; uzima se samo ako bude resetova (Kelco, ~50 RSD).</p>
+<p><b>Gvožđara, papirnica</b></p>
+<table class="k">
+<tr><th>Stavka</th><th>Cijena</th><th>Napomena</th></tr>
+<tr><td>EVA pjena 3–5 mm, 3M dvostrana traka</td><td>~500 RSD</td><td>pritiskanje ekrana uz staklo</td></tr>
+<tr><td>Crna mat traka</td><td>~300 RSD</td><td>maska oko ekrana</td></tr>
+<tr><td>Crna mat boja u spreju ili crni filc</td><td>~400 RSD</td><td>poleđina stakla van ekrana, unutrašnjost rama</td></tr>
+<tr><td>Silikonske odbojnice za staklo</td><td>~200 RSD</td><td>staklo ne dodiruje drvo direktno</td></tr>
+<tr><td>D-prstenovi/kuka, šarafi, vezice</td><td>~500 RSD</td><td>kačenje i kablovi</td></tr>
+<tr class="sum"><td>Ukupno sitnice</td><td>~1.900 RSD</td><td>~16 €</td></tr>
+</table>
+<div style="break-inside:avoid"><table class="k">
+<tr><th>Zbir</th><th>RSD</th><th>€</th></tr>
+<tr><td>Elektronika (Malina) + sitnice (gvožđara)</td><td>~9.400</td><td>~80</td></tr>
+<tr><td>Pirolitičko staklo 50×70, 4 mm, ~20% (okvirno, konačno po ponudi)</td><td>~3.500–6.000</td><td>~30–50</td></tr>
+<tr class="sum"><td>Prvi komad, bez stolara</td><td>~12.900–15.400</td><td>~110–132</td></tr>
+</table>
+<p class="note">Cijene iz Maline314 su provjerene na sajtu 12.12. Sitnice iz gvožđare su procjene. Ako staklo bude preskupo, rezerva je obično staklo + folija (~2.000–2.500 RSD), pa je komplet ~100 €.</p></div>
+
+
+<h2>2b. Ista ili slična ploča drugdje (ukupno do vrata)</h2>
+<table class="k">
+<tr><th>Ploča</th><th>Gdje</th><th>Do vrata</th><th>Čekanje</th><th>Prigušivanje</th></tr>
+<tr><td><b>Waveshare ESP32-S3-LCD-7, bez touch-a</b></td><td><a href="https://malina314.com/proizvod/esp32-s3-7inch-display-nt/">Malina314</a></td><td><b>3.990</b> (+ kurir)</td><td>odmah</td><td>ne (samo on/off)</td></tr>
+<tr><td>Guition ESP32-8048S070, bez touch-a</td><td><a href="https://www.aliexpress.com/item/1005008500705188.html">AliExpress</a>, akcija</td><td>~3.800–4.820 sa PDV</td><td>2–4 sedmice</td><td>da (GPIO2 PWM)</td></tr>
+<tr><td>Zamjenski 7" S3 oglas</td><td><a href="https://www.aliexpress.com/item/1005012795233320.html">AliExpress</a></td><td>5.708 + PDV ako nije uračunat (~7.100)</td><td>2–4 sedmice</td><td>nepoznato</td></tr>
+<tr><td>Elecrow CrowPanel 7" S3, touch, nekorišćen</td><td>KupujemProdajem, Novi Sad</td><td>4.860 + pošta</td><td>par dana</td><td>nije potvrđeno</td></tr>
+<tr><td>Waveshare ESP32-S3-Touch-LCD-7 (touch)</td><td>Elektroleum</td><td>5.000</td><td>po porudžbini</td><td>ne</td></tr>
+<tr><td>Guition 8048S070 (touch)</td><td>TinyTronics NL</td><td>37 € + EU dostava + PDV RS</td><td>—</td><td>ukinut model</td></tr>
+<tr><td>Temu</td><td>—</td><td>nije provjereno</td><td>—</td><td>sajt traži ručnu verifikaciju</td></tr>
+</table>
+<p class="note"><b>Preporuka: Waveshare iz Maline.</b> Najjeftiniji je do vrata, stiže odmah i ima garanciju. Guition iz Kine je isti ili do ~800 RSD jeftiniji samo na akciji, ali se čeka 2–4 sedmice. Jedina stvarna prednost Guition-a je PWM prigušivanje. Uz staklo ~20% i radar koji gasi ekran to je sitnica: crna IPS pozadina kroz staklo jedva se vidi. Guition ostaje rezerva ako Malina proda zadnji komad.</p>
+<p class="note"><b>Zašto ne Raspberry Pi:</b> Pi Zero 2 W (4.000 RSD) + 7" HDMI ekran + SD kartica je duplo skuplje od ploče sa ekranom, troši više i sporije se pali. Pi ima smisla tek za veliki ekran (premium linija).</p>
+
+<h2>2c. Naručivanje u BiH umjesto Srbije</h2>
+<table class="k">
+<tr><th></th><th>Srbija</th><th>BiH</th></tr>
+<tr><td>Bez carine i PDV-a</td><td>nema praga: PDV 20% od prvog eura</td><td><b>do 300 KM (~153 €) po pošiljci</b>, ni carina ni PDV (<a href="https://www.uino.gov.ba/portal/bs/informacije-gradjanima/kupovina-putem-interneta/">UIO BiH</a>)</td></tr>
+<tr><td>Iznad praga</td><td>&gt;50 €: 10% carina + 20% PDV</td><td>&gt;300 KM: 10% carina + 17% PDV (dostava ulazi u osnovicu)</td></tr>
+<tr><td>Takse</td><td>200 RSD + provizija po paketu</td><td>UIO ne navodi; kurirske službe naplaćuju svoje</td></tr>
+<tr><td>Dostava</td><td>2–4 sedmice</td><td>15–30 dana standard, kašnjenja do 45</td></tr>
+<tr class="sum"><td>Ploča sa AliExpress-a (Guition)</td><td>~4.820 RSD sa PDV</td><td>~3.800 RSD, bez PDV-a</td></tr>
+</table>
+<p class="note">Za prvi komad BiH ne mijenja odluku: Malina je ~200 RSD skuplja od Guition-a u BiH, ali je odmah i bez čekanja 2–4 sedmice. BiH se isplati za <b>seriju</b> (više ploča u jednoj pošiljci do 300 KM bez PDV-a) i za sitne senzore.</p>
+<h2>3. Rezerva: Guition sa AliExpress-a (ako Malina nema) i kako izabrati oglas</h2>
+<ul>
+<li>Naziv mora biti tačno <b>ESP32-8048S070</b> (ne 8048S043 ni 4827S043). Na 7" ploči piše IPS 800×480.</li>
+<li>U varijanti izabrati <b>Without Touch</b>. Touch kroz staklo ne radi, a skuplji je.</li>
+<li>Radnja: ocjena 95% i više, stotine prodatih komada, recenzije sa fotkama iste ploče.</li>
+<li>Na slikama provjeriti konektore (JST 1,25 mm) i da li kabl stiže uz ploču.</li>
+<li>Cijena se gleda <b>sa dostavom</b>. Choice ili besplatna dostava je obično najbolja.</li>
+<li>Ploču naručiti posebno od senzora. Svaka narudžba ispod 50 € plaća samo PDV.</li>
+<li>Radar: ako ne uzimaš HMMD iz Maline, LD2410<b>C</b> (sa Bluetooth-om i 2,54 mm pinovima), ne goli LD2410 sa sitnim konektorom. Cijene od ~130 RSD su mamac za nove kupce; realno je ~360 RSD.</li>
+<li>SHT31 i BH1750 sa I²C pinovima, napajanje 3,3–5 V.</li>
+</ul>
+
+<h2>4. Staklo i upit za staklorezca</h2>
+<pre>Dobar dan, trebam ponudu za polupropusno (two-way, "špijunsko") ogledalo,
+pirolitičko, propuštanje svjetla oko 20% (npr. Pilkington MirroView),
+50×70 cm, 4 mm, brušene ivice. Ide u drveni ram, iza njega je ekran.
+Molim cijenu, rok i da označite stranu sa premazom.
+Ako imate ostatak istog stakla, kupio bih i mali uzorak za probu.</pre>
+<ul>
+<li><b>Propuštanje je najvažniji broj.</b> MirroView ima ~20%, klasično "špijunsko" Mirropane ~8–11% (tamnije, ali referentni build pokazuje da radi). Ako nemaju MirroView, Mirropane chrome je prihvatljiv. Izbjegavati 50/50 (~45%), jer se kroz njega vidi unutrašnjost.</li>
+<li><b>Premaz okrenut ka sobi</b> (ka tebi), ekran na staklenu stranu. Tako Pilkington preporučuje, odraz je oštriji.</li>
+<li>Pitati 3 radnje (<a href="https://www.planplus.rs/beograd/stakloresci">spisak u Beogradu</a>), uporediti cijenu i rok.</li>
+<li>Ako nemaju pirolitičko: cijena za obično float staklo 4 mm 50×70, brušene ivice (za varijantu sa folijom).</li>
+<li>Uzorak služi da se prije sječenja provjeri kako ekran i LD2410C rade kroz staklo.</li>
+</ul>
+
+<h2>5. Za stolara (kad ploča stigne)</h2>
+<ul>
+<li>Utor za staklo ≥ 35 mm dubine. Mjere ploče uzeti sa prave ploče, ne iz oglasa.</li>
+<li>Zadnja ploča na šarafe, iznutra mat crna, 2 ventilaciona otvora.</li>
+<li>Gornja ili donja letvica: mjesto za LD2410C iza drveta (tanje drvo na tom mjestu, ~5–8 mm).  </li>
+<li>Otvor za USB-C kabl, nosači koji drže pjenu i ekran uz staklo.</li>
+</ul>
+
+<h2>Izvori</h2>
+<p class="note">
+<a href="https://docs.espressif.com/projects/esp-faq/en/latest/software-framework/peripherals/lcd.html">Espressif FAQ: RGB LCD drift i Wi-Fi</a> ·
+<a href="https://www.atomic14.com/esp32/boards/sunton-esp32-8048s070/">atomic14: ESP32-8048S070</a> ·
+<a href="https://forum.lvgl.io/t/esp32-8048s070-7inch-display-platformio-problem-with-flickering/22112">LVGL forum: treperenje 8048S070</a> ·
+<a href="https://forum.magicmirror.builders/post/118163">MagicMirror forum: radar iza ogledala</a> ·
+<a href="https://esp32.co.uk/ld2410-tuning-false-presence-esphome-sensitivity-guide/">LD2410: lažno prisustvo i podešavanje</a> ·
+<a href="https://www.espboards.dev/esp32/cyd-esp32-8048s070/">espboards: pinout 8048S070</a> ·
+<a href="https://community.home-assistant.io/t/smart-mirror-with-ha-openhasp-a-7-display-powered-by-esp32/696095">HA community: referentni build</a> · <a href="https://www.pilkington.com/~/media/Pilkington/Site%20Content/USA/Architects/ATS%20191%20MirroView%20Design%20Fab%20Install%202015-04-17%20NSG%20format.pdf">Pilkington MirroView tehnički list</a> · <a href="https://www.twowaymirrors.com/diy-smart-mirror/">twowaymirrors: DIY vodič</a> · <a href="https://www.uino.gov.ba/portal/bs/informacije-gradjanima/kupovina-putem-interneta/">UIO BiH</a> · <a href="https://malina314.com/">Malina314</a> · <a href="https://www.waveshare.com/wiki/ESP32-S3-Touch-LCD-7">Waveshare wiki ESP32-S3-LCD-7</a> · <a href="https://www.waveshare.com/wiki/HMMD_mmWave_Sensor">Waveshare HMMD</a> · <a href="https://www.021.rs/info/srbija/437780/posta-srbije-uvela-naplatu-carinske-deklaracije">021.rs: carina</a>
+</p>
+</body></html>
