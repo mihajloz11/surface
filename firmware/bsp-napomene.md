@@ -12,11 +12,11 @@ Kupuje se u Malini314 (Beograd). Wiki: [ESP32-S3-Touch-LCD-7](https://www.wavesh
 | Backlight | **samo on/off**, nema PWM zatamnjenja |
 | Prisustvo | Waveshare HMMD mmWave (S3KM1110, 24 GHz): OUT pin na GPIO sa sensor/ADC (PH2.0) headera kao digitalni ulaz |
 | Podešavanje radara | jednom preko UART-a eksternim USB-TTL-om; UART ploče ostaje za log |
-| I²C | SHT31 (0x44) + BH1750 (0x23) na I²C headeru, dijele bus sa CH422G (bez sudara adresa) |
+| I²C | BME280 (0x76 ili 0x77) na I²C headeru, dijeli bus sa CH422G (bez sudara adresa) |
 
 Posljedice za firmware:
 - BSP mora imati CH422G drajver prije inicijalizacije panela (reset i backlight idu kroz njega). Ako I²C bus "zaglavi", ekran ne može ni da se upali: I²C greške moraju imati recovery (bus clear + reinit).
-- Zatamnjenje nije hardversko: radar gasi ekran, a kad je upaljen, UI noću (po BH1750 i satu) spušta svjetlinu teksta (siva umjesto bijele). Pozadina ostaje #000, pa siva ne pravi pravougaonik.
+- Zatamnjenje nije hardversko: radar gasi ekran, a kad je upaljen, UI noću (po satu i zalasku sunca) spušta svjetlinu teksta (siva umjesto bijele). Pozadina ostaje #000, pa siva ne pravi pravougaonik.
 - Sve iz sekcije o stabilnosti RGB slike ispod važi i ovdje (bounce buffer, PCLK, cache 64B, XIP iz PSRAM-a).
 
 ## Guition ESP32-8048S070 (ESP32-S3, 7" 800×480 RGB): rezerva
@@ -26,9 +26,9 @@ Izvor: hardver nit + [Espressif LCD FAQ](https://docs.espressif.com/projects/esp
 ### Pinovi
 | Funkcija | Pin | Napomena |
 |---|---|---|
-| Backlight | GPIO2 (PWM, LEDC) | gašenje kad nema nikoga, BH1750 za noćno zatamnjenje |
+| Backlight | GPIO2 (PWM, LEDC) | gašenje kad nema nikoga |
 | LD2410C | OUT na GPIO17 (UART1 na 17/18 samo za debug) | ne na P1/UART0, vidi ispod |
-| I²C (SHT31, BH1750) | GPIO19 / GPIO20 | dijeli se sa USB D-/D+ |
+| I²C (BME280) | GPIO19 / GPIO20 | dijeli se sa USB D-/D+ |
 
 4,3" i 7" varijante imaju različite pinove, a revizije v1.1 i v1.3 traže različit init panela. BSP mora imati izbor revizije u Kconfig-u.
 

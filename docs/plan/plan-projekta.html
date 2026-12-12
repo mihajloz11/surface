@@ -40,7 +40,7 @@ code{font-family:"DejaVu Sans Mono",monospace;font-size:8.6pt;background:#eee;pa
 <tr><td>Ram</td><td>drvo (stolar), falc ≥35 mm, skidiva zadnja ploča, ventilacija, ekran pritisnut direktno uz staklo</td><td><span class="tag ok">izabrano</span></td></tr>
 <tr><td>Kontroler + ekran</td><td><b>Prva ploča:</b> Waveshare ESP32-S3-LCD-7 bez touch-a (7" IPS 800×480 RGB, 345 nita, 8 MB PSRAM), Malina314 Beograd. Rezerva: Guition ESP32-8048S070<br><b>Premium linija:</b> Elecrow CrowPanel Advance 10.1" ESP32-P4, 1024×600, ~65–75 € sa carinom</td><td><span class="tag pend">istražuje se</span></td></tr>
 <tr><td>Prisustvo</td><td>Waveshare HMMD mmWave (S3KM1110, 24 GHz), OUT pin na digitalni ulaz, iza drvenog dijela rama. PIR ne vidi kroz staklo.</td><td><span class="tag ok">izabrano</span></td></tr>
-<tr><td>Okolina</td><td>SHT31 (temp/vlaga, I²C), BH1750 (svjetlina sobe, I²C)</td><td><span class="tag ok">izabrano</span></td></tr>
+<tr><td>Okolina</td><td>BME280 (temp/vlaga/pritisak, I²C). Bez senzora svjetla: noćni režim po satu i zalasku sunca.</td><td><span class="tag ok">izabrano</span></td></tr>
 <tr><td>Napajanje</td><td>5 V / 3 A USB-C</td><td><span class="tag ok">izabrano</span></td></tr>
 </table>
 <p class="small">Detaljan spisak komponenti, cijene i carina su u posebnom PDF-u komponenti i u <code>docs/hardver/bom.md</code>.</p>
@@ -53,7 +53,7 @@ code{font-family:"DejaVu Sans Mono",monospace;font-size:8.6pt;background:#eee;pa
 <tr><td>Platforma</td><td>ESP-IDF 5.5.x + FreeRTOS, LVGL preko <code>esp_lvgl_port</code></td></tr>
 <tr><td>BSP (jedino vezano za ploču)</td><td><code>bsp_waveshare_s3_lcd7</code> (RGB panel, bounce buffer, CH422G expander, backlight samo on/off), <code>bsp_guition_8048s070</code> (rezerva) i <code>bsp_p4_dsi</code> (MIPI DSI, HW JPEG, Wi-Fi preko ESP32-C6)</td></tr>
 <tr><td>Stanje i događaji</td><td>centralni state store + <code>esp_event</code>, taskovi ne pričaju direktno</td></tr>
-<tr><td>Senzori</td><td>mmWave prisustvo (OUT pin), SHT31, BH1750</td></tr>
+<tr><td>Senzori</td><td>mmWave prisustvo (OUT pin), BME280</td></tr>
 <tr><td>Mreža</td><td>Wi-Fi provisioning (SoftAP + QR kod na ekranu), SNTP, HTTPS, keš poslednjih podataka</td></tr>
 <tr><td>Podešavanje</td><td>web stranica sa telefona (<code>surface-xxxx.local</code>), config u JSON-u po zajedničkoj šemi</td></tr>
 <tr><td>Update</td><td>OTA sa dvije particije i rollbackom</td></tr>
@@ -75,7 +75,7 @@ code{font-family:"DejaVu Sans Mono",monospace;font-size:8.6pt;background:#eee;pa
 <tr><td>0</td><td>Struktura repoa, odluke (ADR), config šema <span class="tag ok">gotovo</span></td><td>izbor stakla i rama, upit staklorezcu</td><td>odluke potvrđene</td></tr>
 <tr><td>1</td><td>ESP-IDF projekat, LVGL, crna pozadina, font sa č ć š ž đ, sat. Prvo u LVGL simulatoru i na S3 devkitu.</td><td>naručiti ploču za jeftinu liniju i senzore</td><td>sat radi na ekranu iza stakla</td></tr>
 <tr><td>2</td><td>Wi-Fi, SNTP, MET Norway prognoza, keš</td><td>bring-up senzora na devkitu</td><td>preživi pad interneta</td></tr>
-<tr><td>3</td><td>radar, SHT31, BH1750, gašenje ekrana, noćno zatamnjenje teksta u UI-ju</td><td>test radara kroz ram/staklo</td><td>ekran se pali kad priđem</td></tr>
+<tr><td>3</td><td>radar, BME280, gašenje ekrana, noćni režim (sat + zalazak sunca)</td><td>test radara kroz ram/staklo</td><td>ekran se pali kad priđem</td></tr>
 <tr><td>4</td><td>config stranica sa telefona, kalendar, ntfy notifikacije, Spotify, provisioning</td><td>montaža u ram</td><td>sve se podešava bez kabla</td></tr>
 <tr><td>5</td><td>OTA, watchdog, test 7 dana bez intervencije</td><td>ogledalo na zidu</td><td>v1 završen</td></tr>
 <tr><td>6</td><td>drugi BSP (P4 10.1" premium), isti config i UI</td><td>premium varijanta</td><td>isti JSON radi na obje ploče</td></tr>

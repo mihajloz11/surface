@@ -3,8 +3,8 @@
 ```
             ┌──────────────── ESP32-P4 (FreeRTOS, ESP-IDF 5.5.x) ────────────────┐
  LD2410C ──UART──► presence_task ─┐                                               │
- SHT31  ──I²C───► env_task ───────┤        ┌──────────► ui (LVGL) ──► MIPI DSI ──► 10.1" ekran
- BH1750 ──I²C───► env_task ───────┼──► state store ───┤                             │
+ BME280 ──I²C───► env_task ───────┤        ┌──────────► ui (LVGL) ──► RGB/DSI ──► ekran
+ sat + zalazak sunca ─► night_mode ┼──► state store ───┤                             │
                                   │   (event bus)     ├──────────► backlight (PWM GPIO31)
  SNTP / MET Norway / ICS ─► net_fetch_task ┘          ├──────────► mqtt client (opciono)
                                                       └──────────► http server (config sa telefona)
@@ -19,7 +19,7 @@
 | `bsp_*` | ekran, backlight, I/O expander, pinovi. Jedino mjesto vezano za ploču: `bsp_waveshare_s3_lcd7` (prva), `bsp_guition_8048s070` (rezerva), `bsp_crowpanel_p4` (premium). Vidi [bsp-napomene.md](../../firmware/bsp-napomene.md). |
 | `mirror_config` | učitavanje, validacija i čuvanje JSON configa, default vrijednosti |
 | `mirror_state` | centralno stanje + event bus (`esp_event`), taskovi ne pričaju direktno jedni s drugima |
-| `sensors` | mmWave prisustvo (OUT pin, opciono UART), SHT31, BH1750 |
+| `sensors` | mmWave prisustvo (OUT pin, opciono UART), BME280 |
 | `net` | Wi-Fi, provisioning (SoftAP + QR na ekranu), SNTP, HTTPS klijent |
 | `providers` | prognoza (MET Norway), kalendar (ICS streaming parser), keš poslednjih podataka |
 | `ui` | LVGL ekrani i widgeti, raspored po regionima iz configa |

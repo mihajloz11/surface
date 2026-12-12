@@ -8,12 +8,12 @@ Zahtjevi (Mihajlo, 2026-12-11): sat, vrijeme, kalendar, notifikacije, Spotify. P
 |---|---|---|
 | Sat + datum | SNTP | srpski nazivi dana i mjeseci, 24h |
 | Prognoza (sada + 3 dana) | MET Norway | ikonice kao LVGL slike, atribucija u ćošku |
-| Unutrašnja temp/vlaga | SHT31 | korisno za kupatilo |
+| Unutrašnja temp/vlaga/pritisak | BME280 | korisno za kupatilo |
 | Kalendar (danas + sutra) | ICS link | max 5 događaja |
 | Notifikacije | [ntfy](https://ntfy.sh) tema (vidi ispod) | poruka sa telefona ili iz skripte se pojavi na ogledalu |
 | Spotify "trenutno svira" | Spotify Web API | naslov, izvođač, omot. Samo prikaz u v1, kontrola kasnije |
 | Prisustvo | mmWave (Waveshare HMMD ili LD2410C, OUT pin) | pali/gasi ekran kad priđeš, nije vidljiv widget |
-| Auto osvjetljenje | BH1750 | na pločama sa PWM: lux → PWM. Na Waveshare S3 (samo on/off): lux → svjetlina teksta u UI-ju |
+| Noćni režim | sat + zalazak/izlazak sunca | računa se lokalno iz lat/lon (NOAA formula, bez mreže). Noću UI spušta svjetlinu teksta (siva umjesto bijele), pozadina ostaje crna |
 
 ### Notifikacije bez smart home-a
 Pošto nema Home Assistanta, notifikacije idu preko ntfy: ogledalo je pretplaćeno na jednu tajnu temu, a poruku šalješ iz ntfy aplikacije na telefonu, curl-om ili iz bilo koje skripte/automatizacije (npr. Tasker, iOS Shortcuts). Besplatno, open source, može se kasnije hostovati na svom serveru. MQTT ostaje opcija za kupce koji imaju smart home.
