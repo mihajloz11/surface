@@ -2,13 +2,13 @@
 
 Pametno ogledalo: polupropusno staklo, iza njega ekran. Prvo ogledalo pravim za sebe, a kasnije, ako se pokaže dobro, custom ogledala za kupce.
 
-## Status (2026-12-11)
+## Prvi prototip (2026-12-13)
 
 | Oblast | Stanje |
 |---|---|
-| Hardver | Izabrano: **CrowPanel Advance 10.1" ESP32-P4** + pirolitičko staklo 50×70 cm (vidi ADR 0006). Opcija B (24" + Raspberry Pi 5) dolazi kasnije. Čeka se cijena stakla. |
-| Softver | Plan i struktura repoa. Nema još firmware koda. |
-| Biznis | Namjerno odloženo dok prvo ogledalo ne radi. |
+| Hardver | **Waveshare ESP32-S3-LCD-7** sa ugrađenim kontrolerom, postojeći HMMD i DHT11. Za format 50 × 70 cm prvo se proba sivi Stopsol 4 mm. |
+| Nabavka | Ekran je 3.990 RSD na provjeri 13.12.2026. Otvorene su cijene gotovog stakla i rama te potvrda propusnosti. |
+| Softver | Arhitektura i BSP napomene. Prvi korak je Waveshare demo i odvojena proba senzora. |
 
 ## Gdje je šta
 
@@ -19,7 +19,7 @@ docs/
   softver/        arhitektura, moduli, config/MQTT format, plan faza
   istrazivanje/   postojeći projekti i proizvodi, potencijal
   biznis/         prazno namjerno, radi se na kraju
-firmware/esp32-p4/   ESP-IDF + LVGL firmware (opcija C)
+firmware/            BSP napomene i plan ESP-IDF + LVGL
 platform-linux/      Raspberry Pi verzija (opcija B), kasnije
 config/              zajednička JSON šema i profili (važi za C i B)
 hardware/            okvir (CAD) i šema povezivanja
@@ -27,6 +27,6 @@ hardware/            okvir (CAD) i šema povezivanja
 
 ## Početak čitanja
 
-1. [docs/hardver/README.md](docs/hardver/README.md): šta kupujemo
-2. [docs/odluke/README.md](docs/odluke/README.md): ključne odluke
-3. [docs/softver/plan-faza.md](docs/softver/plan-faza.md): redoslijed rada
+1. [Spisak za kupovinu (PDF)](docs/plan/Surface-kupovina.pdf) i [plan sastavljanja (PDF)](docs/plan/Surface-plan-kupovine.pdf)
+2. [Detaljni plan](docs/plan/Surface-plan-kupovine.md), [inventar](docs/plan/Surface-inventar.md) i [poređenja s izvorima](docs/plan/Surface-istrazivanje.md)
+3. [Odluke o arhitekturi](docs/odluke/README.md) i [plan softverskih faza](docs/softver/plan-faza.md)

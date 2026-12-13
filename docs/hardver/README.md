@@ -1,6 +1,8 @@
-# Hardver
+# Hardver — ranije konfiguracije
 
-Izabrana konfiguracija: **C, kompaktno ogledalo**. Dijelovi su birani tako da senzori, staklo (isti materijal) i način povezivanja pređu na opciju B bez bacanja.
+Za prvi prototip važi [aktuelni plan za Waveshare 7″, HMMD, DHT11 i ogledalo 50 × 70 cm](../plan/Surface-plan-kupovine.md). Ovaj dokument čuva ranije CrowPanel i Raspberry Pi varijante.
+
+Ranija konfiguracija C za kompaktno ogledalo. Dijelovi su birani tako da senzori, staklo (isti materijal) i način povezivanja pređu na opciju B bez bacanja.
 
 Poređenje svih opcija: [konfiguracije.md](konfiguracije.md). Optika i zašto UI mora biti crn: [staklo-i-ekran.md](staklo-i-ekran.md).
 
@@ -34,7 +36,7 @@ Rezerve ako CrowPanel nije dostupan: Waveshare ESP32-P4-WIFI6 7" (~$80–90) ili
 - Wi-Fi ide preko ESP32-C6 koprocesora (`esp_hosted` / `esp_wifi_remote`). U Elecrow lekciji za ekran to nije pokriveno, treba provjeriti u Wi-Fi lekciji.
 - Izvor: [Elecrow P4 IDF 07 Turn on the Screen](https://www.elecrow.com/wiki/P4_IDF_07_Turn_on_the_Screen.html), [kurs PDF](https://www.elecrow.com/download/product/DHE04107D/Advance_HMI_P4_7inch_Course_V1.1.pdf)
 
-## Aktuelna preporuka hardver niti (čeka potvrdu): CrowPanel Advance 10.1" ESP32-P4
+## Veća CrowPanel varijanta iz ranijeg plana
 
 1024×600 IPS, ~400 nita, ESP32-C6 (Wi-Fi 6), na lageru, $53.90–60.45. Vidljiva zona ~222×130 mm. Za firmware ništa se ne mijenja u odnosu na 7" P4 (ista rezolucija, MIPI DSI, HW JPEG), samo BSP pinovi i backlight treba provjeriti u Elecrow wiki-ju za 10.1" model. Staklo onda mora biti veće od 30×40 cm.
 

@@ -1,5 +1,7 @@
 # Staklo i ekran: optika
 
+Za izabrani ekran i staklo pogledaj [plan prototipa](../plan/Surface-plan-kupovine.md) i [poređenje konkretnih premaza](../plan/Surface-istrazivanje.md). Omjeri i modeli ispod su pretpostavke ranije konfiguracije.
+
 ## Staklo
 
 | Opcija | Kvalitet | Za šta |
