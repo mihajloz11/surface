@@ -85,20 +85,20 @@ for o in meshes:
             bsdf.inputs["Emission Strength"].default_value = 1.5
 
 STEPS = [
-    (["letva_"], "radial", 0.45, "1. Drveni ram: 4 letve 45×45, spoj pod 45°, falc 10×39 mm"),
-    (["podmetac_stakla", "staklo"], "back", 0.55, "2. Filc na prednji rub, podmetači u falc, staklo premazom ka sobi"),
-    (["drzac_stakla"], "back", 0.25, "3. 8 držača stakla (3D print) + filc, vijci 3,5×30 u zid falca"),
-    (["nosac_ekrana"], "back", 0.30, "4. Nosač ekrana (3D print) – 3M VHB traka na staklo"),
-    (["lcd", "aktivna_zona", "pcb", "esp32_s3_modul", "usb_c"], "back", 0.30, "5. Waveshare ESP32-S3-LCD-7 licem u nosač"),
-    (["stezaljka_ekrana"], "back", 0.25, "6. 2 stezaljke + EVA pjena, M3×10 u heat-set inserte"),
-    (["nosac_radara", "hmmd_"], "back", 0.30, "7. Radar HMMD u nosač, pa u džep gornje letve (5 mm drveta ispred)"),
-    (["nosac_dht11", "dht11_"], "back", 0.30, "8. DHT11 u kutiju preko rupa Ø6 u donjoj letvi (sobni zrak)"),
-    (["kopca_kabla"], "back", 0.20, "9. Kopče za kablove uz falc: DHT11 → GPIO6, radar OT2 → GPIO44"),
+    (["letva_"], "radial", 0.45, "1. Drveni ram: 4 letve 45×45, spoj pod 45°"),
+    (["podmetac_stakla", "staklo"], "back", 0.55, "2. Filc, podmetači, staklo premazom ka sobi"),
+    (["drzac_stakla"], "back", 0.25, "3. 8 držača stakla, vijci 3,5×30 u zid falca"),
+    (["nosac_ekrana"], "back", 0.30, "4. Nosač ekrana (3D print) na staklo, VHB traka"),
+    (["lcd", "aktivna_zona", "pcb", "esp32_s3_modul", "usb_c"], "back", 0.30, "5. Ekran Waveshare ESP32-S3-LCD-7 licem u nosač"),
+    (["stezaljka_ekrana"], "back", 0.25, "6. 2 stezaljke + EVA pjena, M3×10 u inserte"),
+    (["nosac_radara", "hmmd_"], "back", 0.30, "7. Radar HMMD u nosač, pa u džep gornje letve"),
+    (["nosac_dht11", "dht11_"], "back", 0.30, "8. DHT11 u kutiju preko rupa u donjoj letvi"),
+    (["kopca_kabla"], "back", 0.20, "9. Kopče za kablove: DHT11 → GPIO6, radar → GPIO44"),
     (["okvir_otvora"], "back", 0.30, "10. Okvir servisnog otvora, M3 matice u ležištima"),
-    (["poledjina"], "back", 0.45, "11. Poleđina HDF 4 mm, iznutra crna, 14 vijaka 3×16"),
-    (["poklopac_otvora", "uvodnica_usb"], "back", 0.30, "12. Servisni poklopac (M3×12) i uvodnica USB-C kabla"),
-    (["letvica_ogledalo", "odstojnik_zid"], "back", 0.30, "13. Francuska letvica 4×40 u gornju letvu, odstojnici dole"),
-    (["letvica_zid"], "back", 0.35, "14. Letvica na zid po libeli – ogledalo se spusti na nju"),
+    (["poledjina"], "back", 0.45, "11. Poleđina HDF 4 mm, 14 vijaka 3×16"),
+    (["poklopac_otvora", "uvodnica_usb"], "back", 0.30, "12. Servisni poklopac i uvodnica USB kabla"),
+    (["letvica_ogledalo", "odstojnik_zid"], "back", 0.30, "13. Francuska letvica i odstojnici od zida"),
+    (["letvica_zid"], "back", 0.35, "14. Letvica na zid, ogledalo se spusti na nju"),
 ]
 
 def match(o, pats):
@@ -148,17 +148,17 @@ FINAL_TURN = 75
 END = f + FINAL_TURN + 45
 pivot = bpy.data.objects.new("pivot", None); scn.collection.objects.link(pivot)
 pivot.location = (0, 0.02, 0)
-cam_data = bpy.data.cameras.new("cam"); cam_data.lens = 40
+cam_data = bpy.data.cameras.new("cam"); cam_data.lens = 42
 cam = bpy.data.objects.new("cam", cam_data); scn.collection.objects.link(cam)
 cam.parent = pivot
-cam.location = (0, 2.6, 0.55)
+cam.location = (0, 2.2, 0.28)
 con = cam.constraints.new("TRACK_TO"); con.target = pivot
 scn.camera = cam
 pivot.rotation_euler = (0, 0, math.radians(-38)); pivot.keyframe_insert("rotation_euler", frame=0)
 pivot.rotation_euler = (0, 0, math.radians(28)); pivot.keyframe_insert("rotation_euler", frame=f)
 pivot.rotation_euler = (0, 0, math.radians(180 + 18)); pivot.keyframe_insert("rotation_euler", frame=f + FINAL_TURN)
 pivot.rotation_euler = (0, 0, math.radians(180 - 8)); pivot.keyframe_insert("rotation_euler", frame=END)
-captions.append({"from": f, "to": END, "text": "Gotovo: Surface 50 × 70 – sprijeda ogledalo, ekran svijetli kroz staklo"})
+captions.append({"from": f, "to": END, "text": "Gotovo: ogledalo sprijeda, ekran svijetli kroz staklo"})
 glass_o = [o for o in meshes if short(o) == "staklo"][0]
 gb = glass_o.material_slots[0].material.node_tree.nodes["Principled BSDF"]
 for inp, a, b in (("Alpha", 0.22, 0.93), ("Metallic", 0.0, 1.0), ("Roughness", 0.05, 0.03)):
@@ -179,9 +179,10 @@ def light(name, kind, loc, energy, size=1.0, color=(1, 1, 1)):
     d = bpy.data.lights.new(name, kind); d.energy = energy; d.color = color
     if kind == "AREA": d.size = size
     o = bpy.data.objects.new(name, d); o.location = loc; scn.collection.objects.link(o)
+    o.visible_camera = False
     t = o.constraints.new("TRACK_TO"); t.target = pivot
     return o
-light("key", "AREA", (1.6, 1.8, 1.8), 600, 1.5)
+light("key", "AREA", (1.4, 1.6, 2.3), 500, 1.5)
 light("fill", "AREA", (-2.0, -1.5, 1.0), 300, 2.0, (0.85, 0.9, 1))
 light("rim", "AREA", (0.0, -2.0, 2.0), 250, 1.5)
 light("back", "AREA", (-1.2, 2.2, 0.8), 250, 1.5)
@@ -218,14 +219,18 @@ st = coll.new_scene("sklop", scn, 1, 0)
 st.frame_final_end = scn.frame_end + 1
 for i, c in enumerate(captions):
     t = coll.new_effect(f"t{i}", "TEXT", 2 + (i % 2), frame_start=c["from"], length=max(1, c["to"] - c["from"]))
-    t.text = c["text"]; t.font_size = 34
+    t.text = c["text"]; t.font_size = 28
     t.location = (0.5, 0.07); t.anchor_x = "CENTER"; t.anchor_y = "BOTTOM"
     t.color = (1, 1, 1, 1); t.use_box = True; t.box_color = (0.06, 0.08, 0.1, 0.85)
     try: t.box_margin = 0.012
     except Exception: pass
 title = coll.new_effect("naslov", "TEXT", 4, frame_start=0, length=60)
 title.text = "Surface 50 × 70 – kako se sklapa"; title.font_size = 54
-title.location = (0.5, 0.85); title.anchor_x = "CENTER"; title.color = (1, 0.85, 0.29, 1)
+title.location = (0.04, 0.9); title.anchor_x = "LEFT"; title.anchor_y = "CENTER"; title.color = (1, 0.85, 0.29, 1)
+for _s in [x for x in coll if x.type == "TEXT" and x.name != "naslov"]:
+    for _a, _v in (("align_x", "CENTER"), ("wrap_width", 1.0)):
+        try: setattr(_s, _a, _v)
+        except Exception: pass
 VIDEO_OK = True
 try:
     try:
