@@ -63,6 +63,11 @@ def nosac_ekrana():
         body -= _box(20.0, CR_WALL + 2, CR_WALL_H, 0, sy * (CR_POCKET_H / 2 + CR_WALL / 2), CR_LEDGE + 2.0)
     for sx in (-1, 1):
         body -= _box(CR_WALL + 2, 30.0, CR_WALL_H, sx * (CR_POCKET_W / 2 + CR_WALL / 2), 0, CR_LEDGE + 2.0)
+    # uvodna kosina na ulazu ležišta: LCD sam upadne i centrira se
+    mouth = [e for e in body.edges().filter_by(bd.GeomType.LINE)
+             if abs(e.center().Z - CR_WALL_H) < 1e-3 and e.length > 5
+             and (abs(abs(e.center().X) - CR_POCKET_W / 2) < 1e-3 or abs(abs(e.center().Y) - CR_POCKET_H / 2) < 1e-3)]
+    body = body.chamfer(0.8, None, mouth)
     return _mat(body, "nosac_ekrana")
 
 
@@ -111,7 +116,7 @@ def drzac_stakla():
 #    Ploča radara leži u sjedištu na vrhu (ka drvu), J2 igle gore,
 #    žice izlaze kroz prorez na dnu ka kanalu. Poleđina ga drži uz drvo.
 # ---------------------------------------------------------------------------
-RH_OUT = RADAR_POCKET - 0.6
+RH_OUT = RADAR_POCKET - 2 * FIT_WOOD
 RH_LEN = RADAR_POCKET_DEPTH
 RH_SEAT = RADAR_T + 0.2
 
@@ -119,13 +124,17 @@ RH_SEAT = RADAR_T + 0.2
 @model
 def nosac_radara():
     t = _box(RH_OUT, RH_OUT, RH_LEN)
-    t -= _box(RADAR_W + 0.4, RADAR_H + 0.4, RH_SEAT + 0.01, z=RH_LEN - RH_SEAT)
+    t -= _box(RADAR_W + 2 * FIT_SLIDE, RADAR_H + 2 * FIT_SLIDE, RH_SEAT + 0.01, z=RH_LEN - RH_SEAT)
     t -= _box(RADAR_W - 2.0, RADAR_H - 2.0, RH_LEN + 2, z=-1)
     # prorez za žice ka kanalu (strana -Y, kraj uz poleđinu)
     t -= _box(GROOVE_W, (RH_OUT - RADAR_H + 2.0) / 2 + 1, GROOVE_D + 2,
               0, -(RH_OUT / 2), -1)
     # ureži za J2 konektor/dupont iza ploče (strana +Y)
     t -= _box(15.0, 4.0, RH_LEN - RH_SEAT + 0.5, 0, RADAR_H / 2 - 2.5 + 0.5, -0.01)
+    # uvodna kosina na kraju koji prvi ulazi u džep
+    top = t.edges().filter_by(bd.GeomType.LINE).group_by(bd.Axis.Z)[-1]
+    outer = [e for e in top if max(abs(e.center().X), abs(e.center().Y)) > RH_OUT / 2 - 0.01]
+    t = t.chamfer(LEAD_IN, None, outer)
     return _mat(t, "nosac_radara")
 
 
@@ -189,6 +198,10 @@ def poklopac_otvora():
     for i in range(-4, 5):
         c -= bd.Pos(i * 14.0, 0, -1) * bd.extrude(
             bd.SlotCenterToCenter(40.0, 5.0, rotation=90).face(), HATCH_T + 2)
+    # vidljiva strana (gore pri štampi = ka zidu, spolja na poleđini): oborene ivice
+    rim = c.edges().filter_by(bd.GeomType.LINE).group_by(bd.Axis.Z)[-1]
+    rim = [e for e in rim if abs(abs(e.center().X) - HR_OUT_W / 2) < 1e-3 or abs(abs(e.center().Y) - HR_OUT_H / 2) < 1e-3]
+    c = c.chamfer(EDGE, None, rim)
     return _mat(c, "poklopac_otvora")
 
 
@@ -199,7 +212,9 @@ def poklopac_otvora():
 @model
 def uvodnica_usb():
     g = _cyl(12.0, 2.0)
-    g += _cyl(GROMMET_HOLE / 2 - 0.2, 2.0 + BACK_T, z=0)
+    g += _cyl(GROMMET_HOLE / 2 - FIT_WOOD / 2, 2.0 + BACK_T - 0.6, z=0)
+    g += bd.Pos(0, 0, 2.0 + BACK_T - 0.6) * bd.Cone(GROMMET_HOLE / 2 - FIT_WOOD / 2,
+                                                    GROMMET_HOLE / 2 - FIT_WOOD / 2 - 0.6, 0.6, align=(bd.Align.CENTER, bd.Align.CENTER, bd.Align.MIN))
     g += _box(10.0, 26.0, 2.0, 0, 13.0 + GROMMET_HOLE / 2 - 4.0, 0)
     g -= _cyl(USB_CABLE_D / 2 + 0.6, 20, z=-1)
     # prorez da se kabl ubaci sa strane (kabl ostaje uključen)

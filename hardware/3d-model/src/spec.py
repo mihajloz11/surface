@@ -52,9 +52,20 @@ ACTIVE_DY = 0.0
 SCREEN_CX = 0.0
 SCREEN_CY = 215.0        # centar ekrana iznad centra stakla
 
+# --- zazori za 3D print (po strani) ------------------------------------------
+# Štampani dio ispadne ~0,1-0,2 mm veći spolja i manji u rupama, a stolar radi na ±0,5 mm.
+FIT_WOOD = 0.5           # štampani dio u drveni džep/rupu
+FIT_SLIDE = 0.25         # štampani dio u štampani dio ili ploča u ležište
+LEAD_IN = 1.0            # kosina na ivici koja prva ulazi (lakše upadne)
+EDGE = 0.8               # kosina na vidljivim spoljnim ivicama štampanih dijelova
+
+# --- izgled rama ---------------------------------------------------------------
+FRONT_ROUND = 3.0        # zaobljenje spoljne prednje ivice rama (glodalo R3)
+OPEN_CHAMFER = 1.5       # kosina unutrašnje ivice otvora (oko ogledala)
+
 # --- nosač ekrana (3D print), lijepi se VHB trakom na staklo -----------------
 VHB_T = 1.1              # 3M VHB 5952 / 4910 ~1,1 mm
-FIT = 0.4                # zazor LCD-a u ležištu po strani (ukupno)
+FIT = 0.8                # zazor LCD-a u ležištu, ukupno (0,4 po strani: PETG + tolerancija ploče)
 CR_WALL = 2.4
 CR_LEDGE = 0.8           # crni rub ispred LCD-a (4 sloja na 0,2)
 CR_LEDGE_W = 3.0         # koliko rub ulazi preko ivice LCD-a

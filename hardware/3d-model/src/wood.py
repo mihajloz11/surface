@@ -22,10 +22,18 @@ DHT_X_ = DHT_X
 
 def _frame_blank():
     outer = bd.Pos(0, 0, -FRAME_DEPTH / 2) * bd.Box(OUTER_W, OUTER_H, FRAME_DEPTH)
+    # spoljna prednja ivica zaobljena (R3), uglovi rama vertikalno ostaju oštri (spoj 45°)
+    front = outer.edges().filter_by(bd.Axis.Z, reverse=True).group_by(bd.Axis.Z)[-1]
+    outer = outer.fillet(FRONT_ROUND, front)
     opening = bd.Pos(0, 0, -FRAME_DEPTH / 2) * bd.Box(OPEN_W, OPEN_H, FRAME_DEPTH + 2)
     rabbet_depth = FRAME_DEPTH - LIP
     rabbet = bd.Pos(0, 0, Z_BACK + rabbet_depth / 2 - 0.5) * bd.Box(INNER_W, INNER_H, rabbet_depth + 1)
-    return outer - opening - rabbet
+    blank = outer - opening - rabbet
+    # kosina oko otvora ogledala (sjena ivice izgleda čisto, bez iverja)
+    rim = [e for e in blank.edges().filter_by(bd.GeomType.LINE)
+           if abs(e.center().Z) < 1e-3 and abs(abs(e.center().X) - OPEN_W / 2) < 1e-3 or
+           abs(e.center().Z) < 1e-3 and abs(abs(e.center().Y) - OPEN_H / 2) < 1e-3]
+    return blank.chamfer(OPEN_CHAMFER, None, rim)
 
 
 

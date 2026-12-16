@@ -25,9 +25,9 @@ if __name__ == "__main__":
     for fn, qty in PRINTED:
         name = fn.__name__
         model.export(fn, ROOT / f"STEP/print/{name}.step")
-        model.export(fn, ROOT / f"STL/{name}_x{qty}.stl", ROOT / f"3MF/{name}_x{qty}.3mf", tolerance=0.02)
+        model.export(fn, ROOT / f"za-stampu/STL/{name}_x{qty}.stl", ROOT / f"za-stampu/3MF/{name}_x{qty}.3mf", tolerance=0.02)
     for fn in WOOD:
         model.export(fn, ROOT / f"STEP/drvo/{fn.__name__}.step")
     for fn in BOUGHT:
         model.export(fn, ROOT / f"STEP/kupljeno/{fn.__name__}.step")
-    model.export(W.poledjina_2d, ROOT / "DXF/poledjina_562x762.dxf")
+    model.export(W.poledjina_2d, ROOT / "za-stolara/DXF/poledjina_562x762.dxf")

@@ -14,9 +14,8 @@ Kompletan sklop: drveni ram od 4 letve, staklo 500 × 700 × 4 mm, Waveshare ESP
 |---|---|---|
 | `STEP/surface_sklop.step` | cijeli sklop, imenovani dijelovi | **Fusion 360**, FreeCAD, Onshape, SolidWorks: otvara se kao normalan CAD (B-rep, ne mreža) |
 | `STEP/print/`, `STEP/drvo/`, `STEP/kupljeno/` | svaki dio posebno | izmjene u Fusionu, slanje stolaru |
-| `STL/*_xN.stl`, `3MF/*_xN.3mf` | dijelovi za štampu, `xN` = koliko komada | slicer (Bambu Studio, OrcaSlicer, Cura, PrusaSlicer) |
-| `PDF/` | crteži letvi i poleđine | stolar |
-| `DXF/poledjina_562x762.dxf` | kontura poleđine sa rupama | CNC / laser za HDF |
+| **`za-stampu/`** | sve što ide na 3D štampač: `ploce/ploca_1..3.3mf` (složeno 220 × 220, tačne količine) i `STL/`, `3MF/` po dijelu (`xN` = komada) | slicer (Bambu Studio, OrcaSlicer, Cura, PrusaSlicer) |
+| **`za-stolara/`** | `PDF/` crteži letvi i poleđine, `DXF/poledjina_562x762.dxf` | stolar, CNC / laser za HDF |
 | `GLB/surface_sklop.glb` | lagani 3D pregled | pregledač, telefon, Blender |
 | `src/` | izvorni model (Python) | promjena mjera i ponovni izvoz |
 | `blender/sklapanje.py` | Blender animacija sklapanja u 14 koraka sa natpisima → `video/surface_sklapanje.mp4` + `.blend` | pregled šta je za šta |
@@ -30,6 +29,7 @@ uv tool install cad            # jednom (text-to-cad, build123d)
 cad server start
 cad run src/exports.py         # STEP, STL, 3MF, GLB, DXF
 cad run src/crtezi.py          # PDF crteži
+cad run src/ploce.py           # složene ploče za štampu
 cad model interference <id sklopa>   # provjera da se ništa ne sudara
 ```
 
@@ -41,6 +41,22 @@ cd blender
 ```
 
 Dijelovi ulijeću redom kojim se stvarno sklapa (ram, staklo, držači, ekran, senzori, poleđina, kačenje), uz natpis šta je koji dio. Na kraju se kamera okrene sprijeda, a staklo postaje ogledalo kroz koje svijetli ekran. `video/surface_sklapanje.blend` se otvara u Blenderu za izmjene kamere ili tempa.
+
+## Napajanje: zidni adapter, bez baterije
+
+Ploča troši po Waveshare specifikaciji **5 V × 450 mA ≈ 2,3 W** sa upaljenim ekranom (pozadinsko svjetlo je najveći dio). Ploča ima priključak za **jednu Li-ion ćeliju 3,7 V (PH2.0, preporuka ≤ 2000 mAh)** i punjač na sebi, ali to je rezerva, ne glavno napajanje:
+
+| Varijanta | Energija | Koliko traje (procjena) | Presuda |
+|---|---|---|---|
+| **Adapter 5 V / 3 A (već kupljen)** | neograničeno | zauvijek | **pobjednik**: nula održavanja, ekran može da radi punom jačinom |
+| Ćelija 2000 mAh na PH2.0 | 7,4 Wh | ~3 h sa upaljenim ekranom, ~12 h ako se ekran gasi kad nikog nema | premalo; Li-ion stalno pun na 4,2 V u zatvorenom drvenom ramu brzo stari i nadima se |
+| Power bank 20.000 mAh u ramu | ~60 Wh iskoristivo | ~3 dana (2 h ekrana dnevno + WiFi), ~1 sedmica sa dubokim spavanjem | radi, ali punjenje svakih par dana; većina power bankova se sama ugasi kad ploča zaspi (premala struja) |
+
+Dnevna potrošnja za realnu upotrebu (ekran ~2 h dnevno kad radar vidi nekog, ostalo ekran ugašen, WiFi spojen ~0,6 W): **~18 Wh dnevno**. Nijedna baterija koja stane u ram 45 mm ne daje više od nekoliko dana, a zidno ogledalo ne treba nositi. Zato: **adapter**. Ako ogledalo mora biti bez kabla, jedino rješenje koje vrijedi je utičnica iza ogledala (električar, ~1 sat posla).
+
+**Kabl u modelu:** USB-C ugaoni 90° iz ploče → kopče → uvodnica Ø14 na poleđini (x = 130, y = 120) → niz zid u razmaku od 18 mm između poleđine i zida (letvica i odstojnici ga drže od zida, kabl prolazi između odstojnika) → adapter. Bijeli ili ravni kabl u boji zida, ili mini kanalica 10 × 10 mm do utičnice.
+
+**Hlađenje:** 2,3 W na površini rama 50 × 70 je zanemarljivo (cijela kutija se zagrije < 1 °C, iza ekrana ~10–15 °C iznad sobe, PETG to drži). Zrak ulazi kroz 3 rupe Ø8 u donjoj letvi, izlazi kroz 4 rupe Ø8 u gornjoj (dimnjak), a poklopac servisnog otvora ima 9 proreza direktno iza ploče. DHT11 je u svojoj zatvorenoj kutiji preko posebnih rupa Ø6 na dnu, odvojen od toplog zraka iz šupljine. Rupe se vide samo odozgo i odozdo, sprijeda ništa.
 
 ## Kako je složeno (presjek od sobe ka zidu)
 
@@ -73,10 +89,20 @@ Materijal **PETG crni** (PLA omekša iza ogledala na suncu ili kod radijatora). 
 | `nosac_dht11` | 1 | 0,2 mm, 3 zida, 20% | otvorena strana gore |
 | `okvir_otvora` | 1 | 0,2 mm, 3 zida, 25% | ležišta za matice gore |
 | `poklopac_otvora` | 1 | 0,2 mm, 3 zida, 20% | |
-| `uvodnica_usb` | 1 | 0,2 mm, 100% | prirubnica dole |
+| `uvodnica_usb` | 1 | 0,2 mm, 100% | prirubnica dole, rukavac sa kosinom da sam uđe u rupu |
 | `odstojnik_zid` | 2 | 0,2 mm, 3 zida, 20% | upuštenje gore |
 | `kopca_kabla` | 6 | 0,2 mm, 100% | |
 | `podmetac_stakla` | 2 | 0,2 mm, 100% | 1 mm, može i filc |
+
+**Ploče (najlakše):** otvori `za-stampu/ploce/ploca_N.3mf` u sliceru, sve je već raspoređeno na 220 × 220:
+
+| Ploča | Šta je na njoj | Postavke |
+|---|---|---|
+| `ploca_1` | nosač ekrana + 2 stezaljke | 0,2 mm, 3–4 zida, 25–30% |
+| `ploca_2` | okvir i poklopac servisnog otvora | 0,2 mm, 3 zida, 20% |
+| `ploca_3` | 8 držača stakla, nosači radara i DHT11, uvodnica, 2 odstojnika, 6 kopči, 2 podmetača | 0,2 mm, 4 zida, 40% |
+
+**Zazori (da sve upadne bez turpije).** Dio koji ulazi u drvo je **0,5 mm manji po strani** (stolar radi na ±0,5 mm): radar nosač 25 × 25 u džep 26 × 26, rukavac uvodnice Ø13,5 u rupu Ø14. Štampano u štampano i ploča u ležište: **0,25 mm po strani** (LCD ležište 164,8 × 97,8 za ploču 164 × 97, radar ploča 20,5 × 20,5). Ivice koje prve ulaze imaju uvodnu kosinu 0,8–1 mm, pa se dio sam centrira. Rupe za M3 su 3,4 mm, za inserte 4,0 mm. Ako tvoj štampač štampa preširoko (provjeri kocku 20 mm), uključi u sliceru *XY hole compensation* / *horizontal expansion* −0,1 mm, ne diraj model.
 
 ## Šrafovi, matice i sitnice
 
@@ -104,9 +130,10 @@ Materijal **PETG crni** (PLA omekša iza ogledala na suncu ili kod radijatora). 
 
 ## Za stolara
 
-Crteži: `PDF/letva_gornja.pdf`, `PDF/letva_donja.pdf`, `PDF/letva_bocna_x2.pdf`, `PDF/poledjina.pdf`, i `DXF/poledjina_562x762.dxf`.
+Sve je u `za-stolara/`: `PDF/letva_gornja.pdf`, `PDF/letva_donja.pdf`, `PDF/letva_bocna_x2.pdf`, `PDF/poledjina.pdf` i `DXF/poledjina_562x762.dxf`.
 
 - 4 letve 45 × 45 mm, spoj pod 45°, ljepilo + 2 moždanika Ø8 po uglu (ili domino). Falc 10 × 39 mm sa zadnje strane, prednji rub 6 mm.
+- **Izgled:** spoljna prednja ivica zaobljena glodalom R3, ivica oko ogledala kosina 1,5 × 45°. Spoljni uglovi ostaju oštri da se spoj pod 45° lijepo vidi.
 - **Gornja letva:** džep 26 × 26 mm, dubok 40 mm iz pozadine, na sredini. Ostaje **5 mm drveta** ispred radara. Kanal 8 × 6 mm od džepa do falca. 4 rupe Ø8 odozgo u šupljinu (x = ±60, ±100).
 - **Donja letva:** 3 rupe Ø8 odozdo (x = +40, +80, +120) i 3 rupe Ø6 za DHT11 (x = −99, −90, −81, gledano sprijeda).
 - Unutrašnjost falca mat crno. Spolja lak ili ulje **bez metalnih pigmenata** (radar mora da vidi kroz drvo).
@@ -145,7 +172,7 @@ Prema `docs/plan/Surface-plan-kupovine.md` (korak 3) i shemi Waveshare V1.2. **P
 | DHT11 | VCC | 3V3 (senzorski/AD konektor) | |
 | DHT11 | GND | GND | |
 | DHT11 | DATA | GPIO6 (AD konektor) | modul ima pull-up |
-| USB-C | | USB port ploče | adapter 5 V / ≥2 A van rama |
+| USB-C | | USB port ploče | adapter 5 V / 3 A van rama, vidi *Napajanje* |
 
 Rezerva iz plana: ako DHT11 pravi probleme, HMMD OT2 ide na GPIO6, a temperatura preko I²C (BME280 / HTU21D na I²C konektor). Ventilacija: zrak ulazi kroz rupe u donjoj letvi, izlazi kroz gornju; DHT11 je u svojoj kutiji preko ulaznih rupa, daleko od toplote ekrana.
 
@@ -161,6 +188,6 @@ Rezerva iz plana: ako DHT11 pravi probleme, HMMD OT2 ide na GPIO6, a temperatura
 
 - `cad model interference` na cijelom sklopu (44 dijela): nijedan dio se ne sudara.
 - `cad model dfm` za FDM PETG na 220 × 220 × 250: svih 11 dijelova OK, bez potpora.
-- Nije provjereno: čvrstoća (nije rađen FEA), tačni zazori na stvarnom ekranu (vidi pretpostavke), toplota u zatvorenom ramu (računato ~2–3 W, ventilacija gore/dole).
+- Nije provjereno: čvrstoća (nije rađen FEA), tačni zazori na stvarnom ekranu (vidi pretpostavke), toplota mjerena na stvarnom komadu (računato 2,3 W, vidi *Napajanje*).
 
 Model napravljen sa [text-to-cad](https://github.com/earthtojake/text-to-cad) (build123d / OpenCASCADE).
