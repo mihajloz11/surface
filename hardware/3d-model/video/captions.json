@@ -1,0 +1,81 @@
+{
+ "fps": 30,
+ "end": 1064,
+ "captions": [
+  {
+   "from": 20,
+   "to": 86,
+   "text": "1. Drveni ram: 4 letve 45×45, spoj pod 45°"
+  },
+  {
+   "from": 86,
+   "to": 152,
+   "text": "2. Filc, podmetači, staklo premazom ka sobi"
+  },
+  {
+   "from": 152,
+   "to": 218,
+   "text": "3. 8 držača stakla, vijci 3,5×30 u zid falca"
+  },
+  {
+   "from": 218,
+   "to": 284,
+   "text": "4. Nosač ekrana (3D print) na staklo, VHB traka"
+  },
+  {
+   "from": 284,
+   "to": 350,
+   "text": "5. Ekran Waveshare ESP32-S3-LCD-7 licem u nosač"
+  },
+  {
+   "from": 350,
+   "to": 416,
+   "text": "6. 2 stezaljke + EVA pjena, M3×10 u inserte"
+  },
+  {
+   "from": 416,
+   "to": 482,
+   "text": "7. Radar HMMD u nosač, pa u džep gornje letve"
+  },
+  {
+   "from": 482,
+   "to": 548,
+   "text": "8. DHT11 u kutiju preko rupa u donjoj letvi"
+  },
+  {
+   "from": 548,
+   "to": 614,
+   "text": "9. Kopče za kablove: DHT11 → GPIO6, radar → GPIO44"
+  },
+  {
+   "from": 614,
+   "to": 680,
+   "text": "10. Okvir servisnog otvora, M3 matice u ležištima"
+  },
+  {
+   "from": 680,
+   "to": 746,
+   "text": "11. Poleđina HDF 4 mm, 14 vijaka 3×16"
+  },
+  {
+   "from": 746,
+   "to": 812,
+   "text": "12. Servisni poklopac i uvodnica USB kabla"
+  },
+  {
+   "from": 812,
+   "to": 878,
+   "text": "13. Francuska letvica i odstojnici od zida"
+  },
+  {
+   "from": 878,
+   "to": 944,
+   "text": "14. Letvica na zid, ogledalo se spusti na nju"
+  },
+  {
+   "from": 944,
+   "to": 1064,
+   "text": "Gotovo: ogledalo sprijeda, ekran svijetli kroz staklo"
+  }
+ ]
+}
