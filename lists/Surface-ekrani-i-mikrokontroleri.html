@@ -1,0 +1,565 @@
+<!doctype html>
+<html lang="sr-Latn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Surface · Ekrani i mikrokontroleri</title>
+  <style>
+    :root {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: #172a28;
+      background: #f4f6f1;
+      --ink: #172a28;
+      --muted: #4e625c;
+      --accent: #07604f;
+      --rule: #d5e0d7;
+      --sheet: #fff;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    body { margin: 0; }
+    a { color: var(--accent); text-underline-offset: .19em; }
+    a:hover { text-decoration-thickness: .12em; }
+    :focus-visible { outline: 3px solid #087a65; outline-offset: 4px; }
+    .skip { position: fixed; z-index: 5; left: 1rem; top: 1rem; padding: .7rem 1rem; background: #fff; }
+    .skip:not(:focus) { transform: translateY(-200%); }
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+
+    .page { width: min(1440px, 100% - clamp(2rem, 6vw, 7rem)); margin-inline: auto; }
+    .masthead {
+      min-height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding-block: .7rem;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: .65rem;
+      color: var(--ink);
+      text-decoration: none;
+      font-weight: 770;
+      letter-spacing: -.04em;
+      font-size: 1.3rem;
+    }
+    .brand::before {
+      content: "";
+      display: block;
+      width: 23px;
+      height: 23px;
+      border: 1px solid #2b5c4e;
+      border-radius: 5px;
+      box-shadow: inset 0 0 0 4px #f4f6f1;
+      background: #174d40;
+      transform: rotate(-8deg);
+    }
+    .dateline { color: var(--muted); font-size: .84rem; text-align: right; }
+    .dateline time { font-variant-numeric: tabular-nums; }
+
+    .hero {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      padding: clamp(1.8rem, 4vw, 3.7rem);
+      background: radial-gradient(ellipse at 85% 12%, #285c4d 0%, transparent 54%), #112e29;
+      border-radius: 22px;
+      color: #f5faf4;
+    }
+    .hero h1 {
+      font: 500 clamp(2.25rem, 5.3vw, 5rem)/.99 Georgia, "Times New Roman", serif;
+      letter-spacing: -.052em;
+      max-width: 15ch;
+      margin: 0;
+    }
+    .hero p { max-width: 65ch; margin: 1.45rem 0 0; color: #e2ede5; font-size: .97rem; line-height: 1.68; }
+    .hero a { color: #e4f8ec; }
+    .hero a:focus-visible { outline-color: #d4ffeb; }
+    .glass {
+      position: absolute;
+      z-index: -1;
+      width: clamp(230px, 31vw, 433px);
+      height: clamp(210px, 27vw, 350px);
+      right: 1%;
+      top: 50%;
+      transform: translateY(-49%) rotate(-12deg);
+      pointer-events: none;
+      opacity: .72;
+    }
+    .glass::before, .glass::after {
+      content: "";
+      position: absolute;
+      inset: 17% 14%;
+      border-radius: 15px;
+      border: 1px solid #76a394;
+      background: linear-gradient(125deg, #93b5a516, #0d2c2524 49%, #7a9e882a);
+    }
+    .glass::before { transform: translate(-11%, 9%); }
+    .glass::after { transform: translate(11%, -9%); box-shadow: inset 0 0 0 7px #193f3547; }
+
+    .layout { display: grid; grid-template-columns: 184px minmax(0, 1fr); gap: clamp(1.35rem, 3vw, 3rem); margin-block: clamp(1.75rem, 4vw, 3.4rem) 4rem; }
+    .sections { align-self: start; position: sticky; top: 1.5rem; }
+    .sections h2 {
+      color: var(--muted);
+      margin: 0 .7rem .75rem;
+      font: 720 .78rem/1.3 system-ui, sans-serif;
+      letter-spacing: .045em;
+    }
+    .sections ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .2rem; }
+    .sections a {
+      display: block;
+      padding: .52rem .7rem;
+      border-radius: 7px;
+      font-size: .84rem;
+      line-height: 1.28;
+      text-decoration: none;
+      color: var(--muted);
+    }
+    .sections a:hover, .sections a[aria-current="location"] { background: #e2ece3; color: #15493d; }
+
+    main { min-width: 0; }
+    section { scroll-margin-top: 1.5rem; margin: 0 0 clamp(2.8rem, 6vw, 5rem); }
+    section:last-child { margin-bottom: 0; }
+    section h2 {
+      margin: 0 0 1rem;
+      font: 500 clamp(1.65rem, 3.2vw, 2.75rem)/1.1 Georgia, "Times New Roman", serif;
+      letter-spacing: -.04em;
+      text-wrap: balance;
+    }
+    section h3 { font-size: 1.08rem; font-weight: 720; margin: 1.85rem 0 .85rem; }
+    section > p, section > ol { max-width: 88ch; font-size: .95rem; line-height: 1.68; margin: 0 0 1.05rem; }
+    section > ol { padding-left: 1.25rem; }
+    section > ol li { margin-bottom: .65rem; padding-inline-start: .3rem; }
+    code { padding: .1em .25em; border-radius: 3px; background: #e8efe8; font-size: .88em; overflow-wrap: anywhere; }
+
+    .table-scroll {
+      max-width: 100%;
+      overflow-x: auto;
+      margin: 0 0 1.25rem;
+      border: 1px solid var(--rule);
+      border-radius: 12px;
+      background: var(--sheet);
+    }
+    table { width: 100%; border-collapse: separate; border-spacing: 0; text-align: left; font-size: .865rem; line-height: 1.46; }
+    table[data-cols="2"] { min-width: 370px; }
+    table[data-cols="3"] { min-width: 560px; }
+    table[data-cols="4"] { min-width: 690px; }
+    table[data-cols="5"] { min-width: 750px; }
+    table[data-cols="6"] { min-width: 850px; }
+    table[data-cols="7"] { min-width: 940px; }
+    th, td { padding: .78rem .83rem; vertical-align: top; overflow-wrap: anywhere; }
+    thead th {
+      background: #e5eee6;
+      color: #223e35;
+      font-size: .755rem;
+      font-weight: 730;
+      line-height: 1.34;
+      border-bottom: 1px solid var(--rule);
+    }
+    tbody tr > * { border-bottom: 1px solid #e5ece6; }
+    tbody tr:last-child > * { border-bottom: 0; }
+    tbody tr:nth-child(even) > * { background: #f7faf6; }
+    tbody tr:hover > *, tbody tr:focus-within > * { background: #eff6ef; }
+    tbody th { color: #14342b; font-weight: 665; }
+    tbody td a { color: #08614d; }
+    .ranked tr > :first-child { width: 3.2rem; color: var(--muted); white-space: nowrap; text-align: center; }
+    .ranked tr > :nth-child(2) { min-width: 8.5rem; }
+    .ranked[data-cols="7"] tr > :nth-child(4) { min-width: 5.2rem; }
+    .ranked[data-cols="7"] tr > :nth-child(5) { min-width: 7.1rem; }
+    .ranked[data-cols="7"] tr > :last-child { min-width: 7.5rem; }
+    .aligned-right { text-align: right; font-variant-numeric: tabular-nums; }
+    #uzi-izbor tbody tr:first-child > * { background: #eaf5ea; }
+    #uzi-izbor table th:nth-child(1) { width: 19%; }
+    #uzi-izbor table th:nth-child(2) { width: 24%; }
+    #uzi-izbor table th:nth-child(3) { width: 19%; }
+    #svjetlina table.optics { min-width: 460px; }
+    table.optics tr > :nth-child(4) { background: #dceee0; }
+    table.optics tbody tr:nth-child(even) > :nth-child(4) { background: #e2f1e5; }
+    .empty { padding: .9rem 1rem; margin: 0 0 1.25rem; border: 1px solid var(--rule); border-radius: 8px; background: #fff; color: var(--muted); }
+
+    #pretraga {
+      margin: 0 0 2rem;
+      padding: 1rem 1.15rem;
+      background: #e8efe7;
+      border: 1px solid var(--rule);
+      border-radius: 12px;
+      scroll-margin-top: 1rem;
+    }
+    #pretraga label { display: block; font-size: .9rem; font-weight: 720; margin-bottom: .44rem; }
+    .search-line { display: flex; flex-wrap: wrap; align-items: center; gap: .58rem; }
+    input, button { font: inherit; }
+    input[type="search"] {
+      flex: 1 1 14rem;
+      min-width: 0;
+      max-width: 32rem;
+      background: #fff;
+      color: var(--ink);
+      border: 1px solid #8ca79a;
+      border-radius: 7px;
+      padding: .55rem .65rem;
+      font-size: .95rem;
+      min-height: 42px;
+    }
+    .clear {
+      min-height: 42px;
+      border: 1px solid #8ca79a;
+      background: #fff;
+      color: #1d5245;
+      border-radius: 7px;
+      padding: .46rem .75rem;
+      cursor: pointer;
+    }
+    .clear:disabled { opacity: .54; cursor: default; }
+    .result-count { margin: .55rem 0 0; color: var(--muted); font-size: .8rem; }
+
+    @media (max-width: 880px) {
+      .layout { grid-template-columns: minmax(0, 1fr); gap: 1.4rem; margin-block-start: 1.25rem; }
+      .sections { position: static; min-width: 0; }
+      .sections h2 { margin-inline-start: 0; margin-bottom: .45rem; }
+      .sections ul { display: flex; flex-wrap: wrap; gap: .35rem; }
+      .sections a { border: 1px solid var(--rule); background: #fafcf9; }
+      .glass { right: -14%; opacity: .26; }
+    }
+
+    @media (max-width: 480px) {
+      .masthead { min-height: 58px; }
+      .brand { font-size: 1.17rem; }
+      .dateline { font-size: .73rem; }
+      .hero { border-radius: 15px; }
+      .hero p, section > p, section > ol { font-size: .9rem; }
+      .sections a { padding: .46rem .54rem; font-size: .78rem; }
+      table { font-size: .825rem; }
+    }
+
+    @page { size: A4 landscape; margin: 12mm; }
+    @media print {
+      :root { background: #fff; }
+      .page { width: 100%; }
+      .masthead { min-height: 0; }
+      .hero { padding: 0 0 1em; background: #fff; color: var(--ink); border-bottom: 1px solid var(--rule); border-radius: 0; }
+      .hero h1 { font-size: 25pt; max-width: none; }
+      .hero p { color: var(--ink); max-width: none; }
+      .hero a { color: var(--accent); }
+      .layout { display: block; margin-block: 1em 0; }
+      .sections, #pretraga, .glass, .skip, .empty { display: none !important; }
+      section { margin-bottom: 1.5em; }
+      section h2 { padding-top: .55em; font-size: 19pt; break-after: avoid; }
+      section h3 { break-after: avoid; }
+      section p, section ol { max-width: none; }
+      .table-scroll { overflow: visible; border-radius: 0; }
+      .table-scroll[hidden] { display: block !important; }
+      table, #svjetlina table.optics { min-width: 0 !important; font-size: 8.6pt; }
+      th, td { min-width: 0 !important; padding: .35em .45em; }
+      tr { break-inside: avoid; }
+      tr[hidden] { display: table-row !important; }
+      [data-catalog] h3[hidden] { display: block !important; }
+      thead { display: table-header-group; }
+    }
+  </style>
+</head>
+<body id="vrh">
+  <a class="skip" href="#sadrzaj">Preskoči na pregled</a>
+  <div class="page">
+    <header class="masthead">
+      <a class="brand" href="#vrh">Surface</a>
+      <div class="dateline">Pregled ponuda <time datetime="2026-12-15">15.12.2026.</time></div>
+    </header>
+    <div class="hero">
+      <div class="glass" aria-hidden="true"></div>
+      <h1>Ekrani i mikrokontroleri za pametno ogledalo</h1>
+      <p>Ogledalo iz plana je <strong>50 × 70 cm</strong>, za suh unutrašnji prostor. Na raspolaganju su ESP32, ESP32-S3 N32R16V, radar HMMD i DHT11. Domaće ponude imaju prednost, a rang uzima u obzir čitljivost, veličinu, dostupnost, ukupni trošak i koliko rada traži povezivanje. Cijene su za jedan komad. Stanje i akcije se mogu promijeniti. <a href="Surface-inventar.md">Inventar</a> · <a href="Surface-plan-kupovine.md">Plan prvog prototipa</a></p>
+
+    </div>
+    <div class="layout">
+      <nav class="sections" aria-labelledby="sekcije">
+        <h2 id="sekcije">Sadržaj</h2>
+        <ul><li id="search-nav" hidden><a href="#pretraga">Pretraga modela</a></li><li><a href="#uzi-izbor">Uži izbor</a></li>
+<li><a href="#prikaz">Sadržaj ogledala</a></li>
+<li><a href="#svjetlina">Svjetlina i staklo</a></li>
+<li><a href="#srbija-ugradjeni">Srbija · ugrađeni MCU</a></li>
+<li><a href="#srbija-zasebni">Srbija · zaseban MCU</a></li>
+<li><a href="#uvoz-ugradjeni">Uvoz · ugrađeni MCU</a></li>
+<li><a href="#uvoz-zasebni">Uvoz · zaseban MCU</a></li>
+<li><a href="#linux-hdmi">Linux i HDMI</a></li>
+<li><a href="#odluka">Kako donijeti odluku</a></li></ul>
+      </nav>
+      <main id="sadrzaj" tabindex="-1">
+        <section id="uzi-izbor" aria-labelledby="uzi-izbor-naslov"><h2 id="uzi-izbor-naslov">Uži izbor</h2><div class="table-scroll" role="region" aria-labelledby="uzi-izbor-tabela-1">
+<table class="data-table" data-cols="4"><caption id="uzi-izbor-tabela-1" class="sr-only">Uslov i povezani podaci</caption><thead><tr><th scope="col">Uslov</th><th scope="col">Kombinacija</th><th scope="col" class="aligned-right">Cijena elektronike</th><th scope="col">Šta presuđuje</th></tr></thead>
+<tbody>
+<tr><th scope="row">Prvi prototip</th><td><strong>Waveshare ESP32-S3-LCD-7</strong>, SKU 30406, bez dodira</td><td class="aligned-right"><strong>3.990 RSD</strong>, odnosno <strong>4.340 RSD</strong> s dostavom pri uplati unaprijed</td><td>7″, 800 × 480 i 345 nita. Oko <strong>83 nita</strong> doprinosa ekrana kroz staklo od 24%. Zona širine oko 15 cm za veliki sat, prognozu i ETA. <a href="https://malina314.com/proizvod/esp32-s3-7inch-display-nt/">Ponuda</a> · <a href="https://docs.waveshare.com/ESP32-S3-Touch-LCD-7">Specifikacija</a></td></tr>
+<tr><th scope="row">Bolja čitljivost u manjoj zoni</th><td><strong>Waveshare ESP32-S3-LCD-5</strong>, bez dodira</td><td class="aligned-right"><strong>4.490 RSD</strong>, odnosno <strong>4.840 RSD</strong> s dostavom pri uplati unaprijed</td><td>5″, 800 × 480 i 550 nita. Oko <strong>132 nita</strong> kroz 24%, uz aktivnu zonu široku oko 11 cm. Dobar drugi izbor ako 7″ izgleda isprano na predviđenom zidu. <a href="https://malina314.com/proizvod/esp32-s3-5inch-display/">Ponuda</a> · <a href="https://docs.waveshare.com/ESP32-S3-Touch-LCD-5">Specifikacija</a></td></tr>
+<tr><th scope="row">Najjeftinija proba s odvojenim ekranom</th><td><strong>Postojeći S3 + Waveshare 3.5″ RPi LCD (G)</strong></td><td class="aligned-right"><strong>2.090 RSD</strong>, odnosno <strong>2.440 RSD</strong> s dostavom pri uplati unaprijed</td><td>Dokumentovan SPI i ESP32 primjer. Dovoljan za optičku probu s velikim tekstom. Svjetlina nije potvrđena, a mali format ograničava završni prikaz. <a href="https://malina314.com/proizvod/3-5inch-resistive-touch-display-g-for-rpi-ips-320x480/">Ponuda</a> · <a href="https://www.waveshare.com/wiki/3.5inch_RPi_LCD_%28G%29">Specifikacija</a></td></tr>
+<tr><th scope="row">Viša rezolucija i jača grafika</th><td><strong>Waveshare P4-WIFI6 Touch LCD 7</strong>, SKU 30738</td><td class="aligned-right"><strong>10.890 RSD</strong> s dostavom pri uplati unaprijed</td><td>7″, 720 × 1280, 450 nita i MIPI-DSI. Oko <strong>108 nita</strong> kroz 24%. Koristan za čitljiviji tekst i više sadržaja na 7″. <a href="https://malina314.com/proizvod/esp32-p4-wifi6-touch-lcd-7/">Ponuda</a> · <a href="https://docs.waveshare.com/ESP32-P4-WIFI6-Touch-LCD-X">Specifikacija</a></td></tr>
+<tr><th scope="row">Veća zona, sažeci i više kartica</th><td><strong>Waveshare P4 10,1″</strong> domaće ili <strong>Elecrow P4 10,1″</strong> iz uvoza</td><td class="aligned-right"><strong>11.790 RSD</strong> bez zalihe ili <strong>od 53,90 USD</strong> prije dostave i dažbina</td><td>Oba su 400 nita. Waveshare ima 800 × 1280, Elecrow 1024 × 600. Aktivna zona je oko 22 cm široka u pejzažu. <a href="https://malina314.com/proizvod/esp32-p4-wifi6-touch-lcd-10-1/">Waveshare</a> · <a href="https://www.elecrow.com/crowpanel-advanced-10-1inch-esp32-p4-hmi-ai-display-1024x600-ips-touch-screen-wifi-6.html">Elecrow</a></td></tr>
+</tbody></table></div>
+</section>
+<section id="prikaz" aria-labelledby="prikaz-naslov"><h2 id="prikaz-naslov">Šta treba da bude prikazano</h2><div class="table-scroll" role="region" aria-labelledby="prikaz-tabela-1">
+<table class="data-table" data-cols="4"><caption id="prikaz-tabela-1" class="sr-only">Prioritet i povezani podaci</caption><thead><tr><th scope="col">Prioritet</th><th scope="col">Prikaz na ogledalu</th><th scope="col">Izvor i obrada</th><th scope="col">Šta to traži od ekrana</th></tr></thead>
+<tbody>
+<tr><th scope="row">Prva verzija</th><td>Sat, datum, spoljašnja temperatura, ikona vremena, padavine u narednim satima</td><td>NTP i zona <code>Europe/Belgrade</code>. Open-Meteo Forecast API za prognozu. Keširati posljednji uspješan odgovor i prikazati vrijeme osvježenja. <a href="https://open-meteo.com/en/docs">Open-Meteo</a> · <a href="https://open-meteo.com/en/terms">Uslovi</a></td><td>7″ 800 × 480 je dovoljno za veliki sat i dvije kratke kartice. Na 5″ prikaz rotirati ako je tekst sitan.</td></tr>
+<tr><th scope="row">Prva verzija</th><td>Sobna temperatura, vlaga i buđenje pri prilasku</td><td>Postojeći DHT11 i HMMD. Isključiti osvjetljenje u mirovanju. Ispitati radar u gotovom ramu jer premaz i pozicija utiču na detekciju. <a href="https://www.waveshare.com/wiki/HMMD_mmWave_Sensor">HMMD</a> · <a href="Surface-plan-kupovine.md#elektronika-na-stolu">Plan spajanja</a></td><td>Dostupni GPIO ili zaseban senzorski ESP32, kontrola pozadinskog svjetla i pouzdano buđenje.</td></tr>
+<tr><th scope="row">Druga verzija</th><td>Kuća → posao, procjena trajanja i kašnjenje. Primjer <code>32 min · +9 min</code></td><td>Backend poziva Google Routes s opcijom <code>TRAFFIC_AWARE</code>. Testirati stvarnu rutu u Srbiji, kvotu, trošak i pravila prikaza. AMSS je dodatni izvor informacija o radovima i zatvaranjima. <a href="https://developers.google.com/maps/documentation/routes/coverage">Google pokrivenost</a> · <a href="https://developers.google.com/maps/documentation/routes/config_trade_offs-rm">Saobraćaj</a> · <a href="https://www.amss.org.rs/stanje-na-putu/strana/mapa">AMSS</a></td><td>ESP32-S3 prikazuje ETA, razliku i naziv rute. Za interaktivnu ili veću mapu bolji je 10–24″ i Linux/browser.</td></tr>
+<tr><th scope="row">Druga verzija</th><td>Dva ili tri bitna naslova, sljedeći događaj, kvalitet vazduha</td><td>RSS izdavača, privatni kalendar preko backenda i Open-Meteo Air Quality kao modelirana prognoza. Prikazati izvor i vrijeme. <a href="https://www.rts.rs/vesti/rss.html">RTS</a> · <a href="https://open-meteo.com/en/docs/air-quality-api">Open-Meteo Air Quality</a></td><td>7″ podnosi rotaciju naslova. 10,1″ ima prostora za istovremeni prikaz kalendara, prognoze i naslova. Font neka ima č, ć, ž, š i đ.</td></tr>
+<tr><th scope="row">Opcija</th><td>Jutarnji AI sažetak u dvije ili tri rečenice</td><td>Backend normalizuje prognozu, ETA, naslove i odabrane kalendarske stavke. Povremeno generiše kratak sažetak sa linkovima i servira mali JSON. API ključ ostaje na serveru. Kad servis kasni, ekran prikazuje posljednje podatke ili obične kartice. <a href="https://developers.openai.com/api/reference/overview">API autentikacija</a></td><td>Za prikaz gotovog sažetka dovoljan je S3. P4 plaćamo zbog većeg panela, bržeg osvježavanja i video mogućnosti.</td></tr>
+</tbody></table></div>
+</section>
+<section id="svjetlina" aria-labelledby="svjetlina-naslov"><h2 id="svjetlina-naslov">Svjetlina kroz ogledalo</h2><p><strong>1 nit = 1 cd/m².</strong> Približan doprinos bijele sa ekrana posmatraču je <strong>svjetlina panela × propusnost vidljive svjetlosti stakla (<code>Tv</code>)</strong>. Prigušenje važi i za crnu panela, a odraz prostorije se dodaje i tamnim i svijetlim dijelovima. Zbog toga izračun služi za poređenje i dimenzionisanje, dok čitljivost presuđuje na uzorku pri stvarnom dnevnom osvjetljenju. <a href="https://www.e3displays.com/reads/how-to-specify-sunlight-readable-display/">Vodič o ambijentalnom kontrastu</a></p>
+<div class="table-scroll" role="region" aria-labelledby="svjetlina-tabela-1">
+<table class="data-table optics" data-cols="6"><caption id="svjetlina-tabela-1" class="sr-only">Ekran prije stakla i povezani podaci</caption><thead><tr><th scope="col">Ekran prije stakla</th><th scope="col">8%</th><th scope="col">15%</th><th scope="col">24%</th><th scope="col">25%</th><th scope="col">35%</th></tr></thead>
+<tbody>
+<tr><th scope="row">235 nita</th><td>19</td><td>35</td><td>56</td><td>59</td><td>82</td></tr>
+<tr><th scope="row">345 nita</th><td>28</td><td>52</td><td>83</td><td>86</td><td>121</td></tr>
+<tr><th scope="row">400 nita</th><td>32</td><td>60</td><td>96</td><td>100</td><td>140</td></tr>
+<tr><th scope="row">450 nita</th><td>36</td><td>68</td><td>108</td><td>113</td><td>158</td></tr>
+<tr><th scope="row">550 nita</th><td>44</td><td>83</td><td>132</td><td>138</td><td>193</td></tr>
+<tr><th scope="row">750 nita</th><td>60</td><td>113</td><td>180</td><td>188</td><td>263</td></tr>
+<tr><th scope="row">1.000 nita</th><td>80</td><td>150</td><td>240</td><td>250</td><td>350</td></tr>
+</tbody></table></div>
+<p>Vrijednosti u tabeli su u cd/m² i zaokružene su na cijeli broj. Za prvi test u suhoj sobi koristio bih <strong>80–120 nita kroz staklo</strong> kao polazni cilj, a za svijetlu poziciju <strong>150–200 nita</strong> kao cilj za drugi krug. To su radne mete za Surface. Sa propusnošću od <strong>24%</strong> odgovaraju panelima od približno <strong>335–500</strong> i <strong>625–835 nita</strong>. Sa <strong>15%</strong> već za cilj od 100 nita treba oko <strong>667 nita</strong>. Pri <strong>8%</strong> i 1.000 nita kroz staklo dobiješ oko 80 nita. Prvo izmjeri ili potvrdi <code>Tv</code> prije doplate za ekran.</p>
+<div class="table-scroll" role="region" aria-labelledby="svjetlina-tabela-2">
+<table class="data-table" data-cols="2"><caption id="svjetlina-tabela-2" class="sr-only">Šta provjeriti i povezani podaci</caption><thead><tr><th scope="col">Šta provjeriti</th><th scope="col">Kriterijum za Surface</th></tr></thead>
+<tbody>
+<tr><th scope="row">Aktivna zona i udaljenost</th><td>Približno <strong>11 × 6 cm</strong> na 5″, <strong>15 × 9 cm</strong> na 7″ i <strong>22 × 13 cm</strong> na 10,1″ u pejzažu. Testirati najveći sat i najduži naslov sa <strong>1–2 m</strong>. Aktivna zona i spoljne mjere ploče služe različitim dijelovima montaže.</td></tr>
+<tr><th scope="row">Odraz i crna</th><td>Za zid s prozorom preko puta tražiti veći <code>Tv</code> ili veću svjetlinu. IPS je praktičan pri gledanju iz ugla. U mraku provjeriti da li svijetli cijeli pravougaonik i da li pozadina ide na nulu kad radar ugasi ekran.</td></tr>
+<tr><th scope="row">Elektronika i ram</th><td>Obavezni su pouzdano gašenje pozadine, Wi‑Fi i prostor za konektore. PWM je dodatna prednost za noć. Mrežni adapter ostaje izvan rama. Provjeriti da je broj nita za tačnu reviziju i komplet sa slojevima koje kupujemo.</td></tr>
+</tbody></table></div>
+<div class="table-scroll" role="region" aria-labelledby="svjetlina-tabela-3">
+<table class="data-table" data-cols="4"><caption id="svjetlina-tabela-3" class="sr-only">Staklo i povezani podaci</caption><thead><tr><th scope="col">Staklo</th><th scope="col">Vidljiva propusnost i refleksija</th><th scope="col">Šta znači za projekat</th><th scope="col">Izvor</th></tr></thead>
+<tbody>
+<tr><th scope="row">Europrofil sivi Stopsol 4 mm, <code>S01B0005546</code></th><td><code>Tv</code> i tačna linija premaza čekaju potvrdu. <strong>4.640,40 RSD/m²</strong>, oko <strong>1.624 RSD</strong> za 0,35 m² materijala.</td><td>Prvi domaći uzorak. Tražiti tačan naziv premaza, vrijednosti <code>Tv/Rv</code> za jedan list od 4 mm, cijenu reza i brušenja.</td><td><a href="https://www.europrofil.rs/rs/tonirana-stakla/9919-staklo-4mm-stopsol-sivi">Europrofil</a> · <a href="https://tinisco.com/proizvodi/stopsol-staklo">Tinis</a> · <a href="https://vialcacak.rs/proizvodnja-stakla/stopsol-staklo-reflektujuce/">Vial Čačak</a></td></tr>
+<tr><th scope="row">AGC Stopsol Classic Grey 4 mm</th><td>Deklaracija za ovu tačnu varijantu navodi <strong>24%</strong> i <strong>34% / 13%</strong> refleksije s dvije strane.</td><td>Referenca za račun, ako dobavljač potvrdi da prodaje baš Classic Grey. Različite strane daju različit odraz.</td><td><a href="https://www.iglass.gr/wp-content/uploads/2022/10/CE-AGC-StopSol-Classic-Grey-1.pdf#page=1">AGC deklaracija, str. 1</a></td></tr>
+<tr><th scope="row">Pilkington MirroView 4 mm</th><td><strong>25%</strong> propusnosti i <strong>65%</strong> refleksije na premazanoj strani.</td><td>Optički prikladan za poređenje sa sivim Stopsolom. Lokalna prodaja pojedinačnog komada i cijena su otvorene.</td><td><a href="https://www.brigla-shop.de/media/pdf/fc/87/6d/Pilkington_MirroView_Brochure.pdf#page=3">Evropski tehnički list, str. 3</a> · <a href="https://www.lukvel.rs/mirrorvision-ogledalo-ekrani/mirorrekrani/product/">Lukvel Mirror Overlay</a></td></tr>
+<tr><th scope="row">Pilkington MirroView 50/50, 6 mm</th><td><strong>35%</strong> propusnosti i <strong>53%</strong> refleksije na premazanoj strani prema evropskom listu.</td><td>Oko 46% više svjetla iz ekrana nego kroz 24%. Provjeriti koliko nam odgovara odraz lica i veća masa.</td><td><a href="https://www.brigla-shop.de/media/pdf/fc/87/6d/Pilkington_MirroView_Brochure.pdf#page=3">Evropski tehnički list, str. 3</a></td></tr>
+<tr><th scope="row">Pilkington MirroPane Chrome Spy 4 mm</th><td>Oko <strong>8%</strong> propusnosti. Chrome i Chrome Plus imaju zasebne vrijednosti od oko 2% i 0,1%.</td><td>Spy traži znatno svjetliji ekran ili taman prostor. Tražiti tačnu varijantu prije kupovine.</td><td><a href="https://www.pilkington.com/-/media/cb0d840246614933ac466c91454fc963.pdf#page=2">Pilkington tabela, str. 2</a> · <a href="https://glasmik.com/sr@latin/shop/category/staklo-ogledala-polupropusna-ogledala-21714">Glasmik</a></td></tr>
+</tbody></table></div>
+<p><strong>Proba prije velikog reza.</strong> Na uzorku oko 20 × 15 cm postavi ekran blizu stakla, s mat crnom maskom oko aktivne zone. Učitaj sat, ETA i naslov bijelim slovima na crnoj pozadini. Sa 1–2 m probaj po danu i uveče, sprijeda i iz ugla. Posmatraj čitljivost, odraz lica, dupli odraz, sjaj crne i vidljivu ivicu pri gašenju. Ako imaš luminansmetar, zabilježi bijelo i crno u istom osvjetljenju. <a href="Surface-plan-kupovine.md#opti%C4%8Dka-proba-radar-i-ram">Plan optičke probe</a></p>
+</section>
+<form id="pretraga" role="search" hidden>
+  <label for="model">Pretraži katalog</label>
+  <div class="search-line">
+    <input type="search" id="model" placeholder="Model, interfejs ili prodavac" autocomplete="off" spellcheck="false">
+    <button type="reset" class="clear">Obriši</button>
+  </div>
+  <p class="result-count" role="status" aria-live="polite"></p>
+</form><section id="srbija-ugradjeni" aria-labelledby="srbija-ugradjeni-naslov" data-catalog><h2 id="srbija-ugradjeni-naslov">Srbija — ekran s ugrađenim MCU-om</h2><p>Najbolji kandidati za Surface su na vrhu. <code>—</code> znači da broj nita za konkretan SKU nisam mogao potvrditi iz tehničkog lista ili javne specifikacije. <code>Kroz 24%</code> je račun, uz zaokruživanje, za isti hipotetički uzorak. Cijene su bez dostave. Malina314 objavljuje <strong>350 RSD pri uplati unaprijed</strong>, <strong>besplatno preko 5.000 RSD</strong> i najmanje <strong>450 RSD pouzećem</strong> pod navedenim uslovima. <a href="https://malina314.com/korisnicki-servis/nacini-isporuke/">Dostava Malina314</a></p>
+<div class="table-scroll" role="region" aria-labelledby="srbija-ugradjeni-tabela-1">
+<table class="data-table ranked" data-cols="7"><caption id="srbija-ugradjeni-tabela-1" class="sr-only">Rang i povezani podaci</caption><thead><tr><th scope="col">Rang</th><th scope="col">Ekran i kontroler</th><th scope="col">Dijagonala, rezolucija, interfejs</th><th scope="col" class="aligned-right">Niti → kroz 24%</th><th scope="col">Cijena i stanje u Srbiji</th><th scope="col">Šta dobija Surface</th><th scope="col">Ponuda i tehnički list</th></tr></thead>
+<tbody>
+<tr><td>1</td><th scope="row">Waveshare ESP32-S3-LCD-7, 30406</th><td>7″ IPS, 800 × 480, RGB, bez dodira</td><td class="aligned-right">345 → 83</td><td><strong>3.990 RSD</strong>, na stanju</td><td>8 MB flash + 8 MB PSRAM. 5 V, I²C, UART, ulaz za senzor, uključivanje/gašenje pozadine.</td><td><a href="https://malina314.com/proizvod/esp32-s3-7inch-display-nt/">Malina314</a> · <a href="https://docs.waveshare.com/ESP32-S3-Touch-LCD-7">Specifikacija, šema i primjeri</a></td></tr>
+<tr><td>2</td><th scope="row">Waveshare ESP32-S3-LCD-5, 30321</th><td>5″ IPS, 800 × 480, RGB, bez dodira</td><td class="aligned-right"><strong>550 → 132</strong></td><td><strong>4.490 RSD</strong>, na stanju</td><td>16 MB flash + 8 MB PSRAM. 5 V USB-C, I²C, RS485/CAN, 112,4 × 75,1 mm ploča. Provjeriti ugašenje i zatamnjenje na demou prije rama.</td><td><a href="https://malina314.com/proizvod/esp32-s3-5inch-display/">Malina314</a> · <a href="https://docs.waveshare.com/ESP32-S3-Touch-LCD-5">Specifikacija</a></td></tr>
+<tr><td>3</td><th scope="row">Waveshare ESP32-P4-WIFI6-Touch-LCD-7, 30738</th><td>7″ IPS, 720 × 1280, MIPI 2-lane</td><td class="aligned-right">450 → 108</td><td><strong>10.890 RSD</strong>, na stanju</td><td>P4 i C6 za Wi‑Fi 6. Pejzaž softverski. Proizvođač navodi posebnu 1.000-nitnu izvedbu po narudžbi.</td><td><a href="https://malina314.com/proizvod/esp32-p4-wifi6-touch-lcd-7/">Malina314</a> · <a href="https://docs.waveshare.com/ESP32-P4-WIFI6-Touch-LCD-X">Specifikacija</a></td></tr>
+<tr><td>4</td><th scope="row">Waveshare ESP32-P4-WIFI6-Touch-LCD-7B, bez kamere</th><td>7″, 1024 × 600, MIPI</td><td class="aligned-right">350 → 84</td><td><strong>7.490 RSD</strong>, na stanju</td><td>P4 + C6, standardni pejzaž, više piksela za kartice i tekst.</td><td><a href="https://malina314.com/proizvod/esp32-p4-wifi6-touch-lcd-7b/">Malina314</a> · <a href="https://docs.waveshare.com/ESP32-P4-WIFI6-Touch-LCD-7B">Specifikacija</a></td></tr>
+<tr><td>5</td><th scope="row">Waveshare ESP32-S3-LCD-7B, 31727</th><td>7″ IPS, 1024 × 600, RGB, bez dodira</td><td class="aligned-right">235 → 56</td><td><strong>4.399 RSD</strong>, na stanju</td><td>16 MB flash + 8 MB PSRAM, podesiva pozadina. Rezerva za prostor s malo odraza.</td><td><a href="https://malina314.com/proizvod/esp32-s3-lcd-7b/">Malina314</a> · <a href="https://docs.waveshare.com/ESP32-S3-Touch-LCD-7B">Specifikacija</a></td></tr>
+<tr><td>6</td><th scope="row">Waveshare ESP32-P4-WIFI6-Touch-LCD-8, 33673</th><td>8″ IPS, 800 × 1280, MIPI</td><td class="aligned-right">400 → 96</td><td><strong>10.990 RSD</strong>, na stanju</td><td>Šira zona od 7″ nakon rotacije. P4 + C6, višak mikrofon i dodir za osnovni Surface.</td><td><a href="https://malina314.com/proizvod/esp32-p4-wifi6-touch-lcd-8/">Malina314</a> · <a href="https://docs.waveshare.com/ESP32-P4-WIFI6-Touch-LCD-X">Specifikacija</a></td></tr>
+<tr><td>7</td><th scope="row">Waveshare ESP32-P4-WIFI6-Touch-LCD-10.1, 33672</th><td>10,1″ IPS, 800 × 1280, MIPI</td><td class="aligned-right">400 → 96</td><td><strong>11.790 RSD</strong>, nema na stanju</td><td>Širi panel za više stalnih kartica. P4 + C6, pejzaž softverski.</td><td><a href="https://malina314.com/proizvod/esp32-p4-wifi6-touch-lcd-10-1/">Malina314</a> · <a href="https://docs.waveshare.com/ESP32-P4-WIFI6-Touch-LCD-X">Specifikacija</a></td></tr>
+<tr><td>8</td><th scope="row">Waveshare ESP32-S3-Touch-LCD-5 / 5B</th><td>5″ IPS, 800 × 480 / 1024 × 600, RGB</td><td class="aligned-right">550 → 132</td><td><strong>4.999 RSD</strong>, na stanju / <strong>5.190 RSD</strong>, nema</td><td>5B pruža više piksela na istoj dijagonali. Prednje staklo može uticati na odraz unutar sklopa.</td><td><a href="https://malina314.com/proizvod/esp32-s3-touch-lcd-5/">5</a> · <a href="https://malina314.com/proizvod/esp32-s3-touch-lcd-5b/">5B</a> · <a href="https://docs.waveshare.com/ESP32-S3-Touch-LCD-5">Specifikacija</a></td></tr>
+<tr><td>9</td><th scope="row">Waveshare ESP32-S3-Touch-LCD-4.3B / 4.3B-BOX</th><td>4,3″ IPS, 800 × 480, RGB</td><td class="aligned-right">550 → 132</td><td><strong>5.099 / 5.690 RSD</strong>, na stanju</td><td>Vrijedi za kompaktnu karticu ili uzorak stakla. BOX zauzima više dubine u ramu.</td><td><a href="https://malina314.com/proizvod/esp32-s3-touch-lcd-4-3b/">Bez kućišta</a> · <a href="https://malina314.com/proizvod/esp32-s3-4-3inch-touch-lcd-development-board-type-b-800x480-5-point-touch-32-bit-lx7-dual-core-processor/">BOX</a> · <a href="https://docs.waveshare.com/ESP32-S3-Touch-LCD-4.3B">Specifikacija</a></td></tr>
+<tr><td>10</td><th scope="row">Waveshare ESP32-S3-Touch-LCD-7 / 7B</th><td>7″ IPS, 800 × 480 / 1024 × 600, RGB</td><td class="aligned-right">345 → 83 / 235 → 56</td><td><strong>4.899 / 5.290 RSD</strong>, na stanju</td><td>Rezerve za slučaj nestanka verzija bez dodira. Provjeriti sloj dodira kroz završno staklo ako se uopšte koristi.</td><td><a href="https://malina314.com/proizvod/esp32-s3-7inch-capacitive-touch-display-development-board-esp32-with-display-800x480-5-point-touch-32-bit-lx7-dual-core-processor-supports-wifi-bluetooth/">Ponuda 7</a> · <a href="https://malina314.com/proizvod/esp32-s3-touch-lcd-7b/">Ponuda 7B</a> · <a href="https://docs.waveshare.com/ESP32-S3-Touch-LCD-7">Dok. 7</a> · <a href="https://docs.waveshare.com/ESP32-S3-Touch-LCD-7B">Dok. 7B</a></td></tr>
+<tr><td>11</td><th scope="row">Waveshare ESP32-P4-WIFI6-Touch-LCD-4.3 / 4.3-C</th><td>4,3″, 480 × 800, MIPI</td><td class="aligned-right">500 → 120</td><td><strong>4.690 / 5.699 RSD</strong>, nema na stanju</td><td>Snažan mali modul, C uključuje kameru. Potencijalno dobar ako se vrati na stanje i treba uski prikaz.</td><td><a href="https://malina314.com/proizvod/esp32-p4-wifi6-touch-lcd-4-3/">4.3</a> · <a href="https://malina314.com/proizvod/esp32-p4-wifi6-touch-lcd-4-3-c/">4.3-C</a> · <a href="https://docs.waveshare.com/ESP32-P4-WIFI6-Touch-LCD-4.3">Specifikacija</a></td></tr>
+<tr><td>12</td><th scope="row">Guition ESP32-8048S070C</th><td>7″, 800 × 480, RGB, kapacitivni dodir</td><td class="aligned-right">—</td><td><strong>9.190 RSD</strong>, domaća ponuda</td><td>S3, tipično 16 MB flash + 8 MB PSRAM prema seriji. Po ovoj cijeni tražio bih dokaz o svjetlini i reviziju ploče.</td><td><a href="https://elektromodul.rs/esp32-s3-tft-7-inca-esp32-8048s070c-wifi-bluetooth-lcd-ekran-osetljiv-na-dodir-cena-srbija/">Elektro Modul</a> · <a href="https://www.guition.com/icms/upload/fb081940d6fc11f09850077a33e1404f/file/productmanager-productfile/662f1fc3b2014e9881b58a05bf1d182e/Directory/ESP32-8048S070%20Specifications-EN_1776242101065.pdf">Guition PDF</a></td></tr>
+<tr><td>13</td><th scope="row">ESP32-S3 7″ RGB 16/8, SKU provjeriti</th><td>7″ IPS, 800 × 480, kapacitivni dodir</td><td class="aligned-right">—</td><td><strong>8.400 RSD</strong>, domaća ponuda</td><td>Drugi listing istog formata. Tačan model i eventualno dupliranje Guitiona potvrđuje prodavac.</td><td><a href="https://elektromodul.rs/esp32-s3-7-800x480-kapacitivni-touch-lcd-displej-rgb-16mb-flash-8mb-psram/">Elektro Modul, specifikacija prodavca</a></td></tr>
+<tr><td>14</td><th scope="row">Waveshare ESP32-S3-Touch-LCD-7C-BOX</th><td>7″ IPS, 800 × 480, dodir, kućište</td><td class="aligned-right">—</td><td><strong>7.090 RSD</strong>, na stanju</td><td>32 MB flash + 16 MB PSRAM, mikrofon i zvučnik za glasovni interfejs. Čitljivost treba izmjeriti na primjerku.</td><td><a href="https://malina314.com/proizvod/esp32-s3-touch-lcd-7c-box/">Malina314</a> · <a href="https://docs.waveshare.com/ESP32-S3-Touch-LCD-7C-BOX">Specifikacija</a></td></tr>
+<tr><td>15</td><th scope="row">Waveshare ESP32-S3-Touch-LCD-4.3</th><td>4,3″ IPS, 800 × 480, RGB</td><td class="aligned-right">270 → 65</td><td><strong>4.690 RSD</strong>, na stanju</td><td>Za probu na stolu i veći tekst. 8 MB flash + 8 MB PSRAM.</td><td><a href="https://malina314.com/proizvod/esp32-s3-4-3inch/">Malina314</a> · <a href="https://docs.waveshare.com/ESP32-S3-Touch-LCD-4.3">Specifikacija</a></td></tr>
+<tr><td>16</td><th scope="row">Waveshare ESP32-P4-WIFI6-Touch-LCD-5 / 5-C</th><td>5″, 720 × 1280, MIPI</td><td class="aligned-right">280 → 67</td><td><strong>5.999 / 7.290 RSD</strong>, na stanju</td><td>Dosta piksela na maloj zoni. C uključuje OV5647 kameru.</td><td><a href="https://malina314.com/proizvod/esp32-p4-wifi6-touch-lcd-5/">5</a> · <a href="https://malina314.com/proizvod/esp32-p4-wifi6-touch-lcd-5-c/">5-C</a> · <a href="https://docs.waveshare.com/ESP32-P4-WIFI6-Touch-LCD-5">Specifikacija</a></td></tr>
+<tr><td>17</td><th scope="row">Waveshare ESP32-P4-WIFI6-Touch-LCD-7B-C</th><td>7″, 1024 × 600, MIPI</td><td class="aligned-right">350 → 84</td><td><strong>8.790 RSD</strong>, nema na stanju</td><td>Kamera ima smisla ako postane dio zahtjeva.</td><td><a href="https://malina314.com/proizvod/esp32-p4-wifi6-touch-lcd-7b-c/">Malina314</a> · <a href="https://docs.waveshare.com/ESP32-P4-WIFI6-Touch-LCD-7B">Specifikacija</a></td></tr>
+</tbody></table></div>
+<h3>Lokalni mali ekrani za optički test ili pomoćni prikaz</h3>
+<div class="table-scroll" role="region" aria-labelledby="srbija-ugradjeni-tabela-2">
+<table class="data-table" data-cols="5"><caption id="srbija-ugradjeni-tabela-2" class="sr-only">Ekran i kontroler i povezani podaci</caption><thead><tr><th scope="col">Ekran i kontroler</th><th scope="col">Panel</th><th scope="col" class="aligned-right">Niti</th><th scope="col">Cijena i stanje</th><th scope="col">Izvor</th></tr></thead>
+<tbody>
+<tr><th scope="row">Waveshare ESP32-S3-LCD-3.16</th><td>3,16″, 320 × 820, uska traka</td><td class="aligned-right">550</td><td><strong>2.190 RSD</strong> u ranijem domaćem prikazu, stranica prodavca trenutno nije dostupna</td><td><a href="https://www.waveshare.com/product/esp32-s3-lcd-3.16.htm">Waveshare tehnički podaci</a> · <a href="https://github.com/waveshareteam/ESP32-S3-LCD-3.16">Šema i primjeri</a></td></tr>
+<tr><th scope="row">Waveshare ESP32-C6-LCD-2.73</th><td>2,73″, uska traka za sat ili jednu vrijednost</td><td class="aligned-right">620</td><td><strong>2.990 RSD</strong>, na stanju</td><td><a href="https://malina314.com/proizvod/esp32-c6-lcd-2-73/">Malina314</a> · <a href="https://docs.waveshare.com/ESP32-C6-LCD-2.73">Specifikacija</a></td></tr>
+<tr><th scope="row">Waveshare ESP32-S3 2.8, verzije 480 × 640</th><td>2,8″ IPS, sa ili bez dodira</td><td class="aligned-right">—</td><td><strong>3.590</strong> bez dodira / <strong>3.799 RSD</strong> s dodirom, na stanju</td><td><a href="https://malina314.com/proizvod/esp32-s3-2-8inch-display32/">Bez dodira</a> · <a href="https://malina314.com/proizvod/esp32-s3-2-8inch-with-display/">S dodirom i tehničkim podacima</a></td></tr>
+<tr><th scope="row">Waveshare ESP32-S3-Touch-LCD-4</th><td>4″, 480 × 480, kvadrat</td><td class="aligned-right">—</td><td><strong>4.599 RSD</strong>, nema na stanju</td><td><a href="https://malina314.com/proizvod/esp32-s3-4inch-capacitive-touch-display-development-board-480x480-5-point-touch-32-bit-lx7-dual-core-processor-supports-wifi-bluetooth-esp32-with-display/">Malina314</a> · <a href="https://docs.waveshare.com/ESP32-S3-Touch-LCD-4">Specifikacija</a></td></tr>
+<tr><th scope="row">Waveshare ESP32 Touch LCD 3.5 / S3 3.5B</th><td>3,5″, 320 × 480</td><td class="aligned-right">220 / 210</td><td><strong>3.890 RSD</strong>, na stanju / <strong>3.599 RSD</strong>, nema</td><td><a href="https://malina314.com/proizvod/esp32-touch-lcd-3-5/">ESP32, tehnički podaci</a> · <a href="https://malina314.com/proizvod/esp32-s3-touch-lcd-3-5b/">S3 3.5B, tehnički podaci</a></td></tr>
+<tr><th scope="row">ESP32 2.4″ ST7789</th><td>2,4″, 240 × 320, dodir</td><td class="aligned-right">—</td><td><strong>1.800 RSD</strong>, domaća ponuda</td><td><a href="https://elektromodul.rs/esp32-2-4-lcd-tft-touch-razvojna-ploca-st7789-240x320-lvgl-wifi-bluetooth-microsd/">Elektro Modul, specifikacija i primjena</a></td></tr>
+</tbody></table></div>
+<p>Ekrani manji od 2,4″, e‑paper i reflektivni LCD bez aktivnog osvjetljenja imaju slabu ulogu kao glavni prikaz iza polupropusnog ogledala. E‑paper i RLCD zavise od svjetla koje prvo mora proći kroz staklo do panela i onda se vratiti. Za ogledalo na zidu prioritet su samosvjetleći ili pozadinski osvijetljeni paneli. <a href="https://malina314.com/proizvod/esp32-s3-rlcd-4-2-en/">Waveshare reflektivni LCD</a></p>
+<p class="empty" hidden>Nema rezultata u ovoj sekciji.</p></section>
+<section id="srbija-zasebni" aria-labelledby="srbija-zasebni-naslov" data-catalog><h2 id="srbija-zasebni-naslov">Srbija — zaseban MCU i ekran</h2><p>Postojeći <strong>ESP32-S3 N32R16V</strong> računam kao <strong>0 RSD dodatnog troška</strong>. Ako se nabavlja drugi kontroler, u nastavku je cijena stvarne kompatibilne konfiguracije ili iznos za koji treba uvećati cijenu ekrana. Trošak rama, stakla, senzora i napajanja je izvan tabele. <a href="Surface-inventar.md">Naš inventar</a> · <a href="https://malina314.com/proizvod/esp32-s3-dev-kit-n32r16v/">N32R16V, domaća ponuda</a></p>
+<div class="table-scroll" role="region" aria-labelledby="srbija-zasebni-tabela-1">
+<table class="data-table ranked" data-cols="7"><caption id="srbija-zasebni-tabela-1" class="sr-only">Rang i povezani podaci</caption><thead><tr><th scope="col">Rang</th><th scope="col">Kombinacija</th><th scope="col">Panel i veza</th><th scope="col" class="aligned-right">Niti</th><th scope="col">Cijena elektronike</th><th scope="col">Šta provjeriti</th><th scope="col">Ponuda i tehnički list</th></tr></thead>
+<tbody>
+<tr><td>1</td><th scope="row"><strong>Naš S3 + Waveshare 3.5″ LCD (G)</strong></th><td>3,5″ IPS, 320 × 480, SPI ST7796S, XPT2046</td><td class="aligned-right">—</td><td><strong>2.090 RSD</strong>, na stanju</td><td>ESP32 primjer i konektor za kabl. Mali broj pinova, dovoljno za sat i ikonu. Provjeriti kontrolu BL i izmjeriti svjetlinu uz uzorak.</td><td><a href="https://malina314.com/proizvod/3-5inch-resistive-touch-display-g-for-rpi-ips-320x480/">Malina314</a> · <a href="https://www.waveshare.com/wiki/3.5inch_RPi_LCD_%28G%29">Waveshare</a></td></tr>
+<tr><td>2</td><th scope="row"><strong>Naš S3 + LAFVIN 4.0″ SPI</strong></th><td>4″, 480 × 320, SPI, dodir</td><td class="aligned-right">—</td><td><strong>1.932 RSD</strong> po oglasu, lokalni kurir okvirno <strong>350–400 RSD</strong> prema prodavcu</td><td>Od prodavca tražiti oznaku drajvera, pinout, aktivnu površinu i svjetlinu.</td><td><a href="https://www.kupujemprodajem.com/kompjuteri-desktop/monitori/displej-lafvin-4-0-inch-tft-lcd-touch-display-480x320-spi/oglas/190219229">KupujemProdajem, podaci prodavca</a></td></tr>
+<tr><td>3</td><th scope="row"><strong>Naš S3 + TFT 2.8″ ILI9341</strong></th><td>2,8″, 240 × 320, SPI, bez dodira</td><td class="aligned-right">—</td><td><strong>1.200 RSD</strong>, domaća ponuda</td><td>Najjeftiniji u ovom pregledu za probu teksta. Manje korisna površina za ogledalo od 50 × 70 cm.</td><td><a href="https://elektromodul.rs/arduino/digitalni-led-displeji-i-moduli/">Elektro Modul, katalog</a> · <a href="https://cdn-shop.adafruit.com/datasheets/ILI9341.pdf">ILI9341 datasheet</a></td></tr>
+<tr><td>4</td><th scope="row"><strong>Naš S3 + Waveshare 2.8″ kapacitivni modul</strong></th><td>2,8″, 240 × 320, SPI</td><td class="aligned-right">—</td><td><strong>2.090 RSD</strong>, na stanju</td><td>Proizvođač daje ESP32-S3 primjer. Ima smisla ako treba mali kablovski modul ili vježba s dodirnim panelom.</td><td><a href="https://malina314.com/proizvod/2-8inch-lcd-display-module/">Malina314</a> · <a href="https://www.waveshare.com/wiki/2.8inch_Capacitive_Touch_LCD">Waveshare</a></td></tr>
+<tr><td>5</td><th scope="row"><strong>Naš S3 + Waveshare Pico-ResTouch-LCD-3.5</strong></th><td>3,5″, 480 × 320, SPI, modul u formatu za Pico</td><td class="aligned-right">—</td><td><strong>2.690 RSD</strong>, na stanju</td><td>Povezivanje žicama po shemi, uz provjeru napajanja i pinova.</td><td><a href="https://malina314.com/proizvod/3-5inch-touch-display-modul-za-raspberry-pi-pico-65k-boja-480x320/">Malina314</a> · <a href="https://www.waveshare.com/wiki/Pico-ResTouch-LCD-3.5">Waveshare</a></td></tr>
+<tr><td>6</td><th scope="row"><strong>Waveshare ESP32-S3 LCD Driver Board + kompatibilan RGB modul</strong></th><td>S3 s 8 MB PSRAM, 40-pin SPI+RGB565 ili 18-pin SPI. Proizvođač navodi npr. svoj 4″ 480 × 480 ST7701.</td><td class="aligned-right">Zavisi od panela</td><td><strong>1.490 RSD za ploču</strong>, na stanju. Cijena uparenog LCD-a po ponudi.</td><td>Listing sa SKU 27686 opisuje i ekran, a SKU i fabrički paket označavaju ploču. Potvrditi sadržaj i tačan panel. FPC s istim brojem pinova može imati drugačiji raspored.</td><td><a href="https://malina314.com/proizvod/esp32-s3-rgb-lcd-driver-board/">Malina314</a> · <a href="https://www.waveshare.com/wiki/ESP32-S3-LCD-Driver-Board">Waveshare, podržani moduli</a></td></tr>
+</tbody></table></div>
+<div class="table-scroll" role="region" aria-labelledby="srbija-zasebni-tabela-2">
+<table class="data-table" data-cols="3"><caption id="srbija-zasebni-tabela-2" class="sr-only">MCU ili platforma i povezani podaci</caption><thead><tr><th scope="col">MCU ili platforma</th><th scope="col">Gdje se uklapa</th><th scope="col">Cijena i specifikacija</th></tr></thead>
+<tbody>
+<tr><th scope="row">Postojeći <strong>ESP32-S3 N32R16V</strong></th><td>Prvi izbor za SPI/QSPI, UART HMI i razvoj s golim RGB panelom. 32 MB flash + 16 MB PSRAM po inventaru.</td><td><strong>0 RSD iz inventara</strong>. Novi listing <strong>1.890 RSD</strong>, bez zalihe u provjeri. <a href="https://malina314.com/proizvod/esp32-s3-dev-kit-n32r16v/">Domaća ponuda</a> · <a href="https://documentation.espressif.com/esp32_s3_datasheet_en.pdf">Espressif S3</a></td></tr>
+<tr><th scope="row"><strong>ESP32-S3-Pico</strong>, 16 MB flash / 2 MB PSRAM</th><td>Jeftin ponovljivi SPI ili UART sklop i mrežni klijent. Za veće RGB baferovanje prednost ima postojeći S3 s više PSRAM-a.</td><td><strong>1.290 RSD</strong>, na stanju kod Maline314. Primjer s LCD (G) je <strong>3.380 RSD</strong> bez dostave. <a href="https://malina314.com/proizvod/esp32-s3-mcu/">Ponuda</a> · <a href="https://www.waveshare.com/wiki/ESP32-S3-Pico">Waveshare</a></td></tr>
+<tr><th scope="row">Postojeći <strong>obični ESP32</strong></th><td>Wi‑Fi, HMMD/DHT11 i mali SPI ekran ili UART HMI. Za 7″ RGB i animacije birati S3 s PSRAM-om ili P4.</td><td><strong>0 RSD iz inventara</strong>. Oznaka naše ploče je otvorena. <a href="https://documentation.espressif.com/esp32_datasheet_en.pdf">Espressif ESP32</a></td></tr>
+<tr><th scope="row"><strong>ESP32-P4 + ESP32-C6</strong></th><td>Za kompatibilni MIPI-DSI i više piksela. Kupiti dokumentovani par ploče, panela i FPC-a. C6 daje Wi‑Fi na ovim gotovim pločama.</td><td>Cijene gotovih panela iznad. Razvojni komplet s odvojenim LCD-om u tabeli uvoza. <a href="https://www.waveshare.com/esp32-p4-wifi6-dev-kit.htm">Waveshare dev kit</a> · <a href="https://documentation.espressif.com/esp32-p4_datasheet_en.pdf">Espressif P4</a></td></tr>
+</tbody></table></div>
+<p>Direktan RGB 565 za 800 × 480 traži oko <strong>0,77 MB</strong> po punom baferu, a 1024 × 600 oko <strong>1,23 MB</strong>. Dva bafera udvostručuju te vrijednosti. RGB ekran je osjetljiv na PCLK, propusnost PSRAM-a i rad Wi‑Fi-ja. Na goloj ploči treba imati slobodne GPIO nakon RGB signala, a ekran mora imati upravljanje osvjetljenjem. Na Waveshare LCD-5 optički izolovani digitalni ulaz je deklarisan za <strong>5–36 V</strong>. Za HMMD izlaz od 3,3 V koristi provjereni 3,3 V GPIO, odgovarajući međusklop ili postojeći drugi ESP32 kao senzorski čvor. <a href="https://docs.espressif.com/projects/esp-idf/en/stable/esp32s3/api-reference/peripherals/lcd/rgb_lcd.html">ESP-IDF RGB</a> · <a href="https://docs.espressif.com/projects/esp-faq/en/latest/software-framework/peripherals/lcd.html">ESP-FAQ LCD</a> · <a href="https://docs.waveshare.com/ESP32-S3-Touch-LCD-5">LCD-5</a></p>
+<p class="empty" hidden>Nema rezultata u ovoj sekciji.</p></section>
+<section id="uvoz-ugradjeni" aria-labelledby="uvoz-ugradjeni-naslov" data-catalog><h2 id="uvoz-ugradjeni-naslov">Uvoz — ekrani s ugrađenim MCU-om</h2><p>Iznosi u koloni <strong>S dostavom od 5–10 USD</strong> služe za poređenje. Konkretna cijena praćene dostave za Srbiju zavisi od artikla, težine, odredišta i načina plaćanja. Elecrow nudi <em>Registered Air Mail</em> ako je dostupan za datu korpu i prikazuje procjenu kroz <em>Estimate Shipping</em>. Objavljeni minimum te usluge je 3,18 USD za najlakšu pošiljku. Waveshare navodi poštanske i ekspresne opcije. TME računa iznos prema zemlji, težini i prevozniku. Iznos od 5–10 USD sam koristio kao scenario isplativosti. <a href="https://media-cdn.elecrow.com/shippinginfo">Elecrow</a> · <a href="https://www.waveshare.com/help/shipping-terms.htm">Waveshare</a> · <a href="https://www.tme.eu/rs/en/cooperation/terms-of-cooperation---business/6304/cooperation-5/">TME Srbija</a></p>
+<p>Za veće Elecrow ekrane uračunaj i teži paket. Objavljena težina za <strong>10,1″</strong> je <strong>960 g</strong>, što po njihovoj javnoj formuli daje oko <strong>20,28 USD za slanje</strong>, odnosno <strong>10.730 RSD sa artiklom i procijenjenim dažbinama</strong>. Za <strong>9″</strong> referentna bruto težina od <strong>510 g</strong> daje oko <strong>12,18 USD za slanje</strong> i <strong>8.025 RSD ukupno</strong>. To su procjene ako je ista poštanska usluga dostupna za Srbiju i naplativa masa odgovara izvoru. <a href="https://m.elecrow.com/pages/shop/product/details?id=208571">Elecrow težina 10,1″</a> · <a href="https://www.berrybase.de/en/product-datasheet/019c019b80007148848aec7994f27040/create#page=3">BerryBase težina 9″, str. 3</a> · <a href="https://media-cdn.elecrow.com/shippinginfo">Elecrow tarifni opis</a></p>
+<p>Za orijentir je korišćeno <strong>109,54 RSD/USD i oko 117,79 RSD/EUR</strong>. Do <strong>50 EUR vrijednosti robe</strong> scenario računa <strong>20% PDV na robu</strong> i dodaje posebno iskazanu dostavu van osnovice, prema primjeru Uprave carina za poštanske pošiljke fizičkim licima. Preko 50 EUR scenario računa <strong>10% carine</strong> na robu i prevoz, pa <strong>20% PDV</strong> na zbir s carinom. Iznosi ispod isključuju naknadu pošte ili kurira za obradu i bankarsku konverziju. Ako prodavac unaprijed obračuna uvozne troškove, primijeni iznos i uslove iz konkretne korpe. <a href="https://webappcenter.nbs.rs/ExchangeRateWebApp/ExchangeRateRsd/IndexNew_Partial_IndikativniKurs?lang=lat">NBS</a> · <a href="https://www.carina.rs/putnici/pitanja-i-odgovori/postanske-posiljke.html">Uprava carina</a></p>
+<div class="table-scroll" role="region" aria-labelledby="uvoz-ugradjeni-tabela-1">
+<table class="data-table ranked" data-cols="6"><caption id="uvoz-ugradjeni-tabela-1" class="sr-only">Rang i povezani podaci</caption><thead><tr><th scope="col">Rang</th><th scope="col">Ekran i MCU</th><th scope="col">Panel i nits → kroz 24%</th><th scope="col" class="aligned-right">Cijena artikla</th><th scope="col" class="aligned-right">S dostavom od 5–10 USD</th><th scope="col">Isplativost i gdje kupiti</th></tr></thead>
+<tbody>
+<tr><td>1</td><th scope="row"><strong>Elecrow CrowPanel Advance P4 10,1″</strong></th><td>1024 × 600 IPS, <strong>400 → 96</strong></td><td class="aligned-right"><strong>od 53,90 USD</strong></td><td class="aligned-right"><strong>oko 8.520–9.240 RSD</strong> po scenariju iznad 50 EUR</td><td>Najzanimljiviji uvoz za veću zonu. P4 + C6, LVGL, 5 V prema specifikaciji. Po navedenom kursu roba je tik iznad 50 EUR. Preračunati prema kursu carinskog obračuna i cijeni izabrane konfiguracije. <a href="https://www.elecrow.com/crowpanel-advanced-10-1inch-esp32-p4-hmi-ai-display-1024x600-ips-touch-screen-wifi-6.html">Elecrow ponuda i specifikacija</a> · <a href="https://www.elecrow.com/download/product/DHE04310D/Advance_HMI_P4_10.1inch_Course.pdf">Priručnik</a></td></tr>
+<tr><td>2</td><th scope="row"><strong>Elecrow CrowPanel Advance P4 7″</strong></th><td>1024 × 600 IPS, <strong>400 → 96</strong></td><td class="aligned-right"><strong>od 48,90 USD</strong></td><td class="aligned-right"><strong>oko 6.980–7.520 RSD</strong></td><td>P4 + C6, 50 nita više od domaćeg P4 7B. Do <strong>oko 9–10 USD dostave</strong> približava se domaćih 7.490 RSD prije naknade. <a href="https://www.elecrow.com/crowpanel-advanced-7inch-esp32-p4-hmi-ai-display-1024x600-ips-touch-screen-with-wifi-6-compatible-with-arduino-lvgl-micropython.html">Elecrow ponuda i specifikacija</a> · <a href="https://www.elecrow.com/download/product/DHE04107D/Advance_HMI_P4_7inch_Course.pdf">Priručnik</a></td></tr>
+<tr><td>2a</td><th scope="row"><strong>Elecrow CrowPanel Advance P4 9″</strong></th><td>1024 × 600 IPS, <strong>400 → 96</strong></td><td class="aligned-right"><strong>od 50,90 USD</strong></td><td class="aligned-right"><strong>oko 7.240–7.790 RSD</strong></td><td>P4 + C6. Srednja veličina i niži orijentir od 10,1″. Provjeriti da li veća pošiljka zadržava sličnu poštarinu kao 7″. <a href="https://www.elecrow.com/crowpanel-advanced-9inch-esp32-p4-hmi-ai-display-1024x600-ips-touch-screen-wifi-6-support.html">Elecrow ponuda i specifikacija</a> · <a href="https://www.elecrow.com/download/product/DHE04107D/User_Manual%28HMI_Advance_ESP32-P4%29.pdf">Priručnik</a></td></tr>
+<tr><td>3</td><th scope="row"><strong>Elecrow CrowPanel Advance S3 7″</strong></th><td>800 × 480 IPS, <strong>400 → 96</strong></td><td class="aligned-right"><strong>od 36,90 USD</strong></td><td class="aligned-right"><strong>oko 5.400–5.950 RSD</strong></td><td>S3 16 MB flash + 8 MB PSRAM, Wi‑Fi, RTC, dodir. Koristan za 7″ ako probom dobijemo da 345 nita nije dovoljno, a želimo ostati na S3. <a href="https://www.elecrow.com/crowpanel-advance-7-hmi-esp32-ai-display-800x480-ai-ips-touch-screen.html">Elecrow ponuda i specifikacija</a> · <a href="https://www.elecrow.com/download/product/DIS02170A/User_Manual%28HMI_Advance_ESP32-S3%29.pdf">Priručnik</a></td></tr>
+<tr><td>3a</td><th scope="row"><strong>Elecrow CrowPanel Basic S3 7″</strong></th><td>800 × 480 TFT, RGB, <strong>—</strong></td><td class="aligned-right"><strong>od 24,90 USD</strong></td><td class="aligned-right"><strong>oko 3.820–4.370 RSD</strong></td><td>S3 4 MB flash + 8 MB PSRAM prema priručniku. Cjenovno blizu domaćeg Wavesharea. Isplati se uz potvrdu svjetline i povoljnu korpu. <a href="https://www.elecrow.com/esp32-display-7-inch-hmi-display-rgb-tft-lcd-touch-screen-support-lvgl.html?idd=2">Elecrow ponuda</a> · <a href="https://media-cdn.elecrow.com/wiki/esp32-display-702727-intelligent-touch-screen-wi-fi26ble-800480-hmi-display.html">Datasheet i pinovi</a> · <a href="https://www.elecrow.com/download/product/ESP32_Display/ESP32_Display_HMI_User_Manual.pdf#page=7">Priručnik</a></td></tr>
+<tr><td>4</td><th scope="row"><strong>Guition ESP32-8048S070N / C</strong></th><td>7″, 800 × 480, RGB, bez dodira / s dodirom, <strong>—</strong></td><td class="aligned-right">Ranija akcija <strong>3.429 RSD s dostavom</strong> za N</td><td class="aligned-right">Ranije <strong>oko 4.115 RSD</strong> uz 20% ako je poreska osnovica cijeli prikazani iznos</td><td>Surenoo je specijalizovana prodavnica. Na AliExpressu stara akcija je bila za nove kupce. Tražiti broj revizije i potvrdu BL PWM-a, nita i cijene u korpi. <a href="https://www.surenoo.com/products/23348579">Surenoo</a> · <a href="https://www.guition.com/icms/upload/fb081940d6fc11f09850077a33e1404f/file/productmanager-productfile/662f1fc3b2014e9881b58a05bf1d182e/Directory/ESP32-8048S070%20Specifications-EN_1776242101065.pdf">Guition datasheet</a> · <a href="Surface-istrazivanje.md#ekrani-i-kontroleri">Ranija provjera</a></td></tr>
+<tr><td>5</td><th scope="row"><strong>Elecrow CrowPanel Advance S3 5″</strong></th><td>800 × 480 IPS, <strong>400 → 96</strong></td><td class="aligned-right"><strong>od 32,90 USD</strong></td><td class="aligned-right"><strong>oko 4.870–5.420 RSD</strong></td><td>Blizu domaće cijene dostavljenog 5″ od 550 nita. Uvoz ima smisla ako su važni priključci sa Elecrow ploče. <a href="https://www.elecrow.com/crowpanel-advance-5-0-hmi-esp32-ai-display-800x480-ips-artificial-intelligent-touch-screen.html">Elecrow ponuda i specifikacija</a> · <a href="https://www.elecrow.com/download/product/DIS02170A/User_Manual%28HMI_Advance_ESP32-S3%29.pdf">Priručnik</a></td></tr>
+<tr><td>6</td><th scope="row"><strong>Elecrow CrowPanel Advance P4 5″</strong></th><td>800 × 480 IPS, <strong>400 → 96</strong></td><td class="aligned-right"><strong>od 42,90 USD</strong> u direktnoj provjeri</td><td class="aligned-right"><strong>oko 6.190–6.730 RSD</strong></td><td>Svjetliji od Waveshare P4 5″, uz manju rezoluciju. S3 od 550 nita i dalje jači izbor za jednostavan tekst. <a href="https://www.elecrow.com/crowpanel-advanced-5inch-esp32-p4-hmi-ai-display-800x480-ips-touch-screen-with-wifi-6.html">Elecrow ponuda i specifikacija</a> · <a href="https://www.elecrow.com/download/product/DHE04005D/Advance_HMI_P4_5inch_User_Manual.pdf">Priručnik</a></td></tr>
+<tr><td>7</td><th scope="row"><strong>Waveshare P4-WIFI6 7″/8″/10,1″</strong></th><td>720 × 1280 / 800 × 1280, <strong>450 / 400 nita</strong></td><td class="aligned-right"><strong>od 74,99 USD</strong> za seriju u direktnoj provjeri</td><td class="aligned-right"><strong>oko 11.570–12.290 RSD</strong> od te cijene</td><td>Fabrika nudi 1.000-nitnu konfiguraciju po upitu. Domaće standardne varijante su uglavnom povoljnije. <a href="https://www.waveshare.com/esp32-p4-wifi6-touch-lcd-7-8-10.1.htm">Waveshare prodaja</a> · <a href="https://docs.waveshare.com/ESP32-P4-WIFI6-Touch-LCD-X">Specifikacija</a></td></tr>
+<tr><td>8</td><th scope="row"><strong>4D Systems ESP32-P4-70</strong>, bez dodira</th><td>7″ IPS, 1280 × 800, MIPI, <strong>1.000 → 240</strong></td><td class="aligned-right"><strong>113,88 USD</strong> u javnom TME prikazu + <strong>29,95 USD</strong> za opcioni C6 kod proizvođača</td><td class="aligned-right"><strong>oko 17.190–17.910 RSD</strong> za ekran bez C6</td><td>Najjači dokumentovani MCU kandidat za slabije propusno staklo ili svijetlu sobu. 32 MB flash + 32 MB PSRAM. Wi‑Fi zahtijeva zasebni modul ili vezu s našim ESP32. C6 naručen odvojeno može imati sopstvenu dostavu. <a href="https://www.tme.eu/en/details/esp32-p4-70/intelligent-displays-modules/4d-systems/">TME</a> · <a href="https://www.tme.eu/rs/en/katalog/_0/p%2C4d-systems_1021/">TME Srbija</a> · <a href="https://resources.4dsystems.com.au/datasheets/esp32p4/esp32-p4-series/ESP32-P4_Series_Datasheet_R_1_1.pdf#page=58">Datasheet, str. 58</a> · <a href="https://4dsystems.com.au/products/esp32-c6-wifi-module">C6 modul</a></td></tr>
+<tr><td>9</td><th scope="row"><strong>Guition JC8048W550</strong></th><td>5″ IPS, 800 × 480, RGB, <strong>—</strong></td><td class="aligned-right"><strong>25,19 USD</strong> prema arhivi oglasa iz septembra, izabrati N/R/C u korpi</td><td class="aligned-right"><strong>oko 3.860–4.410 RSD</strong> ako se potvrdi ta cijena</td><td>Povoljna alternativa za S3 uz potvrđenu svjetlinu i razliku prema domaćem LCD-5. <a href="https://www.surenoo.com/products/23291185">Surenoo</a> · <a href="https://www.aliexpress.com/item/1005008490381678.html">AliExpress</a> · <a href="https://da.pricearchive.org/aliexpress.com/item/1005008490381678">Arhiva cijene</a> · <a href="https://www.guition.com/icms/upload/fb081940d6fc11f09850077a33e1404f/FTPData/UEditor/file/2026121/1768961096474/JC8048W550%20Specifications-EN%20.pdf">Guition datasheet</a></td></tr>
+<tr><td>10</td><th scope="row"><strong>M5Stack Tab5</strong></th><td>5″ IPS, 1280 × 720, MIPI, <strong>—</strong></td><td class="aligned-right"><strong>od 55 USD</strong> na proizvodu</td><td class="aligned-right"><strong>oko 8.680–9.400 RSD</strong> od te cijene</td><td>P4 + C6, uredno kućište i ekosistem. Doplata ima smisla kod namjernog korišćenja Tab5 dodataka. <a href="https://shop.m5stack.com/products/m5stack-tab5-iot-development-kit-esp32-p4">M5Stack prodaja</a> · <a href="https://docs.m5stack.com/en/core/Tab5">Specifikacija i revizije</a></td></tr>
+</tbody></table></div>
+<p class="empty" hidden>Nema rezultata u ovoj sekciji.</p></section>
+<section id="uvoz-zasebni" aria-labelledby="uvoz-zasebni-naslov" data-catalog><h2 id="uvoz-zasebni-naslov">Uvoz — zaseban MCU i ekran</h2><div class="table-scroll" role="region" aria-labelledby="uvoz-zasebni-tabela-1">
+<table class="data-table ranked" data-cols="6"><caption id="uvoz-zasebni-tabela-1" class="sr-only">Rang i povezani podaci</caption><thead><tr><th scope="col">Rang</th><th scope="col">Kombinacija</th><th scope="col">Panel i veza</th><th scope="col" class="aligned-right">Niti → kroz 24%</th><th scope="col">Cijena i uslov kupovine</th><th scope="col">Ponuda i tehnički list</th></tr></thead>
+<tbody>
+<tr><td>1</td><th scope="row"><strong>Naš S3 + EastRising ER-TFTM070-5V4</strong></th><td>7″, 800 × 480, RA8875 s 4-žičnim SPI u odgovarajućoj konfiguraciji</td><td class="aligned-right">—</td><td>Zatražiti cijenu i poštarinu za <strong>7″ bez dodira i sa SPI</strong>. Isplativo kao modularna 7″ opcija ako sve ostane blizu 4.340 RSD i svjetlina je potvrđena.</td><td><a href="https://www.buydisplay.com/7-inch-lcd-module-capacitive-touch-screen-panel-i2c-spi-serial">BuyDisplay</a> · <a href="https://www.buydisplay.com/download/manual/ER-TFTM070-5V4_Datasheet.pdf">Datasheet</a> · <a href="https://www.buydisplay.com/download/interfacing/ER-TFTM070-5V4_Interfacing.pdf">Konfiguracija interfejsa</a></td></tr>
+<tr><td>2</td><th scope="row"><strong>Naš S3 + DWIN DMG80480T070_09W</strong></th><td>7″, 800 × 480, serijski HMI T5L</td><td class="aligned-right"><strong>720–900 → 173–216</strong>, zavisno od sufiksa</td><td><strong>4.184 INR</strong> kod indijskog distributera kao referenca cijene, uz otvorenu isporuku za Srbiju. <strong>09WN</strong> je varijanta od oko 900 nita bez dodira.</td><td><a href="https://evelta.com/7-0-inch-800x480-non-touch-hmi-tft-lcd-display-16mb-uart-industrial-grade/">Evelta</a> · <a href="https://www.olfer.com/media/attachment/file/d/m/dmg80480t070_09wn_datasheet.pdf">DWIN 09WN datasheet</a> · <a href="https://dwin.shop/catalog/cob_lcd/dmg80480t070_09w.html">Modeli WN/WTC/WTR</a></td></tr>
+<tr><td>3</td><th scope="row"><strong>Waveshare P4 + C6 dev kit s uparenim LCD-om</strong></th><td>7″/8″/10,1″, 720 × 1280 ili 800 × 1280, MIPI</td><td class="aligned-right"><strong>450 / 400 → 108 / 96</strong></td><td><strong>20,99–78,99 USD</strong> raspon ploče i kompleta. Za varijantu s ekranom tražiti cijenu iz selektora. Gornji kraj je oko <strong>12.140–12.870 RSD</strong> po uvoznom scenariju.</td><td><a href="https://www.waveshare.com/esp32-p4-wifi6-dev-kit.htm">Waveshare konfigurator, paneli i dokumentacija</a> · <a href="https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32p4/esp32-p4-function-ev-board/user_guide.html">Alternativni Espressif EV kit i upareni panel</a></td></tr>
+<tr><td>4</td><th scope="row"><strong>Naš S3 + Innolux AT070TN94</strong></th><td>7″ TN, 800 × 480, paralelni RGB 50-pin</td><td class="aligned-right"><strong>400 tip. / 320 min. → 96 / 77</strong></td><td>Ranije <strong>1.909 RSD s dostavom</strong> na akciji, prije uvoznih troškova, adaptera i LED drajvera. Provjeriti autentičnost i ukupni BOM.</td><td><a href="https://www.aliexpress.com/item/1005003886053654.html">AliExpress raniji oglas</a> · <a href="https://cdn-shop.adafruit.com/datasheets/C2401_datasheet.pdf">Innolux datasheet</a> · <a href="Surface-istrazivanje.md#goli-7-rgb-paneli-za-kasniju-verziju">Ranija računica</a></td></tr>
+<tr><td>5</td><th scope="row"><strong>Naš S3 + Innolux AT070TN92 V.X</strong></th><td>7″ TN, 800 × 480, paralelni RGB 50-pin</td><td class="aligned-right"><strong>250 tip. → 60</strong></td><td>Ranije <strong>848 RSD</strong> na akciji s dostavom, van akcije oko <strong>1.823 RSD</strong>, prije adaptera i LED drajvera. Kandidat za eksperiment.</td><td><a href="https://www.aliexpress.com/item/1005006911913726.html">AliExpress raniji oglas</a> · <a href="https://catalogue.texim-europe.com/product/Display-and-Touch-Solutions/Display-Panels/TFT-LCD-Display/detail/AT070TN92-CMI">Tehnička specifikacija</a></td></tr>
+<tr><td>6</td><th scope="row"><strong>Naš S3 + Riverdi RVT70HSBNWN00</strong></th><td>7″ IPS, 1024 × 600, EVE BT817Q preko SPI/QSPI, bez dodira</td><td class="aligned-right"><strong>1.000 → 240</strong></td><td><strong>105,42 EUR</strong> bez lokalnog PDV-a odnosno <strong>127,56 EUR</strong> u Argusu. Isporuka za Srbiju po ponudi. U cijenu dodati RiBUS adapter i odgovarajuće napajanje.</td><td><a href="https://www.argus.lv/en/rvt70hsbnwn00-intelligent-displays-modules-display-tft-a620151-en">Argus</a> · <a href="https://de.rs-online.com/web/p/lcd-farbdisplays/0672223">RS</a> · <a href="https://www.mouser.com/datasheet/2/1021/DS_RVT70HSBNWN00_Rev_1_7-3137788.pdf">Riverdi datasheet</a></td></tr>
+<tr><td>7</td><th scope="row"><strong>Naš S3 + Nextion NX8048T070_011R</strong></th><td>7″, 800 × 480, UART HMI, rezistivni dodir</td><td class="aligned-right"><strong>230 → 55</strong></td><td><strong>58 EUR</strong> maloprodajna cijena Tinytronicsa (<strong>47,93 EUR</strong> bez njihovog poreza) ili <strong>89,90 USD</strong> kod ITEAD-a. Poštarina za Srbiju zavisi od korpe.</td><td><a href="https://www.tinytronics.nl/en/displays/embedded/nextion/nextion-nx8048t070-hmi-display-7-inch-800x480-with-touchscreen">Tinytronics</a> · <a href="https://itead.cc/product-tag/7-0/">ITEAD</a> · <a href="https://nextion.ca/datasheets/nx8048t070_011/">Nextion datasheet</a></td></tr>
+</tbody></table></div>
+<p>Na DWIN-u i Nextionu ESP32 šalje vrijednosti preko serijskog porta, a HMI iscrtava pripremljene stranice. Za DWIN treba potvrditi TTL/RS‑232 izvedbu i odgovarajuće prilagođenje signala. Na golom RGB panelu provjeriti konkretan FPC, logičke napone, redoslijed napajanja, driver konstantne struje za LED i tajming. Za originalni TN94 minimalni DCLK je oko <strong>26,4 MHz</strong>, dok Espressif u jednom testu S3 navodi oko <strong>22 MHz</strong> za RGB s octal PSRAM-om na 80 MHz. TN94 je za eksperiment uz mjerenje stabilnosti. <a href="https://cdn-shop.adafruit.com/datasheets/C2401_datasheet.pdf">TN94 datasheet</a> · <a href="https://docs.espressif.com/projects/esp-faq/en/latest/software-framework/peripherals/lcd.html">Espressif LCD FAQ</a></p>
+<p class="empty" hidden>Nema rezultata u ovoj sekciji.</p></section>
+<section id="linux-hdmi" aria-labelledby="linux-hdmi-naslov" data-catalog><h2 id="linux-hdmi-naslov">Linux i HDMI — ako prikaz preraste MCU</h2><p>Raspberry Pi je računar koji pokreće browser, kiosk ili MagicMirror². Za lagan prikaz na Pi Zero 2 W računam jednostavnu web stranicu. Za više modula, veću mapu i stalni browser radije bih koristio Pi 5 ili postojeći mini-PC. Na svaku kombinaciju dodaj microSD, napajanje, odgovarajući HDMI kabl i kod Pi 5 planiraj hlađenje. MCU iz inventara može i dalje čitati senzore i slati podatke. <a href="https://www.raspberrypi.com/documentation/computers/getting-started.html">Raspberry Pi konektori i napajanje</a> · <a href="https://docs.magicmirror.builders/">MagicMirror²</a></p>
+<div class="table-scroll" role="region" aria-labelledby="linux-hdmi-tabela-1">
+<table class="data-table" data-cols="5"><caption id="linux-hdmi-tabela-1" class="sr-only">Kombinacija i povezani podaci</caption><thead><tr><th scope="col">Kombinacija</th><th scope="col">Panel</th><th scope="col" class="aligned-right">Niti → kroz 24%</th><th scope="col">Cijena ekrana i ploče</th><th scope="col">Prodaja i tehničke specifikacije</th></tr></thead>
+<tbody>
+<tr><th scope="row"><strong>Pi Zero 2 W + HDMI LCD 7″, A3009</strong></th><td>800 × 480 prema Elektro Modulu, dodir</td><td class="aligned-right">—</td><td><strong>5.500 + 2.900 = 8.400 RSD</strong> s Pi iz oglasa, stanje provjeriti. <strong>3.300 RSD</strong> za Pi u MikroPrincu bez zalihe.</td><td><a href="https://elektromodul.rs/7-incni-lcd-ekran-za-raspberry-pi-hdmi-cena/">Elektro Modul</a> · <a href="https://elektromodul.rs/wp-content/uploads/2024/07/7inch-HDMI-Display-B-User-ManualEn.pdf">Priloženi priručnik</a> · <a href="https://www.kupujemprodajem.com/elektronika-i-komponente/moduli-za-samoizgradnju/raspberry-pi-zero-2-w/oglas/176633185">Pi KupujemProdajem</a> · <a href="https://www.mikroprinc.com/sr/proizvod/raspberrypi-zero-2-w">Pi MikroPrinc</a> · <a href="https://pip-assets.raspberrypi.com/categories/584-raspberry-pi-zero-2-w/documents/RP-008359-DS-1-raspberry-pi-zero-2-w-product-brief.pdf">Pi tehnički list</a></td></tr>
+<tr><th scope="row"><strong>Pi 5 4 GB + Waveshare HDMI LCD (E) 10,1″</strong>, 18096</th><td>IPS, 1024 × 600, bez dodira</td><td class="aligned-right">—</td><td><strong>6.990 RSD akcija</strong> za ekran. Pi <strong>10.680 RSD</strong> označena cijena sa PDV-om u Digistore prikazu, zbir <strong>17.670 RSD</strong>.</td><td><a href="https://malina314.com/proizvod/ekran-10-1-inca-e-univerzalni-hdmi-1024x600-lcd-displej-10-1/">Ekran Malina314</a> · <a href="https://www.waveshare.com/wiki/10.1inch_HDMI_LCD_%28E%29">Waveshare panel i OSD</a> · <a href="https://www.digistore.rs/%D0%BF%D1%80%D0%BE%D0%B8%D0%B7%D0%B2%D0%BE%D0%B4/raspberry-pi-5-4gb/">Pi Digistore</a> · <a href="https://www.raspberrypi.com/products/raspberry-pi-5/">Pi 5 specifikacija</a></td></tr>
+<tr><th scope="row"><strong>Pi 5 4 GB + Waveshare HDMI LCD (B) 10,1″</strong>, 11769</th><td>IPS, 1280 × 800, kućište i dodir</td><td class="aligned-right">—</td><td><strong>14.390 + 10.680 ≈ 25.070 RSD</strong>. Lokalni 1024 × 600 dodirni HDMI je <strong>14.000 RSD</strong> kod Elektro Modula.</td><td><a href="https://malina314.com/proizvod/ekran-10-1-inca-b-hdmi-za-raspberry-pi-lcd-displej-10-1-1024x800-osetljiv-na-dodir-sa-kucistem/">Malina314 11769</a> · <a href="https://www.waveshare.com/wiki/10.1inch_HDMI_LCD_%28B%29_%28with_case%29">Waveshare</a> · <a href="https://elektromodul.rs/10-1-ips-lcd-displej-1024x600-hdmi-kapacitivni-touchscreen-za-raspberry-pi/">Elektro Modul</a></td></tr>
+<tr><th scope="row"><strong>Pi 5 ili postojeći PC + Dell E2225HSM 21,5″</strong></th><td>VA, 1920 × 1080, HDMI, VESA. Kućište široko oko 49 cm.</td><td class="aligned-right"><strong>250 → 60</strong></td><td>Od <strong>oko 11.008 RSD</strong> prema agregatoru za monitor, uz Pi okvirno <strong>21.688 RSD</strong>.</td><td><a href="https://www.eponuda.com/monitori-cene/dell-21-5-inch-e2225hsm-100hz-pro-monitor-cena-35087632">Eponuda</a> · <a href="https://www.delltechnologies.com/asset/en-us/products/electronics-and-accessories/technical-support/dell-22-pro-monitors-e2225hm-e2225hsm-datasheet.pdf#page=9">Dell datasheet</a></td></tr>
+<tr><th scope="row"><strong>Pi 5 ili postojeći PC + Feelworld FW759 / LUT7 PRO</strong></th><td>7″ IPS, 1280 × 800 / 1920 × 1200, HDMI</td><td class="aligned-right"><strong>400 → 96 / 2.200 → 528</strong></td><td><strong>17.690 / 36.030 RSD</strong> samo monitor u Avitehu. Sa Pi 5 okvirno <strong>28.370 / 46.710 RSD</strong>.</td><td><a href="https://www.aviteh.rs/feelworld-fw759-hdmi-monitor.html">FW759 i specifikacija</a> · <a href="https://www.aviteh.rs/feelworld-lut7-pro-hdmi-monitor.html">LUT7 PRO i specifikacija</a></td></tr>
+<tr><th scope="row"><strong>Pi 5 ili postojeći PC + Newhaven NHD-7.0-HDMI-HR-RSXP</strong></th><td>7″ IPS, 1024 × 600, HDMI, 5 V, bez dodira</td><td class="aligned-right"><strong>1.100 → 264</strong></td><td><strong>98,05 USD</strong> fabrička cijena ekrana. Oko <strong>14.900–15.620 RSD</strong> za panel u gore navedenom scenariju dostave.</td><td><a href="https://newhavendisplay.com/7-0-inch-ips-hdmi-tft-module-without-touchscreen/">Newhaven prodaja</a> · <a href="https://newhavendisplay.com/content/specs/NHD-7.0-HDMI-HR-RSXP.pdf">Datasheet</a> · <a href="https://www.digikey.com/en/products/detail/newhaven-display-intl/NHD-7-0-HDMI-HR-RSXP/10229809">DigiKey</a></td></tr>
+</tbody></table></div>
+<p class="empty" hidden>Nema rezultata u ovoj sekciji.</p></section>
+<section id="odluka" aria-labelledby="odluka-naslov"><h2 id="odluka-naslov">Kako donijeti odluku</h2><ol>
+<li>Ako je <strong>7″ od 345 nita čitljiv</strong> na uzorku iz stvarne prostorije, zadržati prvu varijantu od <strong>4.340 RSD s dostavom</strong>. Sa materijalom sivog Stopsola orijentir je <strong>5.964 RSD</strong> prije reza, obrade, rama, pribora i dostave stakla.</li>
+<li>Ako je <strong>dnevni odraz dominantan</strong>, a 5″ staje u planirani raspored, uporediti <strong>LCD-5 od 550 nita</strong> na istom uzorku. Ako 5″ bude premalen, uporediti propusnije staklo s <strong>P4 7″ od 450 nita</strong> ili tražiti cijenu potvrđenog 7″ ekrana od <strong>750–1.000 nita</strong>.</li>
+<li>Ako istovremeno trebaju prognoza, ruta, kalendar i sažetak od nekoliko redova, dati prednost <strong>P4 od 9–10,1″</strong>. Uz zahtjev za interaktivnom mapom ili više stalnih prikaza vrijedi HDMI kombinacija.</li>
+<li>Prije narudžbe završnog panela provjeriti <strong>tačan SKU i reviziju, <code>Tv</code> i stranu premaza, kontrolu pozadinskog svjetla, mogućnost rotacije, fizičku dubinu s konektorima i cijenu do adrese</strong>. Dodir i kamera su opcioni. Jedan sat rada uz Wi‑Fi, više ciklusa gašenja i buđenja i provjera dan/noć daju dovoljno informacija za prvi rez rama.</li>
+</ol>
+<p>Pretraga pokriva javne ponude Maline314, Elektro Modula, MikroPrinca, Digistorea, Kelca, KupujemProdajem, specijalizovanih prodavnica monitora i odabranih stranih proizvođača i distributera. Oglasi bez tačne oznake panela mogu predstavljati isti hardver pod drugim nazivom. Neobjavljena tipična ili minimalna svjetlina, konačna dostava iz uvoza i stvarna propusnost lokalnog uzorka ostaju otvorene stavke do ponude ili mjerenja.</p>
+</section>
+      </main>
+    </div>
+  </div>
+  <script>
+    const form = document.querySelector('#pretraga');
+    const input = form.querySelector('input');
+    const clear = form.querySelector('button');
+    const status = form.querySelector('[role="status"]');
+
+    function normalize(value) {
+      return value.toLocaleLowerCase('sr-Latn')
+        .normalize('NFD').replace(/\p{M}/gu, '').replace(/đ/g, 'dj')
+        .replace(/(\d)[,.](?=\d)/g, '$1.').replace(/[^\p{L}\p{N}.]+/gu, ' ').trim();
+    }
+
+    const catalogs = Array.from(document.querySelectorAll('[data-catalog]'), (section) => ({
+      empty: section.querySelector('.empty'),
+      subhead: section.querySelector('h3'),
+      tables: Array.from(section.querySelectorAll('.table-scroll'), (wrap) => ({
+        wrap,
+        rows: Array.from(wrap.querySelectorAll('tbody tr'), (row) => ({
+          row,
+          text: normalize(Array.from(row.cells, (cell) => cell.textContent).join(' '))
+        }))
+      }))
+    }));
+
+    function filterCatalogs() {
+      const search = normalize(input.value);
+      const words = search.split(' ').filter(Boolean);
+      let total = 0;
+
+      for (const catalog of catalogs) {
+        let sectionCount = 0;
+        for (const table of catalog.tables) {
+          let count = 0;
+          for (const entry of table.rows) {
+            const matches = words.every((word) => entry.text.includes(word));
+            entry.row.hidden = !matches;
+            if (matches) count++;
+          }
+          table.wrap.hidden = count === 0;
+          sectionCount += count;
+        }
+        if (catalog.subhead) catalog.subhead.hidden = catalog.tables[1].wrap.hidden;
+        catalog.empty.hidden = sectionCount !== 0;
+        total += sectionCount;
+      }
+      status.textContent = search ? 'Broj pronađenih redova: ' + total + '.' : 'Broj redova u katalogu: ' + total + '.';
+      clear.disabled = input.value.length === 0;
+    }
+
+    form.hidden = false;
+    const searchNav = document.querySelector('#search-nav');
+    searchNav.hidden = false;
+    searchNav.querySelector('a').addEventListener('click', () => input.focus({ preventScroll: true }));
+    input.addEventListener('input', filterCatalogs);
+    form.addEventListener('submit', (event) => event.preventDefault());
+    form.addEventListener('reset', (event) => {
+      event.preventDefault();
+      input.value = '';
+      filterCatalogs();
+      input.focus();
+    });
+    filterCatalogs();
+
+    const scrollers = document.querySelectorAll('.table-scroll');
+    for (const scroller of scrollers) {
+      new ResizeObserver(() => {
+        if (scroller.scrollWidth > scroller.clientWidth) scroller.setAttribute('tabindex', '0');
+        else scroller.removeAttribute('tabindex');
+      }).observe(scroller);
+    }
+
+    const navigation = Array.from(document.querySelectorAll('.sections a[href]:not([href="#pretraga"])'), (link) => ({
+      link,
+      section: document.getElementById(link.hash.slice(1))
+    }));
+
+    function markSection() {
+      let current = navigation[0];
+      for (const item of navigation) {
+        if (item.section.getBoundingClientRect().top > 110) break;
+        current = item;
+      }
+      for (const item of navigation) {
+        if (item === current) item.link.setAttribute('aria-current', 'location');
+        else item.link.removeAttribute('aria-current');
+      }
+    }
+
+    let frame = 0;
+    addEventListener('scroll', () => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(markSection);
+    }, { passive: true });
+    markSection();
+  </script>
+</body>
+</html>

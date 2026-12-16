@@ -1,0 +1,586 @@
+<!doctype html>
+<html lang="sr-Latn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Surface · Polupropusna ogledala</title>
+  <style>
+    :root {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: #172a28;
+      background: #f4f6f1;
+      --ink: #172a28;
+      --muted: #4e625c;
+      --accent: #07604f;
+      --rule: #d5e0d7;
+      --sheet: #fff;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    body { margin: 0; }
+    a { color: var(--accent); text-underline-offset: .19em; }
+    a:hover { text-decoration-thickness: .12em; }
+    :focus-visible { outline: 3px solid #087a65; outline-offset: 4px; }
+    .skip { position: fixed; z-index: 5; left: 1rem; top: 1rem; padding: .7rem 1rem; background: #fff; }
+    .skip:not(:focus) { transform: translateY(-200%); }
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+
+    .page { width: min(1440px, 100% - clamp(2rem, 6vw, 7rem)); margin-inline: auto; }
+    .masthead {
+      min-height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding-block: .7rem;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: .65rem;
+      color: var(--ink);
+      text-decoration: none;
+      font-weight: 770;
+      letter-spacing: -.04em;
+      font-size: 1.3rem;
+    }
+    .brand::before {
+      content: "";
+      display: block;
+      width: 23px;
+      height: 23px;
+      border: 1px solid #2b5c4e;
+      border-radius: 5px;
+      box-shadow: inset 0 0 0 4px #f4f6f1;
+      background: #174d40;
+      transform: rotate(-8deg);
+    }
+    .dateline { color: var(--muted); font-size: .84rem; text-align: right; }
+    .dateline time { font-variant-numeric: tabular-nums; }
+
+    .hero {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      padding: clamp(1.8rem, 4vw, 3.7rem);
+      background: radial-gradient(ellipse at 85% 12%, #285c4d 0%, transparent 54%), #112e29;
+      border-radius: 22px;
+      color: #f5faf4;
+    }
+    .hero h1 {
+      font: 500 clamp(2.25rem, 5.3vw, 5rem)/.99 Georgia, "Times New Roman", serif;
+      letter-spacing: -.052em;
+      max-width: 15ch;
+      margin: 0;
+    }
+    .hero p { max-width: 65ch; margin: 1.45rem 0 0; color: #e2ede5; font-size: .97rem; line-height: 1.68; }
+    .hero a { color: #e4f8ec; }
+    .hero a:focus-visible { outline-color: #d4ffeb; }
+    .glass {
+      position: absolute;
+      z-index: -1;
+      width: clamp(230px, 31vw, 433px);
+      height: clamp(210px, 27vw, 350px);
+      right: 1%;
+      top: 50%;
+      transform: translateY(-49%) rotate(-12deg);
+      pointer-events: none;
+      opacity: .72;
+    }
+    .glass::before, .glass::after {
+      content: "";
+      position: absolute;
+      inset: 17% 14%;
+      border-radius: 15px;
+      border: 1px solid #76a394;
+      background: linear-gradient(125deg, #93b5a516, #0d2c2524 49%, #7a9e882a);
+    }
+    .glass::before { transform: translate(-11%, 9%); }
+    .glass::after { transform: translate(11%, -9%); box-shadow: inset 0 0 0 7px #193f3547; }
+
+    .layout { display: grid; grid-template-columns: 184px minmax(0, 1fr); gap: clamp(1.35rem, 3vw, 3rem); margin-block: clamp(1.75rem, 4vw, 3.4rem) 4rem; }
+    .sections { align-self: start; position: sticky; top: 1.5rem; }
+    .sections h2 {
+      color: var(--muted);
+      margin: 0 .7rem .75rem;
+      font: 720 .78rem/1.3 system-ui, sans-serif;
+      letter-spacing: .045em;
+    }
+    .sections ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .2rem; }
+    .sections a {
+      display: block;
+      padding: .52rem .7rem;
+      border-radius: 7px;
+      font-size: .84rem;
+      line-height: 1.28;
+      text-decoration: none;
+      color: var(--muted);
+    }
+    .sections a:hover, .sections a[aria-current="location"] { background: #e2ece3; color: #15493d; }
+
+    main { min-width: 0; }
+    section { scroll-margin-top: 1.5rem; margin: 0 0 clamp(2.8rem, 6vw, 5rem); }
+    section:last-child { margin-bottom: 0; }
+    section h2 {
+      margin: 0 0 1rem;
+      font: 500 clamp(1.65rem, 3.2vw, 2.75rem)/1.1 Georgia, "Times New Roman", serif;
+      letter-spacing: -.04em;
+      text-wrap: balance;
+    }
+    section h3 { font-size: 1.08rem; font-weight: 720; margin: 1.85rem 0 .85rem; }
+    section > p, section > ol { max-width: 88ch; font-size: .95rem; line-height: 1.68; margin: 0 0 1.05rem; }
+    section > ol { padding-left: 1.25rem; }
+    section > ol li { margin-bottom: .65rem; padding-inline-start: .3rem; }
+    code { padding: .1em .25em; border-radius: 3px; background: #e8efe8; font-size: .88em; overflow-wrap: anywhere; }
+
+    .mast-links { display: flex; justify-content: end; flex-wrap: wrap; align-items: baseline; gap: .35rem 1rem; }
+    .sibling { font-size: .84rem; }
+    .hero h1 { max-width: 18ch; text-wrap: balance; }
+    .hero p { max-width: 68ch; }
+    .sections a:focus-visible { outline-offset: 1px; }
+    section ul { margin-block: .75rem 0; padding-inline-start: 1.3rem; }
+    section li { margin-bottom: .7rem; }
+    .technical { max-width: 82ch; }
+    .table-scroll {
+      max-width: 100%;
+      margin: 0 0 1.25rem;
+      border: 1px solid var(--rule);
+      border-radius: 12px;
+      background: var(--sheet);
+    }
+    table { width: 100%; border-collapse: separate; border-spacing: 0; text-align: left; font-size: .865rem; line-height: 1.46; table-layout: fixed; }
+    th, td { padding: .8rem .83rem; vertical-align: top; overflow-wrap: anywhere; }
+    thead th {
+      background: #e5eee6; color: #223e35; border-bottom: 1px solid var(--rule);
+      font-size: .77rem; font-weight: 730; line-height: 1.34;
+    }
+    thead th:first-child { border-top-left-radius: 11px; }
+    thead th:last-child { border-top-right-radius: 11px; }
+    tbody tr > * { border-bottom: 1px solid #e5ece6; }
+    tbody tr:last-child > * { border-bottom: 0; }
+    tbody tr:nth-child(even) > * { background: #f7faf6; }
+    tbody tr:hover > *, tbody tr:focus-within > * { background: #eff6ef; }
+    tbody tr:target { outline: 2px solid var(--accent); outline-offset: -2px; scroll-margin-top: 1rem; }
+    tbody th { font-weight: 440; color: #14342b; }
+    .summary-table tbody th { font-weight: 720; }
+    .summary-table tbody tr:first-child > * { background: #eaf5ea; }
+    .summary-table tbody tr:nth-child(4) > * { border-top: 2px solid var(--rule); }
+    td a { color: var(--accent); }
+    small { display: block; margin-top: .27rem; font-size: .79rem; line-height: 1.42; color: var(--muted); font-weight: 450; }
+    .quoted { font-weight: 760; }
+    .badge, .price-label { display: inline-block; border-radius: 6px; background: #e8efe8; color: #254c41; font-size: .75rem; font-weight: 720; padding: .2rem .44rem; line-height: 1.3; }
+    .badge.odgovor-ponuda { background: #dceee0; color: #164b37; }
+    .badge.odgovor { background: #e9ece5; color: #45534b; }
+    .badge.poslat { background: #f8ebd4; color: #644611; }
+    .price-label { display: table; margin-bottom: .36rem; }
+    .badge + br + a { display: inline-block; margin-top: .25rem; font-size: .79rem; }
+    .rank { display: inline-block; min-width: 1.25rem; text-align: center; border-radius: 4px; color: #245747; background: #e5efe6; font-size: .74rem; font-weight: 720; }
+    .mobile-label { display: none; }
+
+    .filters {
+      display: flex; flex-wrap: wrap; align-items: end; gap: .6rem;
+      padding: 1rem 1.15rem; background: #e8efe7; border: 1px solid var(--rule); border-radius: 12px;
+    }
+    .field { display: grid; gap: .28rem; min-width: 0; flex: 0 1 15rem; }
+    .search { flex: 1 1 15rem; }
+    .field label { font-size: .85rem; font-weight: 720; }
+    input, select, button { font: inherit; color: var(--ink); }
+    input[type="search"], select, .check, button {
+      min-height: 2.7rem; border: 1px solid #607d70; border-radius: 7px; background: #fff;
+    }
+    input[type="search"], select { padding: .48rem .65rem; width: 100%; font-size: .9rem; }
+    input::placeholder { color: var(--muted); opacity: 1; }
+    .check { display: flex; align-items: center; gap: .44rem; padding: .35rem .6rem; cursor: pointer; font-size: .84rem; font-weight: 650; }
+    .check input { width: 1rem; height: 1rem; margin: 0; accent-color: var(--accent); }
+    button { padding: .45rem .65rem; color: var(--accent); font-size: .85rem; cursor: pointer; }
+    button:hover, .check:hover { background: #f7faf6; }
+    .result-count { margin: .52rem 0 .8rem; color: var(--muted); font-size: .82rem; }
+    .empty { padding: .9rem 1rem; background: var(--sheet); border: 1px solid var(--rule); border-radius: 8px; }
+
+    @media screen and (max-width: 1050px) {
+      .layout { grid-template-columns: minmax(0, 1fr); gap: 1.4rem; margin-block-start: 1.25rem; }
+      .sections { position: static; min-width: 0; }
+      .sections h2 { margin-inline-start: 0; margin-bottom: .45rem; }
+      .sections ul { display: flex; flex-wrap: wrap; gap: .35rem; }
+      .sections a { border: 1px solid var(--rule); background: #fafcf9; }
+      .glass { right: -14%; opacity: .26; }
+    }
+    @media screen and (max-width: 760px) {
+      table, tbody { display: block; }
+      colgroup { display: none; }
+      thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+      tbody tr { display: grid; grid-template-columns: 1fr 1fr; padding: .7rem 0; border-bottom: 1px solid var(--rule); }
+      tbody tr:nth-child(even) { background: #f7faf6; }
+      tbody tr > * { display: block; padding: .46rem .85rem; border: 0; }
+      tbody tr:last-child { border: 0; }
+      tbody th, tbody td:last-child { grid-column: 1 / -1; }
+      .offers-table tbody tr > :nth-child(4) { grid-column: 1 / -1; }
+      .summary-table tbody tr:first-child { background: #eaf5ea; }
+      .summary-table tbody tr:nth-child(4) > * { border-top: none; }
+      .summary-table tbody tr:nth-child(4) { border-top: 2px solid var(--rule); }
+      .mobile-label { display: block; color: var(--muted); font-size: .76rem; font-weight: 720; margin-bottom: .2rem; }
+    }
+    @media screen and (max-width: 480px) {
+      .masthead { min-height: 58px; gap: .65rem; }
+      .brand { font-size: 1.17rem; }
+      .dateline, .sibling { font-size: .73rem; }
+      .hero { border-radius: 15px; }
+      .hero p, section > p, section > ol { font-size: .9rem; }
+      .sections a { padding: .46rem .54rem; font-size: .78rem; }
+      .filters { padding: .85rem; }
+      .field { flex: 1 1 100%; }
+      .offers-table tbody tr { grid-template-columns: 1fr; }
+    }
+    @media screen and (max-width: 350px) {
+      .summary-table tbody tr { grid-template-columns: 1fr; }
+    }
+    @page { size: A4 landscape; margin: 12mm; }
+    @media print {
+      :root { background: #fff; }
+      .page { width: 100%; }
+      .masthead { min-height: 0; }
+      .hero { padding: 0 0 1em; background: #fff; color: var(--ink); border-bottom: 1px solid var(--rule); border-radius: 0; }
+      .hero h1 { font-size: 25pt; max-width: none; }
+      .hero p { color: var(--ink); max-width: none; }
+      .hero a { color: var(--accent); }
+      .layout { display: block; margin-block: 1em 0; }
+      .sections, .filters, .result-count, .glass, .skip, .empty { display: none !important; }
+      section { margin-bottom: 1.5em; }
+      section h2 { padding-top: .55em; font-size: 19pt; break-after: avoid; }
+      .table-scroll { border-radius: 0; }
+      table { font-size: 8.6pt; }
+      th, td { padding: .35em .45em; }
+      tr { break-inside: avoid; }
+      tr[hidden] { display: table-row !important; }
+      thead { display: table-header-group; }
+    }
+
+  </style>
+</head>
+<body id="vrh">
+  <a class="skip" href="#uzi-naslov">Preskoči na stanje ponuda</a>
+  <div class="page">
+    <header class="masthead">
+      <a class="brand" href="#vrh">Surface</a>
+      <div class="mast-links">
+        <a class="sibling" href="Surface-ekrani-i-mikrokontroleri.html">Ekrani i mikrokontroleri</a>
+        <span class="dateline">Provjereno <time datetime="2026-12-15">15.12.2026.</time></span>
+      </div>
+    </header>
+    <div class="hero">
+      <div class="glass" aria-hidden="true"></div>
+      <h1>Polupropusna ogledala u Srbiji</h1>
+      <p>Za Surface tražimo komad oko <strong>50 × 70 cm</strong> sa obrađenim ivicama i <strong>20–40% propusnosti</strong> za Waveshare ekran od 7″ i 345 nita. Mjera je fleksibilna za prvu probu.</p>
+      <p><a href="Surface-plan-kupovine.md">Plan prototipa</a> · <a href="https://docs.waveshare.com/ESP32-S3-Touch-LCD-7">Specifikacija ekrana</a> · <a href="https://mail.google.com/mail/u/?authuser=mihajlo11zivkovic%40gmail.com#all/1a2794a37ed2ae05">Odgovor Tinisu</a></p>
+    </div>
+
+    <div class="layout">
+      <nav class="sections" aria-labelledby="sekcije">
+        <h2 id="sekcije">Sadržaj</h2>
+        <ul>
+          <li><a href="#uzi-izbor">Uži izbor i stanje mejlova</a></li>
+          <li><a href="#ponude">Sva stakla i cijene</a></li>
+          <li><a href="#optika">Propusnost i odraz</a></li>
+          <li><a href="#odluka">Kako izabrati</a></li>
+        </ul>
+      </nav>
+
+      <main>
+        <section id="uzi-izbor" aria-labelledby="uzi-naslov">
+          <h2 id="uzi-naslov" tabindex="-1">Uži izbor i stanje mejlova</h2>
+          <p>Od šest kontaktiranih firmi, pet je odgovorilo na upit.</p>
+          <div class="table-scroll">
+            <table class="summary-table" role="table" aria-labelledby="uzi-naslov">
+              <colgroup><col style="width:20%"><col style="width:22%"><col style="width:23%"><col style="width:35%"></colgroup>
+              <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Firma i staklo</th><th scope="col" role="columnheader">Stanje mejla</th><th scope="col" role="columnheader">Cijena za komad</th><th scope="col" role="columnheader">Dostupnost i šta se čeka</th></tr></thead>
+              <tbody role="rowgroup">
+<tr role="row">
+  <th scope="row" role="rowheader"><a class="offer-jump" href="#zoric">Staklo Zorić</a><small>TV ogledalo 6 mm</small></th>
+  <td role="cell"><span class="mobile-label" aria-hidden="true">Stanje mejla</span><span class="badge odgovor-ponuda">Ponudili staklo</span><small><a href="https://mail.google.com/mail/u/?authuser=mihajlo11zivkovic%40gmail.com#all/1a27445a1c5a5d35">Odgovor i brošura · 14.12.</a></small></td>
+  <td role="cell"><span class="mobile-label" aria-hidden="true">Cijena za komad</span><strong class="quoted">Nije navedena</strong></td>
+  <td role="cell"><span class="mobile-label" aria-hidden="true">Dostupnost i šta se čeka</span>Najbolji kandidat za završno ogledalo. Brošura prikazuje 25% i 35% propusnosti. Treba potvrditi varijantu, cijenu sa PDV-om i obradom, rok i preuzimanje.</td>
+</tr>
+<tr role="row">
+  <th scope="row" role="rowheader"><a class="offer-jump" href="#euro-profil">Euro-Profil</a><small>Sivi Stopsol 4 mm</small></th>
+  <td role="cell"><span class="mobile-label" aria-hidden="true">Stanje mejla</span><span class="badge odgovor-ponuda">Dali cijenu</span><small><a href="https://mail.google.com/mail/u/?authuser=mihajlo11zivkovic%40gmail.com#all/1a273d50425fa87c">Ponuda · 14.12.</a></small></td>
+  <td role="cell"><span class="mobile-label" aria-hidden="true">Cijena za komad</span><strong class="quoted">2.500 RSD</strong><small>Komad 500 × 700 mm sa KP obradom. PDV nije posebno potvrđen.</small></td>
+  <td role="cell"><span class="mobile-label" aria-hidden="true">Dostupnost i šta se čeka</span>Preuzimanje na Makišu. Rok 31.12. bio je uslovljen nalogom 14–15.12. U prepisci nema potvrde naloga ni tačne propusnosti.</td>
+</tr>
+<tr role="row">
+  <th scope="row" role="rowheader"><a class="offer-jump" href="#tinis">Tinis</a><small>Sivi Stopsol, ostatak za probu</small></th>
+  <td role="cell"><span class="mobile-label" aria-hidden="true">Stanje mejla</span><span class="badge odgovor-ponuda">Ponuda uz uslov</span><small><a href="https://mail.google.com/mail/u/?authuser=mihajlo11zivkovic%40gmail.com#all/1a278a9237802bcf">Odgovor · 15.12.</a> · <a href="https://mail.google.com/mail/u/?authuser=mihajlo11zivkovic%40gmail.com#all/1a2794a37ed2ae05">Tvoj odgovor</a></small></td>
+  <td role="cell"><span class="mobile-label" aria-hidden="true">Cijena za komad</span><strong class="quoted">0 RSD ako imaju ostatak</strong></td>
+  <td role="cell"><span class="mobile-label" aria-hidden="true">Dostupnost i šta se čeka</span>Već si javio da mjera može biti drugačija. Čeka se provjera magacina, dimenzija komada i mjesta preuzimanja.</td>
+</tr>
+<tr role="row">
+  <th scope="row" role="rowheader"><a class="offer-jump" href="#sn-trade">SN Trade</a><small>Stopsol</small></th>
+  <td role="cell"><span class="mobile-label" aria-hidden="true">Stanje mejla</span><span class="badge poslat">Poslat upit</span><small><a href="https://mail.google.com/mail/u/?authuser=mihajlo11zivkovic%40gmail.com#all/1a27425ff31eddbc">Upit · 14.12.</a></small></td>
+  <td role="cell"><span class="mobile-label" aria-hidden="true">Cijena za komad</span><strong class="quoted">Nema cijene</strong></td>
+  <td role="cell"><span class="mobile-label" aria-hidden="true">Dostupnost i šta se čeka</span>U pregledanoj prepisci još nema odgovora o staklu, obradi ili roku.</td>
+</tr>
+<tr role="row">
+  <th scope="row" role="rowheader"><a class="offer-jump" href="#konkav">Konkav Konveks</a><small>Upit za Stopsol ili TV ogledalo</small></th>
+  <td role="cell"><span class="mobile-label" aria-hidden="true">Stanje mejla</span><span class="badge odgovor">Potvrdili prijem</span><small><a href="https://mail.google.com/mail/u/?authuser=mihajlo11zivkovic%40gmail.com#all/1a2742a32c67285a">Odgovor · 14.12.</a></small></td>
+  <td role="cell"><span class="mobile-label" aria-hidden="true">Cijena za komad</span><strong class="quoted">Nema cijene</strong></td>
+  <td role="cell"><span class="mobile-label" aria-hidden="true">Dostupnost i šta se čeka</span>Najavili su da će se javiti kolega. Proizvod i ponuda još nisu poslati.</td>
+</tr>
+<tr role="row">
+  <th scope="row" role="rowheader"><a class="offer-jump" href="#glas-promet">Glas Promet</a><small>Veleprodaja</small></th>
+  <td role="cell"><span class="mobile-label" aria-hidden="true">Stanje mejla</span><span class="badge odgovor">Uputili na maloprodaju</span><small><a href="https://mail.google.com/mail/u/?authuser=mihajlo11zivkovic%40gmail.com#all/1a274329b687515e">Odgovor · 14.12.</a></small></td>
+  <td role="cell"><span class="mobile-label" aria-hidden="true">Cijena za komad</span><strong class="quoted">Nema cijene za komad</strong></td>
+  <td role="cell"><span class="mobile-label" aria-hidden="true">Dostupnost i šta se čeka</span>Kontakt radnje sa obradom je <a href="tel:+381658039837">065 803 98 37</a>. Čeka se odgovor na dodatni upit o propusnosti i refleksiji.</td>
+</tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="ponude" aria-labelledby="ponude-naslov" tabindex="-1">
+          <h2 id="ponude-naslov">Sva stakla i cijene</h2>
+          <p><strong>T</strong> je propusnost vidljive svjetlosti, a <strong>R</strong> vidljiva refleksija. Dvije vrijednosti R su za stranu premaza i suprotnu stranu, osim gdje je u opisu navedena druga orijentacija. Podatak označen kao referenca važi za model iz tehničkog lista. Izračuni iz cijene po kvadratu pokrivaju <strong>0,35 m² materijala</strong>, bez sječenja i obrade.</p>
+          <form id="filters" class="filters" role="search" aria-label="Filteri stakala" hidden>
+            <div class="field search">
+              <label for="search">Pretraži tabelu</label>
+              <input id="search" type="search" placeholder="Model, firma ili vrsta stakla" autocomplete="off" aria-controls="offer-table">
+            </div>
+            <div class="field">
+              <label for="status">Stanje mejla</label>
+              <select id="status" aria-controls="offer-table">
+                <option value="">Svi izvori</option>
+                <option value="odgovor-ponuda">Odgovor s ponudom</option>
+                <option value="odgovor">Odgovor bez ponude</option>
+                <option value="poslat">Poslat upit bez odgovora</option>
+                <option value="katalog">Ponuda iz javnog kataloga</option>
+              </select>
+            </div>
+            <label class="check"><input id="with-price" type="checkbox" aria-controls="offer-table"> Sa navedenim iznosom</label>
+            <button type="reset">Poništi filtere</button>
+          </form>
+          <p id="result-count" class="result-count" role="status" aria-atomic="true" hidden></p>
+          <div class="table-scroll">
+            <table id="offer-table" class="offers-table" role="table" aria-labelledby="ponude-naslov">
+              <colgroup><col style="width:17%"><col style="width:15%"><col style="width:23%"><col style="width:18%"><col style="width:27%"></colgroup>
+              <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Staklo i dobavljač</th><th scope="col" role="columnheader">Mejl / izvor ponude</th><th scope="col" role="columnheader">Cijena i nabavka</th><th scope="col" role="columnheader">Propusnost i odraz</th><th scope="col" role="columnheader">Ocjena i izvori</th></tr></thead>
+              <tbody role="rowgroup">
+<tr role="row" data-mail="odgovor-ponuda" data-price="ne" id="zoric" tabindex="-1">
+<th scope="row" role="rowheader"><span class="rank" aria-label="Prioritet 1">1</span> <strong>Staklo Zorić</strong>, TV Mirror „Mirror View“, <strong>6 mm</strong></th>
+<td role="cell"><span class="mobile-label" aria-hidden="true">Mejl / izvor ponude</span><span class="badge odgovor-ponuda">Ponuda bez cijene</span><br><a href="https://mail.google.com/mail/u/?authuser=mihajlo11zivkovic%40gmail.com#all/1a27445a1c5a5d35">Odgovor 14.12.</a></td>
+<td role="cell"><span class="mobile-label" aria-hidden="true">Cijena i nabavka</span><span class="price-label">Gotov komad · iznos nije naveden</span><strong>Cijena nije navedena.</strong> Firma nudi staklo za ovu namjenu. Za 500 × 700 mm još treba potvrditi cijenu sa PDV-om, obradu ivica, rok i mjesto preuzimanja. Proizvodnja je u Staroj Pazovi, salon u Zemunu. Tijana Dačković, <strong>064 644 12 58</strong>.</td>
+<td role="cell"><span class="mobile-label" aria-hidden="true">Propusnost i odraz</span>Brošura iz mejla obuhvata <strong>MirroView 25% T, 65/59% R</strong> i <strong>MirroView 50/50 35% T, 53/48% R</strong>. Tačnu varijantu u ponudi treba potvrditi.</td>
+<td role="cell"><span class="mobile-label" aria-hidden="true">Ocjena i izvori</span><strong>Najbolja optika među direktno ponuđenim opcijama.</strong> Bistra podloga, neutralniji odraz i tvrdi pirolitički premaz, namjenski za skrivanje displeja. Zorić predviđa crnu foliju oko zone ekrana i otvor u foliji za prikaz. Vrijedi provjeriti da li se ugašen ekran kroz taj otvor stapa sa ostatkom površine. <a href="https://mail.google.com/mail/u/?authuser=mihajlo11zivkovic%40gmail.com#all/1a27445a1c5a5d35">Mejl i brošura</a> · <a href="https://pilkington.com.tr/wp-content/uploads/2025/06/Pilkington_MirroView_Brochure.pdf#page=3">Pilkington tehnički list</a> · <a href="https://staklozoric.com/ogledala/">Zorić katalog</a></td>
+</tr>
+<tr role="row" data-mail="odgovor-ponuda" data-price="da" id="euro-profil" tabindex="-1">
+<th scope="row" role="rowheader"><span class="rank" aria-label="Prioritet 2">2</span> <strong>Euro-Profil</strong>, sivi Stopsol <strong>4 mm</strong>, <code>S01B0005546</code></th>
+<td role="cell"><span class="mobile-label" aria-hidden="true">Mejl / izvor ponude</span><span class="badge odgovor-ponuda">Ponuda sa cijenom</span><br><a href="https://mail.google.com/mail/u/?authuser=mihajlo11zivkovic%40gmail.com#all/1a273d50425fa87c">Odgovor 14.12.</a></td>
+<td role="cell"><span class="mobile-label" aria-hidden="true">Cijena i nabavka</span><span class="price-label">Gotov komad · cijena iz mejla</span><strong>2.500 RSD</strong> za <strong>500 × 700 mm</strong> sa KP obradom ivica u krug. Mejl ne izdvaja PDV. Rok <strong>31.12.2026.</strong> važio je ako se nalog pokrene 14–15.12. Lično preuzimanje u centralnom magacinu na <strong>Makišu</strong>. Veb cijena materijala <strong>4.640,40 RSD/m² sa PDV-om</strong>, odnosno <strong>≈1.624 RSD</strong> za tu površinu. Dragica Milić, <strong>064 640 66 03</strong>.</td>
+<td role="cell"><span class="mobile-label" aria-hidden="true">Propusnost i odraz</span><strong>Nepoznato za artikal.</strong> Referenca AGC Classic Grey <strong>4 mm: 24% T, 34/13% R</strong>. Drugi premaz može dati drugi rezultat.</td>
+<td role="cell"><span class="mobile-label" aria-hidden="true">Ocjena i izvori</span><strong>Najbolje definisana kupovina za prototip.</strong> Sivo reflektujuće fasadno staklo. Ako odgovara referenci Classic Grey, ekran dobija sličnu količinu svjetla kao kroz standardni MirroView, uz osjetno slabiji odraz. Prvo probati odrezak iz iste table. <a href="https://mail.google.com/mail/u/?authuser=mihajlo11zivkovic%40gmail.com#all/1a273d50425fa87c">Mejl sa ponudom</a> · <a href="https://www.europrofil.rs/rs/tonirana-stakla/9919-staklo-4mm-stopsol-sivi">Artikal</a> · <a href="https://www.iglass.gr/wp-content/uploads/2022/10/CE-AGC-StopSol-Classic-Grey-1.pdf#page=1">AGC Classic Grey</a></td>
+</tr>
+<tr role="row" data-mail="odgovor-ponuda" data-price="da" id="tinis" tabindex="-1">
+<th scope="row" role="rowheader"><span class="rank" aria-label="Prioritet 3">3</span> <strong>Tinis</strong>, Stopsol iz upita za <strong>sivi 4 mm</strong></th>
+<td role="cell"><span class="mobile-label" aria-hidden="true">Mejl / izvor ponude</span><span class="badge odgovor-ponuda">Uslovna ponuda</span><br><a href="https://mail.google.com/mail/u/?authuser=mihajlo11zivkovic%40gmail.com#all/1a278a9237802bcf">Odgovor 15.12.</a></td>
+<td role="cell"><span class="mobile-label" aria-hidden="true">Cijena i nabavka</span><span class="price-label">Uslovno · ako ima ostatka</span><strong>0 RSD ako imaju odgovarajući ostatak.</strong> Stanje, dimenzije, obrada ivica i preuzimanje čekaju odgovor. Već je poslat odgovor da odgovara i druga dimenzija i da možeš platiti ako treba. Luka Kocić, prodaja <strong>011 347 17 05</strong>.</td>
+<td role="cell"><span class="mobile-label" aria-hidden="true">Propusnost i odraz</span>T, R i tačan premaz ostatka čekaju potvrdu. Katalog navodi srebrnu, bronzanu, zelenu i plavu kroz više debljina.</td>
+<td role="cell"><span class="mobile-label" aria-hidden="true">Ocjena i izvori</span><strong>Prvi izbor za besplatnu optičku probu.</strong> Sivo ili srebrno staklo ima smisla prvo probati. Tražiti naziv premaza i obilježenu stranu premaza, jer naziv boje ne određuje T i R. <a href="https://mail.google.com/mail/u/?authuser=mihajlo11zivkovic%40gmail.com#all/1a278a9237802bcf">Ponuda</a> · <a href="https://mail.google.com/mail/u/?authuser=mihajlo11zivkovic%40gmail.com#all/1a2794a37ed2ae05">Tvoj odgovor</a> · <a href="https://tinisco.com/proizvodi/stopsol-staklo">Tinis katalog</a></td>
+</tr>
+<tr role="row" data-mail="katalog" data-price="ne">
+<th scope="row" role="rowheader"><span class="rank" aria-label="Prioritet 4">4</span> <strong>Glasmik</strong>, Pilkington <strong>Mirrorview Neutral Clear 6 mm</strong>, šifra <code>V|3W10</code></th>
+<td role="cell"><span class="mobile-label" aria-hidden="true">Mejl / izvor ponude</span><span class="badge katalog">Javni katalog</span><small>Bez mejla za ovu stavku u pregledanoj prepisci</small></td>
+<td role="cell"><span class="mobile-label" aria-hidden="true">Cijena i nabavka</span><span class="price-label">Cijena iza prijave</span><strong>Cijena iza prijave.</strong> Izlistan fabrički format <code>244x321</code>. Stranica prikazuje i poruku „Ova kombinacija ne postoji“. Stanje, rezanje i prodaja jednog 500 × 700 mm komada neprovjereni. Beograd, <strong>011 307 70 76</strong>.</td>
+<td role="cell"><span class="mobile-label" aria-hidden="true">Propusnost i odraz</span>Za standardni <strong>MirroView 6 mm: 25% T, 65/59% R</strong>. Naziv listinga upućuje na standardni model.</td>
+<td role="cell"><span class="mobile-label" aria-hidden="true">Ocjena i izvori</span><strong>Najbolja javno izlistana alternativa Zoriću</strong> za isti tip optike. Vrijedi pitati i za rezani ostatak ili kontakt kupca koji može izrezati tablu. <a href="https://glasmik.com/sr%40latin/shop/v-3w10-pilkington-mirrorview-neutral-clear-ogledalo-28694?category=124&amp;order=website_sequence+asc">Tačan artikal</a> · <a href="https://pilkington.com.tr/wp-content/uploads/2025/06/Pilkington_MirroView_Brochure.pdf#page=3">Pilkington tehnički list</a></td>
+</tr>
+<tr role="row" data-mail="katalog" data-price="ne">
+<th scope="row" role="rowheader"><span class="rank" aria-label="Prioritet 5">5</span> <strong>V Prestige Trade Group</strong>, TV ogledalo <strong>4 mm</strong>, po mjeri</th>
+<td role="cell"><span class="mobile-label" aria-hidden="true">Mejl / izvor ponude</span><span class="badge katalog">Javni katalog</span><small>Bez mejla za ovu stavku u pregledanoj prepisci</small></td>
+<td role="cell"><span class="mobile-label" aria-hidden="true">Cijena i nabavka</span><span class="price-label">Bez javne cijene</span><strong>Cijena po upitu.</strong> Javno nude samu staklenu ploču i izbor uglačanih ili oborenih ivica. Navode uzorak <strong>200 × 200 mm</strong>. Na dvije stranice rok za izradu po mjeri je različit, <strong>5</strong> ili <strong>7–10 radnih dana</strong>. Beograd, <strong>065 505 20 18</strong> i <strong>064 935 90 15</strong>.</td>
+<td role="cell"><span class="mobile-label" aria-hidden="true">Propusnost i odraz</span>Model, T, R i nijansa nisu objavljeni.</td>
+<td role="cell"><span class="mobile-label" aria-hidden="true">Ocjena i izvori</span>Najzanimljivije namjensko ogledalo u <strong>4 mm</strong> zbog manje mase i javno ponuđene izrade po mjeri. Uz potvrđenih 20–40% T, dobar odraz i razumnu cijenu, može se pomjeriti iznad Stopsola. <a href="https://vprestigegroup.rs/custom.html">Izrada po mjeri</a> · <a href="https://vprestigegroup.rs/standard.html">Rok i uzorak</a> · <a href="https://vprestigegroup.rs/contact.html">Kontakt</a></td>
+</tr>
+<tr role="row" data-mail="katalog" data-price="ne">
+<th scope="row" role="rowheader"><span class="rank" aria-label="Prioritet 6">6</span> <strong>Lukvel</strong>, Mirrorvision <strong>Mirror Overlay</strong></th>
+<td role="cell"><span class="mobile-label" aria-hidden="true">Mejl / izvor ponude</span><span class="badge katalog">Javni katalog</span><small>Bez mejla za ovu stavku u pregledanoj prepisci</small></td>
+<td role="cell"><span class="mobile-label" aria-hidden="true">Cijena i nabavka</span><span class="price-label">Bez javne cijene</span><strong>Cijena nije objavljena.</strong> Potvrditi može li samo staklo za mali ekran i koju obradu mogu dati. Novi Beograd, <strong>011 228 59 22</strong>.</td>
+<td role="cell"><span class="mobile-label" aria-hidden="true">Propusnost i odraz</span>T i R nisu objavljeni u pregledanim listovima. Pro Display opisuje optičko ogledalo, uključujući ploče <strong>6 mm</strong> i izradu po mjeri.</td>
+<td role="cell"><span class="mobile-label" aria-hidden="true">Ocjena i izvori</span>Namjenska opcija za ekran. Za odluku trebaju T/R, cijena, minimalna mjera i uslovi preuzimanja. <a href="https://www.lukvel.rs/mirrorvision-ogledalo-ekrani/mirorrekrani/product/">Lukvel</a> · <a href="https://prodisplay.com/lcd-led-screens/mirrorvision/mirror-tv-overlay/">Pro Display</a></td>
+</tr>
+<tr role="row" data-mail="katalog" data-price="ne">
+<th scope="row" role="rowheader"><span class="rank" aria-label="Prioritet 7">7</span> <strong>Vial NR</strong>, Čačak, sivi ili providni Stopsol</th>
+<td role="cell"><span class="mobile-label" aria-hidden="true">Mejl / izvor ponude</span><span class="badge katalog">Javni katalog</span><small>Bez mejla za ovu stavku u pregledanoj prepisci</small></td>
+<td role="cell"><span class="mobile-label" aria-hidden="true">Cijena i nabavka</span><span class="price-label">Bez javne cijene</span><strong>Cijena nije objavljena.</strong> Navode brušenje rubova i druge obrade. Tačna debljina, rezanje jednog komada i preuzimanje po upitu. Navode i bronzanu, zelenu i plavu.</td>
+<td role="cell"><span class="mobile-label" aria-hidden="true">Propusnost i odraz</span>Referenca za <strong>Classic Grey 4 mm: 24% T, 34/13% R</strong>. Za <strong>Classic Clear 4 mm: 38% T, 34/27% R</strong>. Za <strong>Supersilver Clear 4 mm: 63,8% T, 35/34% R</strong>. Vial ne identifikuje premaze.</td>
+<td role="cell"><span class="mobile-label" aria-hidden="true">Ocjena i izvori</span>Siva varijanta je prvi izbor za odraz. Classic Clear je zanimljiv ako treba više svjetla i prihvatljiv je slabiji efekat ogledala. Supersilver Clear je iznad ciljne propusnosti. <a href="https://vialcacak.rs/proizvodnja-stakla/stopsol-staklo-reflektujuce/">Vial</a> · <a href="https://www.iglass.gr/wp-content/uploads/2022/10/CE-AGC-StopSol-Classic-Grey-1.pdf#page=1">AGC sivi</a> · <a href="https://www.iglass.gr/wp-content/uploads/2022/10/CE-AGC-StopSol-Classic-Clear-1.pdf#page=1">AGC providni Classic</a> · <a href="https://windows.lbl.gov/sites/default/files/2026-03/new_style_tables_and_graphsv111.pdf#page=1">LBNL Supersilver Clear</a></td>
+</tr>
+<tr role="row" data-mail="poslat" data-price="ne" id="sn-trade" tabindex="-1">
+<th scope="row" role="rowheader"><span class="rank" aria-label="Prioritet 8">8</span> <strong>SN Trade</strong>, sivi, bronzani, zeleni i plavi Stopsol</th>
+<td role="cell"><span class="mobile-label" aria-hidden="true">Mejl / izvor ponude</span><span class="badge poslat">Poslat upit</span><br><a href="https://mail.google.com/mail/u/?authuser=mihajlo11zivkovic%40gmail.com#all/1a27425ff31eddbc">Bez odgovora od 14.12.</a></td>
+<td role="cell"><span class="mobile-label" aria-hidden="true">Cijena i nabavka</span><span class="price-label">Cijena na upit</span><strong>Cijena nije objavljena.</strong> Navode rezanje i obradu. Upit za jedan komad poslat 14.12. U pregledanoj prepisci još nema odgovora.</td>
+<td role="cell"><span class="mobile-label" aria-hidden="true">Propusnost i odraz</span>Modeli i T/R nisu objavljeni. Brojevi za jednu nijansu ili debljinu važe samo za odgovarajući premaz.</td>
+<td role="cell"><span class="mobile-label" aria-hidden="true">Ocjena i izvori</span>Sivi prvo, po mogućnosti uz naziv premaza i uzorak. Koristan kao dodatna ponuda po mjeri ako odgovore. <a href="https://mail.google.com/mail/u/?authuser=mihajlo11zivkovic%40gmail.com#all/1a27425ff31eddbc">Poslati upit</a> · <a href="https://sntrade.rs/stopsol/">SN Trade Stopsol</a> · <a href="https://sntrade.rs/">Obrada</a></td>
+</tr>
+<tr role="row" data-mail="katalog" data-price="ne">
+<th scope="row" role="rowheader"><span class="rank" aria-label="Prioritet 9">9</span> <strong>Amel Staklo</strong> (Budisava/Novi Sad), <strong>Parsol Glass</strong> (Beograd), <strong>Belac</strong> (Petrovac)</th>
+<td role="cell"><span class="mobile-label" aria-hidden="true">Mejl / izvor ponude</span><span class="badge katalog">Javni katalog</span><small>Bez mejla za ovu stavku u pregledanoj prepisci</small></td>
+<td role="cell"><span class="mobile-label" aria-hidden="true">Cijena i nabavka</span><span class="price-label">Bez javne cijene</span><strong>Cijene nisu objavljene.</strong> Amel oglašava i rezanje na mjeru. Tačan premaz, stanje i obrađeni komad po upitu kod svake firme.</td>
+<td role="cell"><span class="mobile-label" aria-hidden="true">Propusnost i odraz</span>Amel navodi sivi i bronzani Stopsol. Parsol Glass navodi porodicu Stopsol. Belac navodi sivi, braon, plavi i zeleni. T/R za konkretne artikle nisu objavljeni.</td>
+<td role="cell"><span class="mobile-label" aria-hidden="true">Ocjena i izvori</span>Lokalne rezerve za isti tip prototipa kao Euro-Profil. Tražiti naziv premaza ili etiketu table i T/R za tačnu debljinu. <a href="https://www.amelstaklo.com/vrste-stakla/">Amel Staklo</a> · <a href="https://www.parsolglass.rs/vrste-stakla/stakla-u-boji/">Parsol Glass</a> · <a href="https://www.belac.rs/staklo.html">Belac</a></td>
+</tr>
+<tr role="row" data-mail="katalog" data-price="da">
+<th scope="row" role="rowheader"><span class="rank" aria-label="Prioritet 10">10</span> <strong>Euro-Profil</strong>, Stopsol bronza <strong>4 mm</strong>, <code>S01B0000482</code></th>
+<td role="cell"><span class="mobile-label" aria-hidden="true">Mejl / izvor ponude</span><span class="badge katalog">Javni katalog</span><small>Bez mejla za ovu stavku u pregledanoj prepisci</small></td>
+<td role="cell"><span class="mobile-label" aria-hidden="true">Cijena i nabavka</span><span class="price-label">Cijena materijala</span><strong>4.640,40 RSD/m² sa PDV-om</strong>, odnosno <strong>≈1.624 RSD</strong> materijala. Cijena gotovog komada nije potvrđena.</td>
+<td role="cell"><span class="mobile-label" aria-hidden="true">Propusnost i odraz</span><strong>Nepoznato za artikal.</strong> Referenca AGC Classic Bronze <strong>4 mm: 26% T, 34/15% R</strong>.</td>
+<td role="cell"><span class="mobile-label" aria-hidden="true">Ocjena i izvori</span>Toplija bronzana nijansa može biti vidljiva i na odrazu i na bijelom tekstu. Ima smisla ako se svjesno želi topliji izgled. <a href="https://www.europrofil.rs/rs/tonirana-stakla/9917-staklo-4mm-stopsol-bronza">Artikal i cijena</a> · <a href="https://www.iglass.gr/wp-content/uploads/2022/10/CE-AGC-StopSol-Classic-Bronze-1.pdf#page=1">AGC Classic Bronze</a></td>
+</tr>
+<tr role="row" data-mail="katalog" data-price="ne">
+<th scope="row" role="rowheader"><span class="rank" aria-label="Prioritet 11">11</span> <strong>Staklo Zorić</strong>, dvosmjerno ogledalo. <strong>Infinity Lux Interior</strong>, polupropusno staklo u njihovim infinity ogledalima.</th>
+<td role="cell"><span class="mobile-label" aria-hidden="true">Mejl / izvor ponude</span><span class="badge katalog">Javni katalog</span><small>Bez ponude za ovu vrstu ogledala</small></td>
+<td role="cell"><span class="mobile-label" aria-hidden="true">Cijena i nabavka</span><span class="price-label">Bez javne cijene</span><strong>Cijene nisu objavljene.</strong> Zorić opisuje obradu po mjeri. Infinity Lux iz Sremske Mitrovice oglašava gotove sklopove po mjeri. Prodaja same prednje ploče nije utvrđena.</td>
+<td role="cell"><span class="mobile-label" aria-hidden="true">Propusnost i odraz</span>Model, T, R i boja za oba proizvoda nisu objavljeni.</td>
+<td role="cell"><span class="mobile-label" aria-hidden="true">Ocjena i izvori</span>Zanimljivo tek kad se zna tačan model. Namjena za posmatranje ili efekat dubine može imati drugačiju propusnost od ogledala za ekran. <a href="https://staklozoric.com/ogledala/">Zorić, vrste ogledala</a> · <a href="https://www.infinityluxinterior.rs/proizvodi/infinity-ogledala-po-meri">Infinity Lux, konstrukcija</a></td>
+</tr>
+<tr role="row" data-mail="katalog" data-price="ne">
+<th scope="row" role="rowheader"><strong>Enroll</strong>, 3M <strong>Silver 35 Interior</strong> i <strong>Exterior</strong>. <strong>LLumar Srbija</strong>, R 35 SR CDF.</th>
+<td role="cell"><span class="mobile-label" aria-hidden="true">Mejl / izvor ponude</span><span class="badge katalog">Javni katalog</span><small>Bez mejla za ovu stavku u pregledanoj prepisci</small></td>
+<td role="cell"><span class="mobile-label" aria-hidden="true">Cijena i nabavka</span><span class="price-label">Bez javne cijene</span><strong>Cijena gotovog sklopa nije objavljena.</strong> Treba providno staklo, folija i nanošenje. Pojedinačno stanje po upitu.</td>
+<td role="cell"><span class="mobile-label" aria-hidden="true">Propusnost i odraz</span>Silver 35 Interior: <strong>33% T, 38/41% R</strong> (spolja/unutra, na bistrom 6 mm staklu). Exterior: <strong>35% T i 35% spoljne R</strong>, dok su podaci za unutrašnju R na stranici neusaglašeni. LLumar R 35 SR CDF: <strong>28% T, 44% R</strong> po srpskoj tabeli.</td>
+<td role="cell"><span class="mobile-label" aria-hidden="true">Ocjena i izvori</span>Najzanimljivije dokumentovane folije za eksperiment. Odraz i oštrina gotovog sklopa zavise od podloge, orijentacije i kvaliteta lijepljenja. <a href="https://www.enroll.rs/shop/3m-folije-stakla/3m-unutrasnje-folije-kontrolu-sunceve-energije/3m-silver-20-interior/">Enroll, Silver serija</a> · <a href="https://www.enroll.rs/shop/3m-folije-stakla/3m-spoljne-folije-za-kontrolu-sunceve-energije/3m-silver-35-exterior/">Silver 35 Exterior</a> · <a href="https://www.llumar.rs/podaci-o-ucinku/buildingfilm-data-web-rs.pdf#page=1">LLumar tabela</a></td>
+</tr>
+<tr role="row" data-mail="katalog" data-price="da">
+<th scope="row" role="rowheader"><strong>Centar S</strong>, Armolan <strong>R Silver 20 PRO INT</strong>, širina 1,82 m</th>
+<td role="cell"><span class="mobile-label" aria-hidden="true">Mejl / izvor ponude</span><span class="badge katalog">Javni katalog</span><small>Bez mejla za ovu stavku u pregledanoj prepisci</small></td>
+<td role="cell"><span class="mobile-label" aria-hidden="true">Cijena i nabavka</span><span class="price-label">Cijena folije</span><strong>732 RSD</strong> je prikazani iznos za foliju. Jedinica obračuna na stranici ovog artikla nije označena, pa potvrditi cijenu za potrebnu dužinu. Staklo i dostava su dodatni.</td>
+<td role="cell"><span class="mobile-label" aria-hidden="true">Propusnost i odraz</span>Armolanova tabela za Premium Silver 20 u toj širini navodi <strong>22% T, 57% R</strong>.</td>
+<td role="cell"><span class="mobile-label" aria-hidden="true">Ocjena i izvori</span>Tamnosrebrna folija, dobar kandidat za jeftinu probu jačeg odraza ako se može kupiti odsječak. Sa lokalnog listinga i sajta proizvođača provjerena je ista šifra artikla. <a href="https://internetprodavnicacentars.rs/sr/proizvod/249357/armolan-folija-za-privatnost-r-silver-20-ogledalo-efekat">Centar S</a> · <a href="https://armolan.eu/gebaeudefolie-int-r-silver-20X72">Armolan artikal</a> · <a href="https://armolan.eu/mediafiles/tec_de/armolan-premium-sonnenschutzfolie-r-silver-interior.pdf#page=1">Optički podaci</a></td>
+</tr>
+<tr role="row" data-mail="katalog" data-price="da">
+<th scope="row" role="rowheader"><strong>Emo</strong>, UV folija sa efektom ogledala</th>
+<td role="cell"><span class="mobile-label" aria-hidden="true">Mejl / izvor ponude</span><span class="badge katalog">Javni katalog</span><small>Bez mejla za ovu stavku u pregledanoj prepisci</small></td>
+<td role="cell"><span class="mobile-label" aria-hidden="true">Cijena i nabavka</span><span class="price-label">Cijena folije</span><strong>1.199 RSD na akciji</strong> za <strong>60 × 200 cm</strong>. To je samo folija, uz dodatni trošak stakla i eventualne dostave.</td>
+<td role="cell"><span class="mobile-label" aria-hidden="true">Propusnost i odraz</span>Prodavac navodi <strong>oko 20–25% T</strong>. R i uslovi mjerenja nisu navedeni.</td>
+<td role="cell"><span class="mobile-label" aria-hidden="true">Ocjena i izvori</span>Jeftina proba na postojećem staklu. Konačnu propusnost i odraz provjeriti na sklopu. <a href="https://emo.rs/products/uv-reflektujuca-folija-za-stakla-1">Emo, cijena i opis</a></td>
+</tr>
+<tr role="row" data-mail="katalog" data-price="ne">
+<th scope="row" role="rowheader"><strong>Glasmik</strong>, Pilkington <strong>Mirropane 6 mm</strong>, <strong>Chrome Clear 4/6 mm</strong>, <strong>Chrome Plus Clear 5/6/8 mm</strong></th>
+<td role="cell"><span class="mobile-label" aria-hidden="true">Mejl / izvor ponude</span><span class="badge katalog">Javni katalog</span><small>Bez mejla za ovu stavku u pregledanoj prepisci</small></td>
+<td role="cell"><span class="mobile-label" aria-hidden="true">Cijena i nabavka</span><span class="price-label">Bez javne cijene</span><strong>Cijene iza prijave.</strong> Izlistane su različite table i debljine, maloprodaja komada neprovjerena.</td>
+<td role="cell"><span class="mobile-label" aria-hidden="true">Propusnost i odraz</span>Standardni Mirropane 6 mm je <strong>oko 10–11% T</strong>, sa znatno jačim odrazom sa strane premaza. Chrome <strong>2% T</strong>, oko <strong>62/53% R</strong> za 6 mm. Chrome Plus <strong>približno 0% T</strong> pri 6 mm. Srodni Chrome Spy ima <strong>8% T, 48/8% R</strong> u 6 mm i zaseban je model.</td>
+<td role="cell"><span class="mobile-label" aria-hidden="true">Ocjena i izvori</span>Slab prolaz za ovaj ekran. Standardni Mirropane daje samo oko <strong>35–38 cd/m²</strong> od ekrana, Chrome Spy oko <strong>28</strong>, a Chrome oko <strong>7</strong>, prije uticaja odraza prostorije. <a href="https://glasmik.com/sr%40latin/shop/pilkington-mirrorpane-ogledalo-96108?brand=255&amp;brand_ids=255&amp;category=21714&amp;order=list_price+desc">Mirropane 6 mm</a> · <a href="https://glasmik.com/sr%40latin/shop/pilkington-mirrorpane-chrome-clear-ogledalo-74003?brand=255&amp;brand_ids=255&amp;category=21714&amp;order=list_price+desc">Chrome Clear</a> · <a href="https://glasmik.com/sr%40latin/shop/pilkington-mirrorpane-chrome-plus-clear-ogledalo-28692?brand=255&amp;brand_ids=255&amp;category=21714&amp;order=list_price+desc">Chrome Plus</a> · <a href="https://www.pilkington.com/~/media/624A9636357741C49BEE4A3D2C76F02C.ashx#page=45">Pilkington Mirropane</a> · <a href="https://www.pilkington.com/-/media/pilkington/site-content/norway/glassfakta/2366_glasfakta24_no_web_hq.pdf#page=83">Pilkington Chrome</a></td>
+</tr>
+<tr role="row" data-mail="katalog" data-price="da">
+<th scope="row" role="rowheader"><strong>Euro-Profil</strong>, sivi <strong>Parsol 4 mm</strong></th>
+<td role="cell"><span class="mobile-label" aria-hidden="true">Mejl / izvor ponude</span><span class="badge katalog">Javni katalog</span><small>Bez mejla za ovu stavku u pregledanoj prepisci</small></td>
+<td role="cell"><span class="mobile-label" aria-hidden="true">Cijena i nabavka</span><span class="price-label">Cijena materijala</span><strong>3.866,40 RSD/m² sa PDV-om</strong>, odnosno <strong>≈1.353 RSD</strong> materijala za 0,35 m².</td>
+<td role="cell"><span class="mobile-label" aria-hidden="true">Propusnost i odraz</span>T/R za artikal nisu objavljeni. Riječ je o toniranom float staklu, bez Stopsol reflektivnog premaza.</td>
+<td role="cell"><span class="mobile-label" aria-hidden="true">Ocjena i izvori</span>Može poslužiti za poređenje čitljivosti ekrana. Za završno ogledalo odraz će biti slabiji od reflektujućih opcija. <a href="https://www.europrofil.rs/rs/tonirana-stakla/9913-staklo-parsol-4mm-sivi">Euro-Profil Parsol</a> · <a href="https://www.europrofil.rs/rs/tonirana-stakla">Razlika premaza</a></td>
+</tr>
+<tr role="row" data-mail="odgovor" data-price="ne" id="konkav" tabindex="-1">
+<th scope="row" role="rowheader"><strong>Konkav Konveks</strong>, Dobanovci</th>
+<td role="cell"><span class="mobile-label" aria-hidden="true">Mejl / izvor ponude</span><span class="badge odgovor">Potvrđen prijem</span><br><a href="https://mail.google.com/mail/u/?authuser=mihajlo11zivkovic%40gmail.com#all/1a2742a32c67285a">Odgovor 14.12.</a></td>
+<td role="cell"><span class="mobile-label" aria-hidden="true">Cijena i nabavka</span><span class="price-label">Bez ponude</span><strong>Nema cijene.</strong> Potvrdili prijem i najavili odgovor kolege. <strong>011 268 60 61</strong>.</td>
+<td role="cell"><span class="mobile-label" aria-hidden="true">Propusnost i odraz</span>Proizvod i T/R još nisu navedeni.</td>
+<td role="cell"><span class="mobile-label" aria-hidden="true">Ocjena i izvori</span>Mogući dodatni upit ako treba drugi obrađivač. <a href="https://mail.google.com/mail/u/?authuser=mihajlo11zivkovic%40gmail.com#all/1a2742a32c67285a">Odgovor</a> · <a href="https://www.konkav-konveks.com/proizvodi/standardna-stakla">Katalog stakala</a></td>
+</tr>
+<tr role="row" data-mail="odgovor" data-price="ne" id="glas-promet" tabindex="-1">
+<th scope="row" role="rowheader"><strong>Glas Promet</strong>, Pančevo</th>
+<td role="cell"><span class="mobile-label" aria-hidden="true">Mejl / izvor ponude</span><span class="badge odgovor">Preusmjereno na maloprodaju</span><br><a href="https://mail.google.com/mail/u/?authuser=mihajlo11zivkovic%40gmail.com#all/1a274329b687515e">Odgovor 14.12.</a></td>
+<td role="cell"><span class="mobile-label" aria-hidden="true">Cijena i nabavka</span><span class="price-label">Bez ponude za jedan komad</span><strong>Nema cijene za jedan komad.</strong> Firma radi veleprodaju i uputila je na maloprodajnog kupca sa obradom, <strong>065 803 98 37</strong>. Ime kupca nije navedeno.</td>
+<td role="cell"><span class="mobile-label" aria-hidden="true">Propusnost i odraz</span>Optički podaci su zatraženi u drugom mejlu i još nisu stigli.</td>
+<td role="cell"><span class="mobile-label" aria-hidden="true">Ocjena i izvori</span>Konkretan broj za lokalni rezani komad. Pri razgovoru tražiti naziv stakla i oznaku s table. <a href="https://mail.google.com/mail/u/?authuser=mihajlo11zivkovic%40gmail.com#all/1a274329b687515e">Odgovor veleprodaje</a> · <a href="https://mail.google.com/mail/u/?authuser=mihajlo11zivkovic%40gmail.com#all/1a2743872d018e23">Dodatni upit za optiku</a></td>
+</tr>
+              </tbody>
+            </table>
+            <p id="no-results" class="empty" hidden>Nema stavki za odabrane filtere. Skrati pojam za pretragu ili poništi filtere.</p>
+          </div>
+        </section>
+
+        <section id="optika" aria-labelledby="optika-naslov">
+          <h2 id="optika-naslov">Propusnost, odraz i kvalitet</h2>
+          <div class="technical"><ul>
+<li><strong>Čitljivost.</strong> Na 345 cd/m², propusnost <strong>20/25/35/40%</strong> daje približno <strong>69/86/121/138 cd/m²</strong> svjetla sa ekrana prema posmatraču. To je račun <code>345 × T</code>, prije odraza prostorije. MirroView 50/50 od 6 mm propušta oko <strong>40% više svjetla sa ekrana</strong> od standardnog 6 mm, uz slabiji odraz. Zato bi imao prednost ako Sunce ili rasvjeta dolaze sprijeda. <a href="https://docs.waveshare.com/ESP32-S3-Touch-LCD-7">Waveshare</a> · <a href="https://pilkington.com.tr/wp-content/uploads/2025/06/Pilkington_MirroView_Brochure.pdf#page=3">Pilkington, evropski podaci</a></li>
+<li><strong>Odraz, nijansa i ugao.</strong> Za završnu ploču ciljaj približno <strong>50% ili više vidljive refleksije sprijeda</strong> ako želiš uvjerljiviji odraz. To je kriterij za ovaj projekat. Stopsol sa oko 34% na premazanoj strani može raditi uz dobro zatamnjenu pozadinu. Gledaj prirodnost odraza lica i bijelog teksta, duple odraze iz ugla i vidljivu granicu ugašenog panela. Za MirroView Pilkington predviđa premaz prema posmatraču. Kod Stopsola provjeri stranu premaza za konkretan uzorak. <a href="https://www.pilkington.com/-/media/pilkington/site-content/usa/window-manufacturers/technical-bulletins/ats-191---pilkington-mirroview-guidelines.pdf">Pilkington, uputstvo</a> · <a href="https://www.agc-yourglass.com/sites/default/files/2024-12/TDS_Stopsol_1224_EN.pdf#page=8">AGC, tehnički list Stopsol</a></li>
+<li><strong>Kvalitet ploče i masa.</strong> Na 500 × 700 mm, <strong>4 mm je oko 3,5 kg</strong>, a <strong>6 mm oko 5,25 kg</strong> prije rama. Na uzorku pogledaj ravnost odraza, ujednačenost premaza, ogrebotine i tačkice na zoni prikaza. Koristi obrađene ivice i označenu prednju stranu. <a href="https://www.agc-yourglass.com/sites/default/files/2024-12/TDS_Stopsol_1224_EN.pdf">AGC, gustina i pregled premaza</a></li>
+<li><strong>Naziv premaza je presudan.</strong> AGC Classic Grey 4 mm ima <strong>24/34/13</strong> za T/R/R. U AGC tabeli za <strong>6 mm</strong>, Classic Grey je <strong>19/34/10</strong>, Supersilver Grey <strong>29/34/11</strong>, a Phoenix Grey <strong>33/30/11</strong>. To objašnjava zašto nazivi „sivi“ i „srebrni“ sami ne rješavaju izbor. Za zelenu referencu Classic Green 6 mm je <strong>31/34/20</strong>, a za plavu ponudu treba tačan naziv i tehnički list zbog razlika među varijantama. <a href="https://www.iglass.gr/wp-content/uploads/2022/10/CE-AGC-StopSol-Classic-Grey-1.pdf#page=1">AGC Classic Grey 4 mm</a> · <a href="https://www.agc-yourglass.com/sites/default/files/2024-12/TDS_Stopsol_1224_EN.pdf#page=8">AGC monolitno 6 mm</a></li>
+</ul></div>
+        </section>
+        <section id="odluka" aria-labelledby="odluka-naslov">
+          <h2 id="odluka-naslov">Kako izabrati završno ogledalo</h2>
+          <ol>
+<li><strong>Zorić.</strong> Najvažnije je da potvrde da li je njihov komad <strong>MirroView 25/65</strong> ili <strong>50/50 35/53</strong> i da daju ukupnu cijenu sa PDV-om za jedan komad sa obrađenim ivicama, sa ili bez crne maske, uz rok i preuzimanje. Ako je prostor normalno osvijetljen i cijena odgovara, standardni MirroView je moj izbor. Za jače dnevno svjetlo prednost ima potvrđeni 50/50.</li>
+<li><strong>Tinis i Euro-Profil.</strong> Ako Tinis ima ostatak, prvo ga probaj. Ako je odraz previše slab ili se ugašen ekran vidi kao pravougaonik, idi na namjensko ogledalo. Ako sivi Stopsol prođe probu, <strong>2.500 RSD sa obradom</strong> kod Euro-Profila je najbolja postojeća budžetska opcija, uz potvrdu roka i uzorak iz njihove table.</li>
+<li><strong>Ako Zorić ne može isporučiti odgovarajući komad</strong>, Glasmik je prvi za isti proizvod, a V Prestige prvi za namjensku izvedbu od 4 mm. Traži mali uzorak istog stakla i istog premaza koji bi išao u narudžbu.</li>
+</ol>
+<p>Za direktno poređenje stavi stvarni Waveshare uz odrezak sa mat crnom maskom oko ekrana. Sa <strong>1–2 m</strong>, gledaj veliki bijeli tekst na crnoj pozadini, sitan tekst i ugašen ekran. Ponovi po danu, uveče i iz ugla. Uzorak prolazi ako je sat čitljiv u najjačem uobičajenom svjetlu, lice izgleda prirodno i ugašeni panel se stapa s ostatkom ogledala. <a href="Surface-plan-kupovine.md">Optička proba u planu Surface</a> · <a href="https://www.pilkington.com/-/media/pilkington/site-content/usa/window-manufacturers/technical-bulletins/ats-191---pilkington-mirroview-guidelines.pdf">Pilkington, pregled u odrazu i kroz staklo</a></p>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    const filters = document.querySelector("#filters");
+    const table = document.querySelector("#offer-table");
+    const search = document.querySelector("#search");
+    const mailFilter = document.querySelector("#status");
+    const withPrice = document.querySelector("#with-price");
+    const count = document.querySelector("#result-count");
+    const noResults = document.querySelector("#no-results");
+
+    function normalize(text) {
+      return text.toLowerCase().normalize("NFD").replace(/\p{Diacritic}/gu, "").replaceAll("đ", "dj");
+    }
+
+    const offers = Array.from(table.tBodies[0].rows, (row) => ({
+      row,
+      text: normalize(Array.from(row.cells, (cell) => cell.textContent).join(" ")),
+    }));
+
+    function applyFilters() {
+      const terms = normalize(search.value.trim()).split(/\s+/);
+      let visible = 0;
+      for (const offer of offers) {
+        const matchesMail = !mailFilter.value || offer.row.dataset.mail === mailFilter.value;
+        const matchesPrice = !withPrice.checked || offer.row.dataset.price === "da";
+        const matchesText = terms.every((term) => offer.text.includes(term));
+        offer.row.hidden = !(matchesMail && matchesPrice && matchesText);
+        if (!offer.row.hidden) visible++;
+      }
+      count.textContent = "Prikazano " + visible + " od " + offers.length + " stavki";
+      noResults.hidden = visible !== 0;
+    }
+
+    function resetFilters() {
+      search.value = "";
+      mailFilter.value = "";
+      withPrice.checked = false;
+      applyFilters();
+    }
+
+    filters.addEventListener("input", applyFilters);
+    filters.addEventListener("submit", (event) => event.preventDefault());
+    filters.addEventListener("reset", (event) => {
+      event.preventDefault();
+      resetFilters();
+    });
+    for (const link of document.querySelectorAll(".offer-jump")) {
+      link.addEventListener("click", () => {
+        if (document.querySelector(link.hash).hidden) resetFilters();
+      });
+    }
+
+    applyFilters();
+    count.hidden = false;
+    filters.hidden = false;
+  </script>
+</body>
+</html>
