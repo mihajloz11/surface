@@ -19,6 +19,7 @@ Kompletan sklop: drveni ram od 4 letve, staklo 500 × 700 × 4 mm, Waveshare ESP
 | `DXF/poledjina_562x762.dxf` | kontura poleđine sa rupama | CNC / laser za HDF |
 | `GLB/surface_sklop.glb` | lagani 3D pregled | pregledač, telefon, Blender |
 | `src/` | izvorni model (Python) | promjena mjera i ponovni izvoz |
+| `blender/sklapanje.py` | Blender animacija sklapanja u 14 koraka sa natpisima → `video/surface_sklapanje.mp4` + `.blend` | pregled šta je za šta |
 
 **Fusion 360:** File → Open → `surface_sklop.step` (ili Upload u Data Panel). Dobiješ stablo komponenti sa istim imenima kao ovdje. STL ubacuješ samo kao mesh (Insert → Insert Mesh), za izmjene uvijek koristi STEP.
 
@@ -31,6 +32,15 @@ cad run src/exports.py         # STEP, STL, 3MF, GLB, DXF
 cad run src/crtezi.py          # PDF crteži
 cad model interference <id sklopa>   # provjera da se ništa ne sudara
 ```
+
+## Video sklapanja
+
+```bash
+cd blender
+/Applications/Blender.app/Contents/MacOS/Blender -b -P sklapanje.py -- ../GLB/surface_sklop.glb ../video BLENDER_EEVEE
+```
+
+Dijelovi ulijeću redom kojim se stvarno sklapa (ram, staklo, držači, ekran, senzori, poleđina, kačenje), uz natpis šta je koji dio. Na kraju se kamera okrene sprijeda, a staklo postaje ogledalo kroz koje svijetli ekran. `video/surface_sklapanje.blend` se otvara u Blenderu za izmjene kamere ili tempa.
 
 ## Kako je složeno (presjek od sobe ka zidu)
 
