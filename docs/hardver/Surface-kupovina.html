@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="sr"><head><meta charset="utf-8"><title>Surface: vodič za kupovinu</title>
+<style>
+@page{size:A4;margin:15mm 14mm}
+body{font:10.5pt/1.45 "Helvetica Neue",Arial,sans-serif;color:#111}
+h1{font-size:24pt;margin:0 0 2px;font-weight:600}
+.sub{color:#555;margin:0 0 14px}
+h2{font-size:15pt;margin:16px 0 8px;padding-top:6px;border-top:3px solid #111;break-after:avoid}
+p{margin:4px 0}
+a{color:#0645ad;text-decoration:none}
+.opt{border:1px solid #bbb;padding:8px 10px;margin:0 0 8px;break-inside:avoid}
+.opt.win{border:3px solid #111;background:#fff8c4}
+.head{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.name{font-size:11.5pt;font-weight:700}
+.price{font-weight:700;white-space:nowrap}
+.tag{display:inline-block;background:#111;color:#ffe600;font-size:8.5pt;font-weight:700;padding:1px 7px;margin-right:6px;vertical-align:middle}
+.desc{margin:3px 0 5px;color:#333}
+.pm{display:grid;grid-template-columns:1fr 1fr;gap:10px;font-size:9.5pt}
+.pm div::before{font-weight:700;margin-right:4px}
+.plus::before{content:"+";color:#0a7d2c}
+.minus::before{content:"−";color:#b00}
+.where{font-size:9.5pt;margin-top:5px}
+.where b{margin-right:4px}
+.box{background:#111;color:#fff;padding:8px 12px;margin:4px 0 12px;font-size:10.5pt}
+.box b{color:#ffe600}
+table{width:100%;border-collapse:collapse;font-size:9.8pt;margin:6px 0}
+th{background:#111;color:#fff;text-align:left;padding:5px 6px}
+td{border-bottom:1px solid #ccc;padding:5px 6px;vertical-align:top}
+tr.sum td{font-weight:700;border-top:2px solid #111}
+.note{font-size:8.8pt;color:#555}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:6px 0 12px}
+.steps div{background:#eee;padding:7px 9px;font-size:9.5pt}
+.steps b{display:block;font-size:13pt}
+</style></head><body>
+
+<h1>Surface: vodič za kupovinu</h1>
+<p class="sub">Prvo ogledalo 50×70 cm · stanje cijena 12.12.2026 · 1 € ≈ 117 RSD</p>
+
+<div class="steps">
+<div><b>1. Ogledalo</b>staklo po mjeri kod staklorezca</div>
+<div><b>2. Ploča</b>kontroler i ekran u jednom (ESP32-S3 + 7")</div>
+<div><b>3. Senzori i sitnice</b>prisustvo, temperatura, napajanje, montaža</div>
+</div>
+
+<div class="box">Kratko: <b>pirolitičko staklo kod staklorezca</b> + <b>Guition ESP32-8048S070 bez touch-a</b> sa AliExpress-a + senzori u <b>posebnoj</b> narudžbi. Elektronika izlazi ~50–65 €, a staklo i ram su posebno.</div>
+
+<p class="note"><b>Carina u Srbiji:</b> paket do 50 € plaća samo 20% PDV + 200 RSD. Preko 50 € ide još 10% carine, ukupno ~32%. Zato svaki paket držati ispod 50 €. Izvor: <a href="https://www.021.rs/info/srbija/437780/posta-srbije-uvela-naplatu-carinske-deklaracije">021.rs</a>.</p>
+
+<h2>1. Ogledalo / staklo</h2>
+
+<div class="opt win"><div class="head"><span class="name"><span class="tag">POBJEDNIK</span>Pirolitičko polupropusno staklo 5 mm</span><span class="price">po ponudi</span></div>
+<p class="desc">Pravo "špijunsko" (two-way) ogledalo. Premaz je zapečen u staklo. Traži se oko 20–30% propuštanja svjetla, npr. Pilkington MirroView ili Mirropane.</p>
+<div class="pm"><div class="plus">izgleda kao pravo ogledalo, ne grebe se, rezano po mjeri, može kaljeno</div><div class="minus">cijena nije javna, treba upit; rok isporuke</div></div>
+<p class="where"><b>Gdje:</b> stakloresci, po narudžbi od veletrgovca. <a href="https://www.planplus.rs/beograd/stakloresci">Spisak staklorezaca u Beogradu</a>. Pitati 3–4 radnje.</p></div>
+
+<div class="opt"><div class="head"><span class="name">Obično staklo 4 mm + ogledalska folija</span><span class="price">~20–25 €</span></div>
+<p class="desc">Obično staklo sa samoljepljivom "one-way" folijom sa unutrašnje strane.</p>
+<div class="pm"><div class="plus">najjeftinije, sve odmah dostupno</div><div class="minus">mjehurići i talasast odraz ako se loše zalijepi; slabije izgleda</div></div>
+<p class="where"><b>Gdje:</b> staklo kod bilo kog staklorezca (~10–15 €). Folija: <a href="https://www.aliexpress.com/w/wholesale-two-way-mirror-film-smart-mirror.html">AliExpress</a>, ~1.100 RSD po rolni.</p></div>
+
+<div class="opt"><div class="head"><span class="name">Akrilno (pleksi) two-way ogledalo 3 mm</span><span class="price">uvoz</span></div>
+<div class="pm"><div class="plus">lako, ne lomi se</div><div class="minus">grebe se; na 50×70 se savija i iskrivljuje odraz; u Srbiji ga nisam našao</div></div></div>
+
+<div class="opt"><div class="head"><span class="name">Gotovo two-way ogledalo sa ramom</span><span class="price">$150–183 + dostava</span></div>
+<div class="pm"><div class="plus">gotovo</div><div class="minus">preskupo, iz SAD-a, nije po mjeri. <a href="https://www.twowaymirrors.com/smart-mirror-frame/">twowaymirrors.com</a></div></div></div>
+
+<p><b>Poruka za staklorezca:</b> „Dobar dan, zanima me cijena i rok za polupropusno (špijunsko, two-way) ogledalo, pirolitičko, 5 mm, 50 × 70 cm, brušene ivice. Treba za ogledalo sa ekranom iza, propuštanje oko 20–30%. Ako imate Pilkington MirroView/Mirropane ili slično, još bolje. Može li kaljeno i kolika je razlika? Ako nemate na lageru, možete li naručiti i koliki je rok?“</p>
+
+<h2 style="break-before:page">2. Kontrolni modul</h2>
+<p class="desc">Mozak ogledala: Wi-Fi, prikaz na ekranu, čita senzore. Za 7" ekran treba čip koji ima RGB izlaz za ekran i dovoljno memorije (PSRAM).</p>
+
+<div class="opt win"><div class="head"><span class="name"><span class="tag">POBJEDNIK</span>ESP32-S3 N16R8 (16 MB flash, 8 MB PSRAM)</span><span class="price">dolazi na ploči sa ekranom</span></div>
+<p class="desc">Tjera 7" ekran 800×480, ima Wi-Fi i Bluetooth. Ne kupuje se posebno, jer je već na ploči iz sekcije 3.</p>
+<div class="pm"><div class="plus">jeftin, velika zajednica, LVGL radi glatko; tvoj S3 devkit služi za razvoj koda</div><div class="minus">nema hardverski JPEG; Wi-Fi 4, ne Wi-Fi 6</div></div>
+<p class="where"><b>Za razvoj (već imaš):</b> ESP32-S3 devkit. U Srbiji: <a href="https://www.kelco.rs/katalog/esp-i-nodemcu">Kelco</a> 1.599 RSD (trenutno nema). Goli modul za buduću seriju: <a href="https://store.comet.rs/Catalogue/Product/41974/">Comet</a> $4.52, ili $3.90 na 25 kom.</p></div>
+
+<div class="opt"><div class="head"><span class="name">ESP32 klasični (WROOM-32)</span><span class="price">~600–1.050 RSD</span></div>
+<div class="pm"><div class="plus">jeftin; <b>imaš ga</b>, dobar za test senzora (LD2410C)</div><div class="minus">ne može tjerati 7" ekran, samo male SPI ekrane</div></div>
+<p class="where"><b>Gdje:</b> <a href="https://www.kelco.rs/katalog/esp-i-nodemcu">Kelco</a> ~1.020 RSD · AliExpress ~550–630 RSD</p></div>
+
+<div class="opt"><div class="head"><span class="name">ESP32-C3 / C6</span><span class="price">~150–900 RSD</span></div>
+<div class="pm"><div class="plus">najjeftiniji; C6 ima Wi-Fi 6</div><div class="minus">nema PSRAM, samo za senzorski čvor, ne za ekran</div></div>
+<p class="where"><b>Gdje:</b> <a href="https://www.kelco.rs/katalog/esp-i-nodemcu">Kelco</a> C3 893 RSD · AliExpress</p></div>
+
+<div class="opt"><div class="head"><span class="name">ESP32-P4 (+ C6 za Wi-Fi)</span><span class="price">samo uz ekran, ~85 € sa carinom</span></div>
+<div class="pm"><div class="plus">najjači ESP, MIPI ekran do 10.1" i više, hardverski JPEG</div><div class="minus">skuplji; ima smisla samo za premium/veća ogledala</div></div></div>
+
+<div class="opt"><div class="head"><span class="name">Raspberry Pi Zero 2 W / Pi 5</span><span class="price">$17.85 / $77.50</span></div>
+<div class="pm"><div class="plus">Linux, gotov MagicMirror² softver</div><div class="minus">Zero je slab i teško se nalazi, Pi 5 je skup; treba poseban HDMI ekran; sporo paljenje, SD kartica</div></div>
+<p class="where"><b>Gdje:</b> <a href="https://www.tme.eu/no/en/details/sc0721/raspberry-pi-minicomputers/raspberry-pi/raspberry-pi-zero-2-w-with-header/">TME</a></p></div>
+
+<h2 style="break-before:page">3. Ekrani</h2>
+<p class="desc">Kroz staklo prolazi samo ~30% svjetla, pa ekran treba biti svijetao (≥300 nita), a pozadina UI-ja čisto crna. Touch ne radi kroz staklo, zato se uzimaju verzije bez touch-a.</p>
+
+<div class="opt win"><div class="head"><span class="name"><span class="tag">POBJEDNIK</span>Guition ESP32-8048S070, bez touch-a</span><span class="price">2.925 RSD (~25 €)*</span></div>
+<p class="desc">ESP32-S3 N16R8 i 7" IPS ekran 800×480 na jednoj ploči. Zona na ogledalu je ~15×9 cm.</p>
+<div class="pm"><div class="plus">najjeftiniji kompletan sklop; bez lemljenja; ispod carinske granice</div><div class="minus">svjetlina nije zvanično navedena (kupci kažu "bright"); 7" je mala zona na 50×70</div></div>
+<p class="where"><b>Gdje:</b> <a href="https://www.aliexpress.com/item/1005008500705188.html">AliExpress</a>. *Cijena za nove kupce, inače do 7.314 RSD. Realno 25–40 €.</p></div>
+
+<div class="opt"><div class="head"><span class="name">Elecrow CrowPanel Advance 7" ESP32-S3</span><span class="price">$36.90</span></div>
+<p class="desc">Ista klasa kao pobjednik, ali od poznatijeg proizvođača.</p>
+<div class="pm"><div class="plus">400 nita zvanično; mikrofon za glas; dobra dokumentacija</div><div class="minus">~10 € skuplji od Guition-a</div></div>
+<p class="where"><b>Gdje:</b> <a href="https://www.elecrow.com/crowpanel-advance-7-hmi-esp32-ai-display-800x480-ai-ips-touch-screen.html">Elecrow direktno</a></p></div>
+
+<div class="opt"><div class="head"><span class="name">Elecrow CrowPanel Advance 10.1" ESP32-P4 (premium)</span><span class="price">$53.90–60.45 → ~85 € sa carinom</span></div>
+<div class="pm"><div class="plus">velika zona ~22×13 cm; 400 nita; najjači čip</div><div class="minus">preko 50 €, pa ide carina; 2–3× skuplji od pobjednika</div></div>
+<p class="where"><b>Gdje:</b> <a href="https://www.elecrow.com/crowpanel-advanced-10-1inch-esp32-p4-hmi-ai-display-1024x600-ips-touch-screen-wifi-6.html">Elecrow direktno</a> (najpovoljnije) · <a href="https://www.aliexpress.com/item/1005012949048216.html">AliExpress</a> ~7.279 RSD + 1.031 dostava</p></div>
+
+<div class="opt"><div class="head"><span class="name">Goli 7" RGB panel + tvoj S3 devkit (DIY)</span><span class="price">~1.100–1.600 RSD + ~3 €</span></div>
+<div class="pm"><div class="plus">~10 € jeftinije od pobjednika</div><div class="minus">20+ žica na 16 MHz daju smetnje; treba adapter i pojačivač za pozadinsko svjetlo. Isplati se tek sa svojim PCB-om (20+ kom)</div></div>
+<p class="where"><b>Gdje:</b> <a href="https://www.aliexpress.com/w/wholesale-7-inch-800x480-rgb-40pin-tft-lcd.html">AliExpress</a></p></div>
+
+<div class="opt"><div class="head"><span class="name">SPI 4" ekran (ST7796 / ILI9488)</span><span class="price">~830–1.270 RSD</span></div>
+<div class="pm"><div class="plus">najjeftinije; radi i sa klasičnim ESP32</div><div class="minus">8,6×5,6 cm je premalo za 50×70; samo za mini ogledala</div></div>
+<p class="where"><b>Gdje:</b> <a href="https://www.aliexpress.com/w/wholesale-st7796-4.0-inch-spi-lcd.html">AliExpress</a></p></div>
+
+<h2 style="break-before:page">4. Senzori i sitnice</h2>
+<table>
+<tr><th>Dio</th><th>Zašto</th><th>Gdje</th><th>Cijena</th></tr>
+<tr><td><b>HLK-LD2410C</b> (2 kom)</td><td>pali ekran kad priđeš; PIR ne vidi kroz staklo. Uzeti C verziju (pinovi od 2,54 mm)</td><td><a href="https://www.aliexpress.com/w/wholesale-ld2410c.html">AliExpress</a></td><td>~360 RSD/kom</td></tr>
+<tr><td><b>SHT31</b></td><td>temperatura i vlaga</td><td>AliExpress; zamjena AHT21 na <a href="https://www.kelco.rs/katalog/razvojni-sistemi-arduino-kompatibilni-i-slicni-i-njihove-periferije">Kelco</a> ~600 RSD</td><td>~2–4 €</td></tr>
+<tr><td><b>BH1750</b></td><td>automatska svjetlina ekrana</td><td>AliExpress</td><td>~1–2 €</td></tr>
+<tr><td>Napajanje 5 V / 2–3 A USB-C + kabl 2 m</td><td>kvalitetan punjač, inače ekran treperi</td><td>lokalno</td><td>~8 €</td></tr>
+<tr><td>Pjena 3–5 mm, samoljepljiva</td><td>pritiska ekran uz staklo, bez razmaka</td><td>lokalno</td><td>~3 €</td></tr>
+<tr><td>Crna MDF maska sa izrezom</td><td>da se ne vidi unutrašnjost rama</td><td>stolar</td><td>uz ram</td></tr>
+<tr><td>M3 šrafovi, klipse za staklo, D-ringovi</td><td>montaža i kačenje</td><td>lokalno / Kelco</td><td>~5 €</td></tr>
+</table>
+<p class="note">Ne treba: ventilator, poseban prekidač, USB-UART adapter.</p>
+
+<h2>Šta tačno naručiti i gdje</h2>
+<table>
+<tr><th>#</th><th>Šta</th><th>Gdje</th><th>Cijena</th><th>Napomena</th></tr>
+<tr><td>1</td><td>Polupropusno pirolitičko staklo 5 mm, 50×70</td><td><a href="https://www.planplus.rs/beograd/stakloresci">staklorezac</a></td><td>ponuda</td><td>poslati poruku iz sekcije 1</td></tr>
+<tr><td>2</td><td>Guition ESP32-8048S070, <b>bez touch-a</b></td><td><a href="https://www.aliexpress.com/item/1005008500705188.html">AliExpress</a></td><td>~25–40 €</td><td>sam u paketu, ispod 50 €</td></tr>
+<tr><td>3</td><td>2× LD2410C, SHT31, BH1750</td><td><a href="https://www.aliexpress.com/w/wholesale-ld2410c.html">AliExpress</a></td><td>~10 €</td><td>posebna narudžba</td></tr>
+<tr><td>4</td><td>Punjač 5 V/3 A USB-C + kabl 2 m</td><td>lokalno</td><td>~8 €</td><td></td></tr>
+<tr><td>5</td><td>Pjena, M3 šrafovi, klipse, D-ringovi</td><td>lokalno / <a href="https://www.kelco.rs/katalog">Kelco</a></td><td>~8 €</td><td></td></tr>
+<tr><td>6</td><td>Drveni ram + crna MDF maska</td><td>stolar</td><td>ponuda</td><td>falc ≥35 mm, skidiva zadnja ploča, prorezi</td></tr>
+<tr class="sum"><td></td><td>Elektronika i sitnice</td><td></td><td>~50–65 €</td><td>+ staklo + ram</td></tr>
+</table>
+<p class="note">Cijene na AliExpress-u se mijenjaju svakodnevno, a cijena za nove kupce važi samo za prvu narudžbu. Cijene stakla i rama nisu provjerene.</p>
+</body></html>

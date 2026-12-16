@@ -2,11 +2,15 @@
 
 Za prvi prototip važi [aktuelni plan za Waveshare 7″, HMMD, DHT11 i ogledalo 50 × 70 cm](../plan/Surface-plan-kupovine.md). Ovaj dokument čuva ranije CrowPanel i Raspberry Pi varijante.
 
-Ranija konfiguracija C za kompaktno ogledalo. Dijelovi su birani tako da senzori, staklo (isti materijal) i način povezivanja pređu na opciju B bez bacanja.
+## Raniji planovi i nabavka
 
-Poređenje svih opcija: [konfiguracije.md](konfiguracije.md). Optika i zašto UI mora biti crn: [staklo-i-ekran.md](staklo-i-ekran.md).
+- [Korpa od 12.12.](korpa-prvi-komad.md) čuva poređenje Maline314 s drugim dobavljačima i rezervnu Guition varijantu. [Plan kupovine od 12.12.](Surface-plan-kupovine.pdf) ima [HTML verziju sa fotografijama referentnog ogledala](Surface-plan-kupovine.html).
+- [Guition ESP32-8048S070 za osnovnu liniju](jeftina-linija.md) i [ADR 0007](../odluke/0007-jeftina-linija-s3-7.md) čuvaju poređenje cijene i zahtjeve za serijsku proizvodnju.
+- [Vodič za kupovinu](Surface-kupovina.pdf) ([HTML](Surface-kupovina.html)) i [pregled komponenti](Surface-komponente.pdf) ([HTML](Surface-komponente.html)) bilježe ranije opcije. Za dodatno poređenje vidi [konfiguracije](konfiguracije.md) i [optiku stakla i ekrana](staklo-i-ekran.md).
 
 ## Spisak za kupovinu (opcija C)
+
+Ranija konfiguracija C za kompaktno ogledalo. Dijelovi su birani tako da senzori, staklo i način povezivanja mogu preći na opciju B.
 
 | Dio | Izbor | Interfejs | Cijena okvirno |
 |---|---|---|---|
@@ -38,7 +42,16 @@ Rezerve ako CrowPanel nije dostupan: Waveshare ESP32-P4-WIFI6 7" (~$80–90) ili
 
 ## Veća CrowPanel varijanta iz ranijeg plana
 
-1024×600 IPS, ~400 nita, ESP32-C6 (Wi-Fi 6), na lageru, $53.90–60.45. Vidljiva zona ~222×130 mm. Za firmware ništa se ne mijenja u odnosu na 7" P4 (ista rezolucija, MIPI DSI, HW JPEG), samo BSP pinovi i backlight treba provjeriti u Elecrow wiki-ju za 10.1" model. Staklo onda mora biti veće od 30×40 cm.
+Plan od 11.12. predviđao je **Elecrow CrowPanel Advance 10.1" ESP32-P4** iza ogledala 50 × 70 cm, sa pirolitičkim staklom od 5 mm i drvenim ramom. Detalji nabavke su u [BOM-u](bom.md), specifikacija stakla u [upitu staklorescu](upit-staklorezac.md), a odluka u [ADR-u 0006](../odluke/0006-10-inch-p4-i-pirolitičko-staklo.md).
+
+Ploča ima 1024 × 600 IPS panel, oko 400 nita, vidljivu zonu od približno 222 × 130 mm i ESP32-C6 za Wi-Fi 6. U ponudi od 11.12. bila je $53.90–60.45. Rezolucija, MIPI DSI i hardverski JPEG isti su kao kod 7" P4. Za BSP treba provjeriti pinove i pozadinsko osvjetljenje za 10.1" model.
+
+### Za stolara
+
+- Dubina falca najmanje 35 mm za ekran, ploču i kablove. Dimenzije i montažne rupe provjeriti na ploči ili u Elecrow dokumentaciji.
+- Skidiva poleđina na šrafove, ventilacioni prorezi gore i dolje i otvor za napajanje na dnu.
+- Ekran prisloniti uz staklo pomoću pjene kako bi se smanjili dvostruka slika i curenje svjetla. Staklo 50 × 70 × 0,5 cm teži oko 4,4 kg.
+- U ovoj konfiguraciji LD2410C ide iza drvenog rama, BH1750 u prednji otvor od oko 5 mm, a SHT31 kod donjeg proreza, dalje od ploče.
 
 ## Razmatrano ranije: ESP32-S3 umjesto P4 (zbog budžeta)
 
