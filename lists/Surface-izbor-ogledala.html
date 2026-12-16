@@ -182,6 +182,8 @@
     .badge, .price-label { display: inline-block; border-radius: 6px; background: #e8efe8; color: #254c41; font-size: .75rem; font-weight: 720; padding: .2rem .44rem; line-height: 1.3; }
     .badge.odgovor-ponuda { background: #dceee0; color: #164b37; }
     .badge.odgovor { background: #e9ece5; color: #45534b; }
+    .badge.nedostupno { background: #f3e2e0; color: #85372f; }
+    .badge.skupo { background: #f8ebd4; color: #644611; }
     .badge.poslat { background: #f8ebd4; color: #644611; }
     .price-label { display: table; margin-bottom: .36rem; }
     .badge + br + a { display: inline-block; margin-top: .25rem; font-size: .79rem; }
@@ -275,7 +277,7 @@
       <a class="brand" href="#vrh">Surface</a>
       <div class="mast-links">
         <a class="sibling" href="Surface-ekrani-i-mikrokontroleri.html">Ekrani i mikrokontroleri</a>
-        <span class="dateline">Provjereno <time datetime="2026-12-15">15.12.2026.</time></span>
+        <span class="dateline">Provjereno <time datetime="2026-12-16">16.12.2026.</time></span>
       </div>
     </header>
     <div class="hero">
@@ -299,18 +301,12 @@
       <main>
         <section id="uzi-izbor" aria-labelledby="uzi-naslov">
           <h2 id="uzi-naslov" tabindex="-1">Uži izbor i stanje mejlova</h2>
-          <p>Od šest kontaktiranih firmi, pet je odgovorilo na upit.</p>
+          <p>Od šest kontaktiranih firmi, pet je odgovorilo na upit. Prioritet je budžetski prototip: prvo povoljne i uslovno besplatne opcije, zatim neprovjerene alternative, a preskupe i nedostupne ponude su na kraju.</p>
           <div class="table-scroll">
             <table class="summary-table" role="table" aria-labelledby="uzi-naslov">
               <colgroup><col style="width:20%"><col style="width:22%"><col style="width:23%"><col style="width:35%"></colgroup>
               <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Firma i staklo</th><th scope="col" role="columnheader">Stanje mejla</th><th scope="col" role="columnheader">Cijena za komad</th><th scope="col" role="columnheader">Dostupnost i šta se čeka</th></tr></thead>
               <tbody role="rowgroup">
-<tr role="row">
-  <th scope="row" role="rowheader"><a class="offer-jump" href="#zoric">Staklo Zorić</a><small>TV ogledalo 6 mm</small></th>
-  <td role="cell"><span class="mobile-label" aria-hidden="true">Stanje mejla</span><span class="badge odgovor-ponuda">Ponudili staklo</span><small><a href="https://mail.google.com/mail/u/?authuser=mihajlo11zivkovic%40gmail.com#all/1a27445a1c5a5d35">Odgovor i brošura · 14.12.</a></small></td>
-  <td role="cell"><span class="mobile-label" aria-hidden="true">Cijena za komad</span><strong class="quoted">Nije navedena</strong></td>
-  <td role="cell"><span class="mobile-label" aria-hidden="true">Dostupnost i šta se čeka</span>Najbolji kandidat za završno ogledalo. Brošura prikazuje 25% i 35% propusnosti. Treba potvrditi varijantu, cijenu sa PDV-om i obradom, rok i preuzimanje.</td>
-</tr>
 <tr role="row">
   <th scope="row" role="rowheader"><a class="offer-jump" href="#euro-profil">Euro-Profil</a><small>Sivi Stopsol 4 mm</small></th>
   <td role="cell"><span class="mobile-label" aria-hidden="true">Stanje mejla</span><span class="badge odgovor-ponuda">Dali cijenu</span><small><a href="https://mail.google.com/mail/u/?authuser=mihajlo11zivkovic%40gmail.com#all/1a273d50425fa87c">Ponuda · 14.12.</a></small></td>
@@ -330,16 +326,22 @@
   <td role="cell"><span class="mobile-label" aria-hidden="true">Dostupnost i šta se čeka</span>U pregledanoj prepisci još nema odgovora o staklu, obradi ili roku.</td>
 </tr>
 <tr role="row">
-  <th scope="row" role="rowheader"><a class="offer-jump" href="#konkav">Konkav Konveks</a><small>Upit za Stopsol ili TV ogledalo</small></th>
-  <td role="cell"><span class="mobile-label" aria-hidden="true">Stanje mejla</span><span class="badge odgovor">Potvrdili prijem</span><small><a href="https://mail.google.com/mail/u/?authuser=mihajlo11zivkovic%40gmail.com#all/1a2742a32c67285a">Odgovor · 14.12.</a></small></td>
-  <td role="cell"><span class="mobile-label" aria-hidden="true">Cijena za komad</span><strong class="quoted">Nema cijene</strong></td>
-  <td role="cell"><span class="mobile-label" aria-hidden="true">Dostupnost i šta se čeka</span>Najavili su da će se javiti kolega. Proizvod i ponuda još nisu poslati.</td>
-</tr>
-<tr role="row">
   <th scope="row" role="rowheader"><a class="offer-jump" href="#glas-promet">Glas Promet</a><small>Veleprodaja</small></th>
   <td role="cell"><span class="mobile-label" aria-hidden="true">Stanje mejla</span><span class="badge odgovor">Uputili na maloprodaju</span><small><a href="https://mail.google.com/mail/u/?authuser=mihajlo11zivkovic%40gmail.com#all/1a274329b687515e">Odgovor · 14.12.</a></small></td>
   <td role="cell"><span class="mobile-label" aria-hidden="true">Cijena za komad</span><strong class="quoted">Nema cijene za komad</strong></td>
   <td role="cell"><span class="mobile-label" aria-hidden="true">Dostupnost i šta se čeka</span>Kontakt radnje sa obradom je <a href="tel:+381658039837">065 803 98 37</a>. Čeka se odgovor na dodatni upit o propusnosti i refleksiji.</td>
+</tr>
+<tr role="row">
+  <th scope="row" role="rowheader"><a class="offer-jump" href="#zoric">Staklo Zorić</a><small>TV ogledalo 6 mm</small></th>
+  <td role="cell"><span class="mobile-label" aria-hidden="true">Stanje mejla</span><span class="badge skupo">Ponuda · previsoka cijena</span><small><a href="https://mail.google.com/mail/u/0/#all/1a27ea91ea1112cd">Ponuda · 16.12.</a></small></td>
+  <td role="cell"><span class="mobile-label" aria-hidden="true">Cijena za komad</span><strong class="quoted">9.939,60 RSD</strong><small>Sa PDV-om, KP obrada, bez crne folije.</small></td>
+  <td role="cell"><span class="mobile-label" aria-hidden="true">Dostupnost i šta se čeka</span>Potvrđen standardni MirroView 6 mm; izrada 7–10 radnih dana, preuzimanje u magacinu. Previsoka cijena za prototip; skoro 4× skuplje od Euro-Profila. Dobavljač navodi da se ugašen ekran ne razlikuje od ostatka površine uz crnu foliju; provjeriti na uzorku.</td>
+</tr>
+<tr role="row">
+  <th scope="row" role="rowheader"><a class="offer-jump" href="#konkav">Konkav Konveks</a><small>Upit za Stopsol ili TV ogledalo</small></th>
+  <td role="cell"><span class="mobile-label" aria-hidden="true">Stanje mejla</span><span class="badge nedostupno">Nema na stanju</span><small><a href="https://mail.google.com/mail/u/0/#all/1a27eac6e5659f18">Odgovor · 16.12.</a></small></td>
+  <td role="cell"><span class="mobile-label" aria-hidden="true">Cijena za komad</span><strong class="quoted">Nema ponude</strong></td>
+  <td role="cell"><span class="mobile-label" aria-hidden="true">Dostupnost i šta se čeka</span>Guardian Dielectric Mirror 60/40 i Stopsol 4 mm nisu na stanju. Stopsol naručuju za ugovorene projekte. Dobavljač nije siguran da li se Guardian staklo još proizvodi; nije potvrđen prestanak proizvodnje.</td>
 </tr>
               </tbody>
             </table>
@@ -360,6 +362,7 @@
                 <option value="">Svi izvori</option>
                 <option value="odgovor-ponuda">Odgovor s ponudom</option>
                 <option value="odgovor">Odgovor bez ponude</option>
+                <option value="nedostupno">Nema na stanju</option>
                 <option value="poslat">Poslat upit bez odgovora</option>
                 <option value="katalog">Ponuda iz javnog kataloga</option>
               </select>
@@ -373,78 +376,71 @@
               <colgroup><col style="width:17%"><col style="width:15%"><col style="width:23%"><col style="width:18%"><col style="width:27%"></colgroup>
               <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Staklo i dobavljač</th><th scope="col" role="columnheader">Mejl / izvor ponude</th><th scope="col" role="columnheader">Cijena i nabavka</th><th scope="col" role="columnheader">Propusnost i odraz</th><th scope="col" role="columnheader">Ocjena i izvori</th></tr></thead>
               <tbody role="rowgroup">
-<tr role="row" data-mail="odgovor-ponuda" data-price="ne" id="zoric" tabindex="-1">
-<th scope="row" role="rowheader"><span class="rank" aria-label="Prioritet 1">1</span> <strong>Staklo Zorić</strong>, TV Mirror „Mirror View“, <strong>6 mm</strong></th>
-<td role="cell"><span class="mobile-label" aria-hidden="true">Mejl / izvor ponude</span><span class="badge odgovor-ponuda">Ponuda bez cijene</span><br><a href="https://mail.google.com/mail/u/?authuser=mihajlo11zivkovic%40gmail.com#all/1a27445a1c5a5d35">Odgovor 14.12.</a></td>
-<td role="cell"><span class="mobile-label" aria-hidden="true">Cijena i nabavka</span><span class="price-label">Gotov komad · iznos nije naveden</span><strong>Cijena nije navedena.</strong> Firma nudi staklo za ovu namjenu. Za 500 × 700 mm još treba potvrditi cijenu sa PDV-om, obradu ivica, rok i mjesto preuzimanja. Proizvodnja je u Staroj Pazovi, salon u Zemunu. Tijana Dačković, <strong>064 644 12 58</strong>.</td>
-<td role="cell"><span class="mobile-label" aria-hidden="true">Propusnost i odraz</span>Brošura iz mejla obuhvata <strong>MirroView 25% T, 65/59% R</strong> i <strong>MirroView 50/50 35% T, 53/48% R</strong>. Tačnu varijantu u ponudi treba potvrditi.</td>
-<td role="cell"><span class="mobile-label" aria-hidden="true">Ocjena i izvori</span><strong>Najbolja optika među direktno ponuđenim opcijama.</strong> Bistra podloga, neutralniji odraz i tvrdi pirolitički premaz, namjenski za skrivanje displeja. Zorić predviđa crnu foliju oko zone ekrana i otvor u foliji za prikaz. Vrijedi provjeriti da li se ugašen ekran kroz taj otvor stapa sa ostatkom površine. <a href="https://mail.google.com/mail/u/?authuser=mihajlo11zivkovic%40gmail.com#all/1a27445a1c5a5d35">Mejl i brošura</a> · <a href="https://pilkington.com.tr/wp-content/uploads/2025/06/Pilkington_MirroView_Brochure.pdf#page=3">Pilkington tehnički list</a> · <a href="https://staklozoric.com/ogledala/">Zorić katalog</a></td>
-</tr>
 <tr role="row" data-mail="odgovor-ponuda" data-price="da" id="euro-profil" tabindex="-1">
-<th scope="row" role="rowheader"><span class="rank" aria-label="Prioritet 2">2</span> <strong>Euro-Profil</strong>, sivi Stopsol <strong>4 mm</strong>, <code>S01B0005546</code></th>
+<th scope="row" role="rowheader"><span class="rank" aria-label="Prioritet 1">1</span> <strong>Euro-Profil</strong>, sivi Stopsol <strong>4 mm</strong>, <code>S01B0005546</code></th>
 <td role="cell"><span class="mobile-label" aria-hidden="true">Mejl / izvor ponude</span><span class="badge odgovor-ponuda">Ponuda sa cijenom</span><br><a href="https://mail.google.com/mail/u/?authuser=mihajlo11zivkovic%40gmail.com#all/1a273d50425fa87c">Odgovor 14.12.</a></td>
 <td role="cell"><span class="mobile-label" aria-hidden="true">Cijena i nabavka</span><span class="price-label">Gotov komad · cijena iz mejla</span><strong>2.500 RSD</strong> za <strong>500 × 700 mm</strong> sa KP obradom ivica u krug. Mejl ne izdvaja PDV. Rok <strong>31.12.2026.</strong> važio je ako se nalog pokrene 14–15.12. Lično preuzimanje u centralnom magacinu na <strong>Makišu</strong>. Veb cijena materijala <strong>4.640,40 RSD/m² sa PDV-om</strong>, odnosno <strong>≈1.624 RSD</strong> za tu površinu. Dragica Milić, <strong>064 640 66 03</strong>.</td>
 <td role="cell"><span class="mobile-label" aria-hidden="true">Propusnost i odraz</span><strong>Nepoznato za artikal.</strong> Referenca AGC Classic Grey <strong>4 mm: 24% T, 34/13% R</strong>. Drugi premaz može dati drugi rezultat.</td>
 <td role="cell"><span class="mobile-label" aria-hidden="true">Ocjena i izvori</span><strong>Najbolje definisana kupovina za prototip.</strong> Sivo reflektujuće fasadno staklo. Ako odgovara referenci Classic Grey, ekran dobija sličnu količinu svjetla kao kroz standardni MirroView, uz osjetno slabiji odraz. Prvo probati odrezak iz iste table. <a href="https://mail.google.com/mail/u/?authuser=mihajlo11zivkovic%40gmail.com#all/1a273d50425fa87c">Mejl sa ponudom</a> · <a href="https://www.europrofil.rs/rs/tonirana-stakla/9919-staklo-4mm-stopsol-sivi">Artikal</a> · <a href="https://www.iglass.gr/wp-content/uploads/2022/10/CE-AGC-StopSol-Classic-Grey-1.pdf#page=1">AGC Classic Grey</a></td>
 </tr>
 <tr role="row" data-mail="odgovor-ponuda" data-price="da" id="tinis" tabindex="-1">
-<th scope="row" role="rowheader"><span class="rank" aria-label="Prioritet 3">3</span> <strong>Tinis</strong>, Stopsol iz upita za <strong>sivi 4 mm</strong></th>
+<th scope="row" role="rowheader"><span class="rank" aria-label="Prioritet 2">2</span> <strong>Tinis</strong>, Stopsol iz upita za <strong>sivi 4 mm</strong></th>
 <td role="cell"><span class="mobile-label" aria-hidden="true">Mejl / izvor ponude</span><span class="badge odgovor-ponuda">Uslovna ponuda</span><br><a href="https://mail.google.com/mail/u/?authuser=mihajlo11zivkovic%40gmail.com#all/1a278a9237802bcf">Odgovor 15.12.</a></td>
 <td role="cell"><span class="mobile-label" aria-hidden="true">Cijena i nabavka</span><span class="price-label">Uslovno · ako ima ostatka</span><strong>0 RSD ako imaju odgovarajući ostatak.</strong> Stanje, dimenzije, obrada ivica i preuzimanje čekaju odgovor. Već je poslat odgovor da odgovara i druga dimenzija i da možeš platiti ako treba. Luka Kocić, prodaja <strong>011 347 17 05</strong>.</td>
 <td role="cell"><span class="mobile-label" aria-hidden="true">Propusnost i odraz</span>T, R i tačan premaz ostatka čekaju potvrdu. Katalog navodi srebrnu, bronzanu, zelenu i plavu kroz više debljina.</td>
 <td role="cell"><span class="mobile-label" aria-hidden="true">Ocjena i izvori</span><strong>Prvi izbor za besplatnu optičku probu.</strong> Sivo ili srebrno staklo ima smisla prvo probati. Tražiti naziv premaza i obilježenu stranu premaza, jer naziv boje ne određuje T i R. <a href="https://mail.google.com/mail/u/?authuser=mihajlo11zivkovic%40gmail.com#all/1a278a9237802bcf">Ponuda</a> · <a href="https://mail.google.com/mail/u/?authuser=mihajlo11zivkovic%40gmail.com#all/1a2794a37ed2ae05">Tvoj odgovor</a> · <a href="https://tinisco.com/proizvodi/stopsol-staklo">Tinis katalog</a></td>
 </tr>
 <tr role="row" data-mail="katalog" data-price="ne">
-<th scope="row" role="rowheader"><span class="rank" aria-label="Prioritet 4">4</span> <strong>Glasmik</strong>, Pilkington <strong>Mirrorview Neutral Clear 6 mm</strong>, šifra <code>V|3W10</code></th>
+<th scope="row" role="rowheader"><span class="rank" aria-label="Prioritet 3">3</span> <strong>Glasmik</strong>, Pilkington <strong>Mirrorview Neutral Clear 6 mm</strong>, šifra <code>V|3W10</code></th>
 <td role="cell"><span class="mobile-label" aria-hidden="true">Mejl / izvor ponude</span><span class="badge katalog">Javni katalog</span><small>Bez mejla za ovu stavku u pregledanoj prepisci</small></td>
 <td role="cell"><span class="mobile-label" aria-hidden="true">Cijena i nabavka</span><span class="price-label">Cijena iza prijave</span><strong>Cijena iza prijave.</strong> Izlistan fabrički format <code>244x321</code>. Stranica prikazuje i poruku „Ova kombinacija ne postoji“. Stanje, rezanje i prodaja jednog 500 × 700 mm komada neprovjereni. Beograd, <strong>011 307 70 76</strong>.</td>
 <td role="cell"><span class="mobile-label" aria-hidden="true">Propusnost i odraz</span>Za standardni <strong>MirroView 6 mm: 25% T, 65/59% R</strong>. Naziv listinga upućuje na standardni model.</td>
 <td role="cell"><span class="mobile-label" aria-hidden="true">Ocjena i izvori</span><strong>Najbolja javno izlistana alternativa Zoriću</strong> za isti tip optike. Vrijedi pitati i za rezani ostatak ili kontakt kupca koji može izrezati tablu. <a href="https://glasmik.com/sr%40latin/shop/v-3w10-pilkington-mirrorview-neutral-clear-ogledalo-28694?category=124&amp;order=website_sequence+asc">Tačan artikal</a> · <a href="https://pilkington.com.tr/wp-content/uploads/2025/06/Pilkington_MirroView_Brochure.pdf#page=3">Pilkington tehnički list</a></td>
 </tr>
 <tr role="row" data-mail="katalog" data-price="ne">
-<th scope="row" role="rowheader"><span class="rank" aria-label="Prioritet 5">5</span> <strong>V Prestige Trade Group</strong>, TV ogledalo <strong>4 mm</strong>, po mjeri</th>
+<th scope="row" role="rowheader"><span class="rank" aria-label="Prioritet 4">4</span> <strong>V Prestige Trade Group</strong>, TV ogledalo <strong>4 mm</strong>, po mjeri</th>
 <td role="cell"><span class="mobile-label" aria-hidden="true">Mejl / izvor ponude</span><span class="badge katalog">Javni katalog</span><small>Bez mejla za ovu stavku u pregledanoj prepisci</small></td>
 <td role="cell"><span class="mobile-label" aria-hidden="true">Cijena i nabavka</span><span class="price-label">Bez javne cijene</span><strong>Cijena po upitu.</strong> Javno nude samu staklenu ploču i izbor uglačanih ili oborenih ivica. Navode uzorak <strong>200 × 200 mm</strong>. Na dvije stranice rok za izradu po mjeri je različit, <strong>5</strong> ili <strong>7–10 radnih dana</strong>. Beograd, <strong>065 505 20 18</strong> i <strong>064 935 90 15</strong>.</td>
 <td role="cell"><span class="mobile-label" aria-hidden="true">Propusnost i odraz</span>Model, T, R i nijansa nisu objavljeni.</td>
 <td role="cell"><span class="mobile-label" aria-hidden="true">Ocjena i izvori</span>Najzanimljivije namjensko ogledalo u <strong>4 mm</strong> zbog manje mase i javno ponuđene izrade po mjeri. Uz potvrđenih 20–40% T, dobar odraz i razumnu cijenu, može se pomjeriti iznad Stopsola. <a href="https://vprestigegroup.rs/custom.html">Izrada po mjeri</a> · <a href="https://vprestigegroup.rs/standard.html">Rok i uzorak</a> · <a href="https://vprestigegroup.rs/contact.html">Kontakt</a></td>
 </tr>
 <tr role="row" data-mail="katalog" data-price="ne">
-<th scope="row" role="rowheader"><span class="rank" aria-label="Prioritet 6">6</span> <strong>Lukvel</strong>, Mirrorvision <strong>Mirror Overlay</strong></th>
+<th scope="row" role="rowheader"><span class="rank" aria-label="Prioritet 5">5</span> <strong>Lukvel</strong>, Mirrorvision <strong>Mirror Overlay</strong></th>
 <td role="cell"><span class="mobile-label" aria-hidden="true">Mejl / izvor ponude</span><span class="badge katalog">Javni katalog</span><small>Bez mejla za ovu stavku u pregledanoj prepisci</small></td>
 <td role="cell"><span class="mobile-label" aria-hidden="true">Cijena i nabavka</span><span class="price-label">Bez javne cijene</span><strong>Cijena nije objavljena.</strong> Potvrditi može li samo staklo za mali ekran i koju obradu mogu dati. Novi Beograd, <strong>011 228 59 22</strong>.</td>
 <td role="cell"><span class="mobile-label" aria-hidden="true">Propusnost i odraz</span>T i R nisu objavljeni u pregledanim listovima. Pro Display opisuje optičko ogledalo, uključujući ploče <strong>6 mm</strong> i izradu po mjeri.</td>
 <td role="cell"><span class="mobile-label" aria-hidden="true">Ocjena i izvori</span>Namjenska opcija za ekran. Za odluku trebaju T/R, cijena, minimalna mjera i uslovi preuzimanja. <a href="https://www.lukvel.rs/mirrorvision-ogledalo-ekrani/mirorrekrani/product/">Lukvel</a> · <a href="https://prodisplay.com/lcd-led-screens/mirrorvision/mirror-tv-overlay/">Pro Display</a></td>
 </tr>
 <tr role="row" data-mail="katalog" data-price="ne">
-<th scope="row" role="rowheader"><span class="rank" aria-label="Prioritet 7">7</span> <strong>Vial NR</strong>, Čačak, sivi ili providni Stopsol</th>
+<th scope="row" role="rowheader"><span class="rank" aria-label="Prioritet 6">6</span> <strong>Vial NR</strong>, Čačak, sivi ili providni Stopsol</th>
 <td role="cell"><span class="mobile-label" aria-hidden="true">Mejl / izvor ponude</span><span class="badge katalog">Javni katalog</span><small>Bez mejla za ovu stavku u pregledanoj prepisci</small></td>
 <td role="cell"><span class="mobile-label" aria-hidden="true">Cijena i nabavka</span><span class="price-label">Bez javne cijene</span><strong>Cijena nije objavljena.</strong> Navode brušenje rubova i druge obrade. Tačna debljina, rezanje jednog komada i preuzimanje po upitu. Navode i bronzanu, zelenu i plavu.</td>
 <td role="cell"><span class="mobile-label" aria-hidden="true">Propusnost i odraz</span>Referenca za <strong>Classic Grey 4 mm: 24% T, 34/13% R</strong>. Za <strong>Classic Clear 4 mm: 38% T, 34/27% R</strong>. Za <strong>Supersilver Clear 4 mm: 63,8% T, 35/34% R</strong>. Vial ne identifikuje premaze.</td>
 <td role="cell"><span class="mobile-label" aria-hidden="true">Ocjena i izvori</span>Siva varijanta je prvi izbor za odraz. Classic Clear je zanimljiv ako treba više svjetla i prihvatljiv je slabiji efekat ogledala. Supersilver Clear je iznad ciljne propusnosti. <a href="https://vialcacak.rs/proizvodnja-stakla/stopsol-staklo-reflektujuce/">Vial</a> · <a href="https://www.iglass.gr/wp-content/uploads/2022/10/CE-AGC-StopSol-Classic-Grey-1.pdf#page=1">AGC sivi</a> · <a href="https://www.iglass.gr/wp-content/uploads/2022/10/CE-AGC-StopSol-Classic-Clear-1.pdf#page=1">AGC providni Classic</a> · <a href="https://windows.lbl.gov/sites/default/files/2026-03/new_style_tables_and_graphsv111.pdf#page=1">LBNL Supersilver Clear</a></td>
 </tr>
 <tr role="row" data-mail="poslat" data-price="ne" id="sn-trade" tabindex="-1">
-<th scope="row" role="rowheader"><span class="rank" aria-label="Prioritet 8">8</span> <strong>SN Trade</strong>, sivi, bronzani, zeleni i plavi Stopsol</th>
+<th scope="row" role="rowheader"><span class="rank" aria-label="Prioritet 7">7</span> <strong>SN Trade</strong>, sivi, bronzani, zeleni i plavi Stopsol</th>
 <td role="cell"><span class="mobile-label" aria-hidden="true">Mejl / izvor ponude</span><span class="badge poslat">Poslat upit</span><br><a href="https://mail.google.com/mail/u/?authuser=mihajlo11zivkovic%40gmail.com#all/1a27425ff31eddbc">Bez odgovora od 14.12.</a></td>
 <td role="cell"><span class="mobile-label" aria-hidden="true">Cijena i nabavka</span><span class="price-label">Cijena na upit</span><strong>Cijena nije objavljena.</strong> Navode rezanje i obradu. Upit za jedan komad poslat 14.12. U pregledanoj prepisci još nema odgovora.</td>
 <td role="cell"><span class="mobile-label" aria-hidden="true">Propusnost i odraz</span>Modeli i T/R nisu objavljeni. Brojevi za jednu nijansu ili debljinu važe samo za odgovarajući premaz.</td>
 <td role="cell"><span class="mobile-label" aria-hidden="true">Ocjena i izvori</span>Sivi prvo, po mogućnosti uz naziv premaza i uzorak. Koristan kao dodatna ponuda po mjeri ako odgovore. <a href="https://mail.google.com/mail/u/?authuser=mihajlo11zivkovic%40gmail.com#all/1a27425ff31eddbc">Poslati upit</a> · <a href="https://sntrade.rs/stopsol/">SN Trade Stopsol</a> · <a href="https://sntrade.rs/">Obrada</a></td>
 </tr>
 <tr role="row" data-mail="katalog" data-price="ne">
-<th scope="row" role="rowheader"><span class="rank" aria-label="Prioritet 9">9</span> <strong>Amel Staklo</strong> (Budisava/Novi Sad), <strong>Parsol Glass</strong> (Beograd), <strong>Belac</strong> (Petrovac)</th>
+<th scope="row" role="rowheader"><span class="rank" aria-label="Prioritet 8">8</span> <strong>Amel Staklo</strong> (Budisava/Novi Sad), <strong>Parsol Glass</strong> (Beograd), <strong>Belac</strong> (Petrovac)</th>
 <td role="cell"><span class="mobile-label" aria-hidden="true">Mejl / izvor ponude</span><span class="badge katalog">Javni katalog</span><small>Bez mejla za ovu stavku u pregledanoj prepisci</small></td>
 <td role="cell"><span class="mobile-label" aria-hidden="true">Cijena i nabavka</span><span class="price-label">Bez javne cijene</span><strong>Cijene nisu objavljene.</strong> Amel oglašava i rezanje na mjeru. Tačan premaz, stanje i obrađeni komad po upitu kod svake firme.</td>
 <td role="cell"><span class="mobile-label" aria-hidden="true">Propusnost i odraz</span>Amel navodi sivi i bronzani Stopsol. Parsol Glass navodi porodicu Stopsol. Belac navodi sivi, braon, plavi i zeleni. T/R za konkretne artikle nisu objavljeni.</td>
 <td role="cell"><span class="mobile-label" aria-hidden="true">Ocjena i izvori</span>Lokalne rezerve za isti tip prototipa kao Euro-Profil. Tražiti naziv premaza ili etiketu table i T/R za tačnu debljinu. <a href="https://www.amelstaklo.com/vrste-stakla/">Amel Staklo</a> · <a href="https://www.parsolglass.rs/vrste-stakla/stakla-u-boji/">Parsol Glass</a> · <a href="https://www.belac.rs/staklo.html">Belac</a></td>
 </tr>
 <tr role="row" data-mail="katalog" data-price="da">
-<th scope="row" role="rowheader"><span class="rank" aria-label="Prioritet 10">10</span> <strong>Euro-Profil</strong>, Stopsol bronza <strong>4 mm</strong>, <code>S01B0000482</code></th>
+<th scope="row" role="rowheader"><span class="rank" aria-label="Prioritet 9">9</span> <strong>Euro-Profil</strong>, Stopsol bronza <strong>4 mm</strong>, <code>S01B0000482</code></th>
 <td role="cell"><span class="mobile-label" aria-hidden="true">Mejl / izvor ponude</span><span class="badge katalog">Javni katalog</span><small>Bez mejla za ovu stavku u pregledanoj prepisci</small></td>
 <td role="cell"><span class="mobile-label" aria-hidden="true">Cijena i nabavka</span><span class="price-label">Cijena materijala</span><strong>4.640,40 RSD/m² sa PDV-om</strong>, odnosno <strong>≈1.624 RSD</strong> materijala. Cijena gotovog komada nije potvrđena.</td>
 <td role="cell"><span class="mobile-label" aria-hidden="true">Propusnost i odraz</span><strong>Nepoznato za artikal.</strong> Referenca AGC Classic Bronze <strong>4 mm: 26% T, 34/15% R</strong>.</td>
 <td role="cell"><span class="mobile-label" aria-hidden="true">Ocjena i izvori</span>Toplija bronzana nijansa može biti vidljiva i na odrazu i na bijelom tekstu. Ima smisla ako se svjesno želi topliji izgled. <a href="https://www.europrofil.rs/rs/tonirana-stakla/9917-staklo-4mm-stopsol-bronza">Artikal i cijena</a> · <a href="https://www.iglass.gr/wp-content/uploads/2022/10/CE-AGC-StopSol-Classic-Bronze-1.pdf#page=1">AGC Classic Bronze</a></td>
 </tr>
 <tr role="row" data-mail="katalog" data-price="ne">
-<th scope="row" role="rowheader"><span class="rank" aria-label="Prioritet 11">11</span> <strong>Staklo Zorić</strong>, dvosmjerno ogledalo. <strong>Infinity Lux Interior</strong>, polupropusno staklo u njihovim infinity ogledalima.</th>
+<th scope="row" role="rowheader"><span class="rank" aria-label="Prioritet 10">10</span> <strong>Staklo Zorić</strong>, dvosmjerno ogledalo. <strong>Infinity Lux Interior</strong>, polupropusno staklo u njihovim infinity ogledalima.</th>
 <td role="cell"><span class="mobile-label" aria-hidden="true">Mejl / izvor ponude</span><span class="badge katalog">Javni katalog</span><small>Bez ponude za ovu vrstu ogledala</small></td>
 <td role="cell"><span class="mobile-label" aria-hidden="true">Cijena i nabavka</span><span class="price-label">Bez javne cijene</span><strong>Cijene nisu objavljene.</strong> Zorić opisuje obradu po mjeri. Infinity Lux iz Sremske Mitrovice oglašava gotove sklopove po mjeri. Prodaja same prednje ploče nije utvrđena.</td>
 <td role="cell"><span class="mobile-label" aria-hidden="true">Propusnost i odraz</span>Model, T, R i boja za oba proizvoda nisu objavljeni.</td>
@@ -485,19 +481,26 @@
 <td role="cell"><span class="mobile-label" aria-hidden="true">Propusnost i odraz</span>T/R za artikal nisu objavljeni. Riječ je o toniranom float staklu, bez Stopsol reflektivnog premaza.</td>
 <td role="cell"><span class="mobile-label" aria-hidden="true">Ocjena i izvori</span>Može poslužiti za poređenje čitljivosti ekrana. Za završno ogledalo odraz će biti slabiji od reflektujućih opcija. <a href="https://www.europrofil.rs/rs/tonirana-stakla/9913-staklo-parsol-4mm-sivi">Euro-Profil Parsol</a> · <a href="https://www.europrofil.rs/rs/tonirana-stakla">Razlika premaza</a></td>
 </tr>
-<tr role="row" data-mail="odgovor" data-price="ne" id="konkav" tabindex="-1">
-<th scope="row" role="rowheader"><strong>Konkav Konveks</strong>, Dobanovci</th>
-<td role="cell"><span class="mobile-label" aria-hidden="true">Mejl / izvor ponude</span><span class="badge odgovor">Potvrđen prijem</span><br><a href="https://mail.google.com/mail/u/?authuser=mihajlo11zivkovic%40gmail.com#all/1a2742a32c67285a">Odgovor 14.12.</a></td>
-<td role="cell"><span class="mobile-label" aria-hidden="true">Cijena i nabavka</span><span class="price-label">Bez ponude</span><strong>Nema cijene.</strong> Potvrdili prijem i najavili odgovor kolege. <strong>011 268 60 61</strong>.</td>
-<td role="cell"><span class="mobile-label" aria-hidden="true">Propusnost i odraz</span>Proizvod i T/R još nisu navedeni.</td>
-<td role="cell"><span class="mobile-label" aria-hidden="true">Ocjena i izvori</span>Mogući dodatni upit ako treba drugi obrađivač. <a href="https://mail.google.com/mail/u/?authuser=mihajlo11zivkovic%40gmail.com#all/1a2742a32c67285a">Odgovor</a> · <a href="https://www.konkav-konveks.com/proizvodi/standardna-stakla">Katalog stakala</a></td>
-</tr>
 <tr role="row" data-mail="odgovor" data-price="ne" id="glas-promet" tabindex="-1">
 <th scope="row" role="rowheader"><strong>Glas Promet</strong>, Pančevo</th>
 <td role="cell"><span class="mobile-label" aria-hidden="true">Mejl / izvor ponude</span><span class="badge odgovor">Preusmjereno na maloprodaju</span><br><a href="https://mail.google.com/mail/u/?authuser=mihajlo11zivkovic%40gmail.com#all/1a274329b687515e">Odgovor 14.12.</a></td>
 <td role="cell"><span class="mobile-label" aria-hidden="true">Cijena i nabavka</span><span class="price-label">Bez ponude za jedan komad</span><strong>Nema cijene za jedan komad.</strong> Firma radi veleprodaju i uputila je na maloprodajnog kupca sa obradom, <strong>065 803 98 37</strong>. Ime kupca nije navedeno.</td>
 <td role="cell"><span class="mobile-label" aria-hidden="true">Propusnost i odraz</span>Optički podaci su zatraženi u drugom mejlu i još nisu stigli.</td>
 <td role="cell"><span class="mobile-label" aria-hidden="true">Ocjena i izvori</span>Konkretan broj za lokalni rezani komad. Pri razgovoru tražiti naziv stakla i oznaku s table. <a href="https://mail.google.com/mail/u/?authuser=mihajlo11zivkovic%40gmail.com#all/1a274329b687515e">Odgovor veleprodaje</a> · <a href="https://mail.google.com/mail/u/?authuser=mihajlo11zivkovic%40gmail.com#all/1a2743872d018e23">Dodatni upit za optiku</a></td>
+</tr>
+<tr role="row" data-mail="odgovor-ponuda" data-price="da" id="zoric" tabindex="-1">
+<th scope="row" role="rowheader"><span class="rank" aria-label="Prioritet 11">11</span> <strong>Staklo Zorić</strong>, standardni Pilkington MirroView, <strong>6 mm</strong></th>
+<td role="cell"><span class="mobile-label" aria-hidden="true">Mejl / izvor ponude</span><span class="badge skupo">Ponuda · previsoka cijena</span><br><a href="https://mail.google.com/mail/u/0/#all/1a27ea91ea1112cd">Odgovor 16.12.</a></td>
+<td role="cell"><span class="mobile-label" aria-hidden="true">Cijena i nabavka</span><span class="price-label">Gotov komad · cijena iz mejla</span><strong>9.939,60 RSD sa PDV-om</strong> za 500 × 700 mm, KP obrađene ivice, bez lijepljene crne folije. Rok 7–10 radnih dana; preuzimanje u magacinu Staklo Zorić. Proizvodnja u Staroj Pazovi, salon u Zemunu; tačan magacin za preuzimanje potvrditi.</td>
+<td role="cell"><span class="mobile-label" aria-hidden="true">Propusnost i odraz</span>Potvrđen standardni <strong>MirroView 6 mm: 25% T, 65/59% R</strong> prema postojećoj brošuri. Nije MirroView 50/50 (35% T, 53/48% R).</td>
+<td role="cell"><span class="mobile-label" aria-hidden="true">Ocjena i izvori</span><strong>Tehnički dobar, ali preskup za trenutni prototip.</strong> Cijena je oko 3,98× veća od Euro-Profilove ponude (razlika 7.439,60 RSD), bez troška crne folije. Dobavljač potvrđuje da se folija lijepi sa zadnje strane, oko otvora za ekran, i navodi da se prema iskustvu korisnika ugašen ekran ne razlikuje od ostatka površine. Optičku uniformnost i refleksiju ipak provjeriti na uzorku. <a href="https://mail.google.com/mail/u/0/#all/1a27ea91ea1112cd">Mejl sa cijenom i potvrdom varijante</a> · <a href="https://pilkington.com.tr/wp-content/uploads/2025/06/Pilkington_MirroView_Brochure.pdf#page=3">Pilkington tehnički list</a> · <a href="https://staklozoric.com/ogledala/">Zorić katalog</a></td>
+</tr>
+<tr role="row" data-mail="nedostupno" data-price="ne" id="konkav" tabindex="-1">
+<th scope="row" role="rowheader"><strong>Konkav Konveks</strong>, Guardian Dielectric Mirror 60/40 i Stopsol 4 mm</th>
+<td role="cell"><span class="mobile-label" aria-hidden="true">Mejl / izvor ponude</span><span class="badge nedostupno">Nema na stanju</span><br><a href="https://mail.google.com/mail/u/0/#all/1a27eac6e5659f18">Odgovor 16.12.</a></td>
+<td role="cell"><span class="mobile-label" aria-hidden="true">Cijena i nabavka</span><span class="price-label">Nedostupno · bez cijene</span><strong>Ni Guardian Dielectric Mirror 60/40 ni Stopsol 4 mm nisu na stanju.</strong> Stopsol naručuju na osnovu ugovorenih projekata; nema ponude za pojedinačni komad.</td>
+<td role="cell"><span class="mobile-label" aria-hidden="true">Propusnost i odraz</span>Guardian Dielectric Mirror: <strong>40% T / 60% R</strong> prema dobavljaču. Za Stopsol navodi približno 30% R prema brošuri, bez tačne propusnosti i modela.</td>
+<td role="cell"><span class="mobile-label" aria-hidden="true">Ocjena i izvori</span><strong>Isključeno iz aktivne nabavke.</strong> Guardian 60/40 je optički zanimljiv, ali nedostupan; dobavljač nije siguran da li se još proizvodi (nepotvrđeno). Ne čekati ovu opciju za prototip. <a href="https://mail.google.com/mail/u/0/#all/1a27eac6e5659f18">Odgovor dobavljača</a> · <a href="https://www.konkav-konveks.com/proizvodi/standardna-stakla">Katalog stakala</a></td>
 </tr>
               </tbody>
             </table>
@@ -517,9 +520,9 @@
         <section id="odluka" aria-labelledby="odluka-naslov">
           <h2 id="odluka-naslov">Kako izabrati završno ogledalo</h2>
           <ol>
-<li><strong>Zorić.</strong> Najvažnije je da potvrde da li je njihov komad <strong>MirroView 25/65</strong> ili <strong>50/50 35/53</strong> i da daju ukupnu cijenu sa PDV-om za jedan komad sa obrađenim ivicama, sa ili bez crne maske, uz rok i preuzimanje. Ako je prostor normalno osvijetljen i cijena odgovara, standardni MirroView je moj izbor. Za jače dnevno svjetlo prednost ima potvrđeni 50/50.</li>
-<li><strong>Tinis i Euro-Profil.</strong> Ako Tinis ima ostatak, prvo ga probaj. Ako je odraz previše slab ili se ugašen ekran vidi kao pravougaonik, idi na namjensko ogledalo. Ako sivi Stopsol prođe probu, <strong>2.500 RSD sa obradom</strong> kod Euro-Profila je najbolja postojeća budžetska opcija, uz potvrdu roka i uzorak iz njihove table.</li>
-<li><strong>Ako Zorić ne može isporučiti odgovarajući komad</strong>, Glasmik je prvi za isti proizvod, a V Prestige prvi za namjensku izvedbu od 4 mm. Traži mali uzorak istog stakla i istog premaza koji bi išao u narudžbu.</li>
+<li><strong>Euro-Profil i Tinis.</strong> Euro-Profil je najpovoljnija definisana kupovina: <strong>2.500 RSD sa obradom</strong>, uz novu potvrdu roka, PDV-a i optike. Ako Tinis potvrdi besplatan ostatak, prvo ga probaj prije plaćanja. Dostupnost ostatka nije potvrđena.</li>
+<li><strong>Pristupačnije namjenske alternative.</strong> Ako Stopsol ne prođe optičku probu, tražiti cijenu i uzorak od Glasmika za MirroView i V Prestige za TV ogledalo od 4 mm. Provjeriti Lukvel i sačekati odgovor SN Trade. Cijene i dostupnost još nisu potvrđene.</li>
+<li><strong>Zorić samo kao rezervna opcija.</strong> Standardni MirroView 6 mm (25% T) je potvrđen, ali <strong>9.939,60 RSD</strong> sa PDV-om bez crne folije je iznad prihvatljive cijene za prototip. Ne naručivati po ovoj ponudi. Konkav Konveks isključiti iz aktivne nabavke jer oba tražena stakla nemaju na stanju.</li>
 </ol>
 <p>Za direktno poređenje stavi stvarni Waveshare uz odrezak sa mat crnom maskom oko ekrana. Sa <strong>1–2 m</strong>, gledaj veliki bijeli tekst na crnoj pozadini, sitan tekst i ugašen ekran. Ponovi po danu, uveče i iz ugla. Uzorak prolazi ako je sat čitljiv u najjačem uobičajenom svjetlu, lice izgleda prirodno i ugašeni panel se stapa s ostatkom ogledala. <a href="Surface-plan-kupovine.md">Optička proba u planu Surface</a> · <a href="https://www.pilkington.com/-/media/pilkington/site-content/usa/window-manufacturers/technical-bulletins/ats-191---pilkington-mirroview-guidelines.pdf">Pilkington, pregled u odrazu i kroz staklo</a></p>
         </section>
