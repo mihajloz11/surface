@@ -4,15 +4,16 @@ Stanje 22.12.2026. Kurs: 1 € = 117,75 RSD = 1,95583 KM. **[P]** znači moja pr
 
 ## 1. Presuda
 
-**Vrijedi probati kao dodatni posao, ne kao zamjenu za platu.** Uz cijenu od 490 € i 4 komada mjesečno ostaje oko 420 € za tvoj rad, a to su najmanje 32 sata izrade plus poruke i dostava. Prodaja od 350 € po komadu nema smisla: poslije dostave, garancije i reklame ostaje oko 20 €.
+**Vrijedi probati kao dodatni posao, ne kao zamjenu za platu.** Uz MirroView staklo, cijenu od 550 € i 4 komada mjesečno ostaje oko 510 € za tvoj rad, a to su najmanje 32 sata izrade plus poruke i dostava. Na 350 € bi svaki komad bio u minusu oko 12 €, a na 490 € ostaje samo 117 €.
 
 | Odluka | Preporuka |
 |---|---|
 | Šta prodajemo | Ogledalo od punog drveta, po mjeri, sa diskretnim ekranom i sadržajem za konkretnog kupca. Ne "jeftiniji Android u ogledalu". |
 | Prvi kupac | Dom: useljenje, poklon, hodnik. Saloni su drugi i služe i kao izlog. |
-| Cijena | **490 €** standard, **od 690 €** po mjeri, **od 990 €** veliki ekran. Prvih 5 pilot kupaca: 390 €. |
+| Staklo za prodaju | Standardni MirroView. Stopsol je rezerva za jeftiniji model od 490 €, samo ako uporedna proba pokaže dovoljno dobar odraz. |
+| Cijena | **550 €** standard, **od 750 €** po mjeri, **od 1.090 €** veliki ekran. Najviše 5 pilot kupaca po 390 €, bez plaćene reklame. |
 | Reklama | Pravi snimci pravog ogledala. AI samo za uvod, scenu i varijante. |
-| Država | Prvo Srbija. BiH preko lokalnog partnera, jer uvoz diže cijenu na oko 1.120 do 1.230 KM. |
+| Država | Prvo Srbija. BiH preko lokalnog partnera, jer uvoz diže cijenu na oko 1.260 do 1.385 KM. |
 | Kad registrovati firmu | Kad najmanje 5 ljudi pristane na punu cijenu, a prije prve uplate. |
 | Kad stati | Ako poslije 60 dana i 300 € reklame nema 5 ozbiljnih kupaca. |
 
@@ -33,7 +34,7 @@ Tvoj utisak je dobrim dijelom tačan: domaća ponuda ogledala sa **ekranom** je 
 
 Dostavu stranih radnji u Srbiju i BiH nisam potvrdio. Pregled obuhvata ono što se nalazi pretragom, pa mali proizvođači koji rade samo preko Instagrama mogu nedostajati.
 
-**Najopasniji konkurent je Artalo sa 680 €.** Po specifikaciji nas dobija: 10″, dodir, YouTube, LED. Zato se ne takmičimo specifikacijom. Naše prednosti su:
+**Najopasniji konkurent je Artalo sa 680 €.** Od našeg standarda ga dijeli samo 130 €, zato se standard ne smije dalje poskupljivati. Po specifikaciji nas dobija: 10″, dodir, YouTube, LED. Zato se ne takmičimo specifikacijom. Naše prednosti su:
 
 1. Puno drvo i mjera po prostoru, umjesto kupatilskog izgleda.
 2. Ekran koji se ne vidi dok ne priđeš.
@@ -45,7 +46,7 @@ Dostavu stranih radnji u Srbiju i BiH nisam potvrdio. Pregled obuhvata ono što 
 | | Srbija | BiH |
 |---|---:|---:|
 | Plata | medijana [94.829 RSD](https://www.stat.gov.rs/sr-latn/oblasti/trziste-rada/zarade) (septembar) | prosjek [1.743 KM](https://www.biznisinfo.ba/prosjecna-plata-u-bih-u-oktobru-1-743-km/) (oktobar) |
-| Ogledalo od 490 € | 57.700 RSD, oko 61% medijalne plate | 958 KM, oko 55% prosječne plate |
+| Ogledalo od 550 € | 64.900 RSD, oko 68% medijalne plate | 1.076 KM, oko 62% prosječne plate |
 
 Ovo nije impulsivna kupovina. Realni kupci su domaćinstva sa dvije plate koja upravo opremaju stan, ljudi koji zajednički kupuju poklon i firme kojima je to dio enterijera.
 
@@ -68,7 +69,7 @@ Segment 2 ti je najlakši za prvi kontakt jer berbernicama već nudiš sajtove. 
 | Mjera | 50×70 | do oko 60×90 [P] | po dogovoru |
 | Ram | hrast, 2 nijanse | vrsta drveta, boja, profil | po projektu |
 | Sadržaj | sat, prognoza, kalendar, lična poruka | plus logo, QR ili poseban ekran | puni raspored |
-| Cijena | **490 €** (57.900 RSD) | **od 690 €** (81.500 RSD) | **od 990 €** (117.000 RSD) |
+| Cijena | **550 €** (64.900 RSD) | **od 750 €** (88.500 RSD) | **od 1.090 €** (128.500 RSD) |
 | Rok [P] | 3 sedmice | 4 do 5 sedmica | tek poslije 10 prodatih malih |
 
 **Ne obećavati:**
@@ -86,27 +87,41 @@ QR kod mora prvo proći probu: ekran od 345 nita kroz staklo od oko 25% propusno
 
 | € | Pilot | Standard | Po mjeri | Veliki |
 |---|---:|---:|---:|---:|
-| **Prodajna cijena** | **390** | **490** | **690** | **990** |
-| Materijal [P] | 200 | 200 | 260 | 420 |
+| **Prodajna cijena** | **390** | **550** | **750** | **1.090** |
+| Materijal, MirroView [P] | 234 | 234 | 310 | 470 |
 | Pakovanje i dostava [P] | 25 | 25 | 25 | 40 |
-| Rezerva za garanciju, 8% [P] | 31 | 39 | 55 | 79 |
-| Reklama po kupcu [P] | 75 | 75 | 75 | 75 |
-| **Ostaje** | **59** | **151** | **275** | **376** |
+| Rezerva za garanciju, 8% [P] | 31 | 44 | 60 | 87 |
+| Reklama po kupcu [P] | 0 | 75 | 75 | 75 |
+| **Ostaje** | **100** | **172** | **280** | **418** |
 | Sati izrade [P] | 8 | 8 | 11 | 15 |
 
-Materijal je 200 €, a ne 171 € iz [cijene.md](cijene.md), jer za prodaju računam bolje staklo (MirroView) umjesto Stopsola. Ponude Zorića i stolara mogu ovo pomjeriti za 30 do 50 € u oba smjera. Kod pilota reklama može biti nula ako su kupci poznanici, pa tada ostaje oko 134 €.
+**Staklo više nije procjena.** Staklo Zorić je 16.12. ponudio standardni MirroView 50×70, jedan komad sa KP obradom, za **9.939,60 RSD (oko 84 €) sa PDV-om**, bez crne folije, uz rok od 7 do 10 radnih dana. Najveća nepoznata stavka je i dalje stolar: 8.000 RSD je procjena, a na 12.000 RSD materijal raste na oko 274 €. Tada od 550 € ostaje oko 132 €. Zbog toga su i brojevi za "po mjeri" i "veliki" okvirni.
 
-Ranija preporuka od 350 do 450 € računala je samo materijal. Na 350 € ostaje oko 22 €, a jedno puklo staklo pojede zaradu od nekoliko komada.
+Piloti su poznanici i saloni do kojih dolaziš lično, pa im reklama nije uračunata. Uz plaćenu reklamu od 390 € ostalo bi samo 25 €.
 
-### Mjesečno, samo standard
+### MirroView ili Stopsol
+
+| | MirroView | Stopsol sivi 4 mm |
+|---|---:|---:|
+| Staklo 50×70 | 9.940 RSD | 2.500 RSD |
+| Materijal ukupno [P] | 234 € | 171 € |
+| Ostaje na 490 € | 117 € | 180 € |
+| Ostaje na 550 € | **172 €** | ne preporučujem tu cijenu |
+| Refleksija po tehničkom listu | 65/59% | 34/13% (AGC referenca, premaz ponuđenog stakla nije potvrđen) |
+
+Stopsol štedi 63 € po komadu, ali ima znatno slabiji odraz. **Preporuka: prodavati MirroView za 550 €.** Zorić navodi da se po iskustvu njihovih kupaca pozicija ugašenog ekrana ne vidi, što treba provjeriti na našem. Stopsol staviti pored njega u istu prostoriju. Ako ga ljudi prihvate kao pravo ogledalo, postaje "osnovni" model od 490 €, sa jasno navedenom razlikom.
+
+Ranija preporuka od 350 do 450 € računala je samo materijal. Sa MirroView staklom 350 € znači minus oko 12 €, a jedno puklo staklo košta još 84 €.
+
+### Mjesečno, samo standard od 550 €
 
 Fiksni trošak je oko **180 €** [P]: porez i doprinosi 125 do 150 €, fiskalna kasa oko 12 €, server, domen i sitno.
 
 | Komada mjesečno | Ostaje poslije fiksnog | Višak ako sebi platiš izradu (8 h × 10 €) |
 |---:|---:|---:|
-| 2 | 122 € | −38 € |
-| 4 | 424 € | 104 € |
-| 8 | 1.028 € | 388 € |
+| 2 | 164 € | 4 € |
+| 4 | 508 € | 188 € |
+| 8 | 1.196 € | 556 € |
 
 Fiksni trošak pokrivaju 2 komada mjesečno. Osam komada znači oko 64 sata izrade, plus poruke, ponude i dostava. To je gornja granica uz stalni posao.
 
@@ -116,9 +131,9 @@ Pretpostavka: 60% standard, 30% po mjeri, 10% veliki, 12 mjeseci fiksnog troška
 
 | Scenario | Komada | Promet | Ostaje prije rada i početnog ulaganja |
 |---|---:|---:|---:|
-| Loš | 10 | 6.000 € | oko −50 € |
-| **Realan** | **25** | **15.000 €** | **oko 3.100 €** |
-| Dobar | 50 | 30.000 € | oko 8.400 € |
+| Loš | 10 | 6.600 € | oko 130 € |
+| **Realan** | **25** | **16.600 €** | **oko 3.600 €** |
+| Dobar | 50 | 33.200 € | oko 9.300 € |
 
 To su scenariji za planiranje, ne prognoza. Bez velikog modela ili narudžbi po mjeri rezultat je slabiji.
 
@@ -128,26 +143,26 @@ To su scenariji za planiranje, ne prognoza. Bez velikog modela ili narudžbi po 
 
 Pravilo: prvo snimak i rezultat, zatim cijena sa svim što ulazi, na kraju opcije. Nikad ne počinjati riječima "ESP32" ili "7 inča", ali veličinu ekrana jasno napisati u ponudi.
 
-> **Surface 50×70, hrast: 57.900 RSD**
+> **Surface 50×70, hrast: 64.900 RSD**
 > Ručno rađen ram od punog drveta, ogledalo sa skrivenim ekranom od 7″, podešavanje za tvoj dom, lična poruka, pakovanje i dostava. Zakonska odgovornost za saobraznost 2 godine.
 
-- **Objavi "od 57.900 RSD" javno.** "Cijena u inbox" odbija ljude i puni inbox onima koji neće kupiti.
-- **Pokaži tri nivoa** (490, 690, 990). Srednji treba da izgleda kao prirodan izbor za onoga ko hoće svoju mjeru.
+- **Objavi "od 64.900 RSD" javno.** "Cijena u inbox" odbija ljude i puni inbox onima koji neće kupiti.
+- **Pokaži tri nivoa** (550, 750, 1.090). Srednji treba da izgleda kao prirodan izbor za onoga ko hoće svoju mjeru.
 - **Poredi se sa istom vrstom proizvoda.** "Pametna ogledala u regionu koštaju od 680 € naviše" je tačno. Uz to pošteno reci da ona imaju veći ekran na dodir, a tvoje ručni ram i sadržaj po želji.
-- **Ne spuštaj cijenu, skidaj stavke.** Ko ima 400 €, može dobiti jednostavniji ram, ne isti proizvod jeftinije.
+- **Ne spuštaj cijenu, skidaj stavke.** Ko ima manje, može dobiti jednostavniji ram ili Stopsol ako prođe probu, ne isti proizvod jeftinije.
 - **Pilot od 390 € veži za uslov:** najviše 5 komada, zauzvrat snimak kod kupca, iskren utisak i dozvola za objavu.
 
 ## 6. Custom narudžbe
 
 ### Formula
 
-**Cijena = 2 × materijal + 15 € × sati izrade**, zaokruženo naviše, nikad ispod 490 €.
+**Cijena = 2 × materijal + 15 € × sati izrade**, zaokruženo na pogodan iznos, nikad ispod 550 € sa MirroView staklom.
 
 | Primjer | Materijal | Sati | Cijena |
 |---|---:|---:|---:|
-| Standard | 200 € | 6 do 8 | 490 do 520 €, prodajemo za 490 € |
-| 60×90, orah, logo | 260 € | 11 | 685 €, prodajemo za 690 € |
-| 24″ | 420 € | 10 do 15 | 990 do 1.065 €, zato "od 990 €" |
+| Standard | 234 € | 6 do 8 | 558 do 588 €, prodajemo za 550 € |
+| 60×90, orah, logo | 310 € | 11 | 785 €, prodajemo za 790 € |
+| 24″ | 470 € | 10 do 15 | 1.090 do 1.165 €, zato "od 1.090 €" |
 
 ### Dodaci [P]
 
@@ -243,7 +258,7 @@ Ovo je priprema za razgovor sa knjigovođom, ne zamjena za njega.
 
 ### Srbija: preduzetnik paušalac
 
-- Granica je [6 miliona RSD prometa godišnje](https://www.platnilistic.rs/blog/pausalno-oporezivanje), oko 100 ogledala po 490 €. PDV prag je 8 miliona.
+- Granica je [6 miliona RSD prometa godišnje](https://www.platnilistic.rs/blog/pausalno-oporezivanje), oko 92 ogledala po 550 €. PDV prag je 8 miliona.
 - Uz stalni posao plaćaš [samo porez i PIO](https://epreduzetnik.rs/pausal-kalkulator/), jer zdravstvo i nezaposlenost idu preko plate. Najniža osnovica je 51.297 RSD, pa je PIO najmanje **12.311 RSD (oko 105 €) mjesečno**. Porez zavisi od šifre i opštine. Ukupno računam 125 do 150 € [P].
 - [Trgovina ne može u paušal](https://fakturko.io/blog/pausal-2026-limiti-uslovi-i-ko-ispada-iz-sistema), zato djelatnost mora biti proizvodnja. Šifru potvrditi sa knjigovođom prije prijave.
 - Prodaja fizičkim licima traži [fiskalnu kasu](https://trek.rs/clanak/da-li-pausalac-mora-da-ima-fiskalnu-kasu-2026). Softverska je oko [1.190 RSD + PDV mjesečno](https://tezgafiskal.com/teme/fiskalna-kasa-pausalci).
@@ -253,10 +268,10 @@ Ovo je priprema za razgovor sa knjigovođom, ne zamjena za njega.
 
 Glavna prepreka za slanje iz Srbije je carinski prag: [paket preko 300 KM plaća PDV 17%, a može i carinu](https://uvoz.ba/carina-na-pakete).
 
-| Ogledalo od 490 € (958 KM) | Kupac plaća |
+| Ogledalo od 550 € (1.076 KM) | Kupac plaća |
 |---|---:|
-| bez carine, samo PDV | oko 1.121 KM |
-| carina 10% i PDV | oko 1.233 KM |
+| bez carine, samo PDV | oko 1.259 KM |
+| carina 10% i PDV | oko 1.384 KM |
 
 Povlastica za robu srpskog porijekla po CEFTA nije sigurna, jer su ploča i staklo iz uvoza. Potvrditi kod špeditera ili UIO.
 
@@ -293,13 +308,13 @@ Da li se ovo priznaje kad je zaposlenje u Srbiji, nisam mogao potvrditi. Propise
 
 | Period | Posao | Uslov za dalje |
 |---|---|---|
-| **Januar do februar 2027** | Prototip do faze 5, ponude Zorića i stolara, snimati svaki korak | 7 dana rada bez intervencije; materijal ≤ 230 € |
+| **Januar do februar 2027** | Prototip do faze 5, ponuda stolara, proba MirroView i Stopsola, snimati svaki korak | 7 dana rada bez intervencije; materijal sa MirroView ≤ 250 € |
 | **Mart** | 12 videa, stranica sa javnom cijenom i listom čekanja, 20 ličnih videa salonima | 30 upita; 5 ljudi pristaje na cijenu i mjeru, bez uplate |
 | **April do maj** | Knjigovođa, registracija, kasa, dokumentacija; 5 pilota (2 doma, 2 salona, 1 apartman) | najviše 1 ozbiljan kvar; bar 3 kupca bi preporučila |
-| **Jun do avgust** | Popravke, alat za sklapanje, BiH partner, puna cijena | 5 prodaja po 490 € ili više, nepoznatim ljudima |
+| **Jun do avgust** | Popravke, alat za sklapanje, BiH partner, puna cijena | 5 prodaja po 550 € ili više, nepoznatim ljudima |
 | **Septembar do decembar** | Sezona poklona, reklama 150 do 300 € mjesečno, do 8 komada | odluka o 24″ modelu |
 
-**Stop pravilo:** ako 60 dana objava i 300 € plaćene reklame ne donesu 5 ljudi spremnih na 490 €, ne registruj firmu. Ogledalo ostaje odličan lični projekat i stavka za portfolio, a softver možeš ponuditi firmama koje već prave ogledala.
+**Stop pravilo:** ako 60 dana objava i 300 € plaćene reklame ne donesu 5 ljudi spremnih na 550 €, ne registruj firmu. Ogledalo ostaje odličan lični projekat i stavka za portfolio, a softver možeš ponuditi firmama koje već prave ogledala.
 
 ### Glavni rizici
 
@@ -314,9 +329,9 @@ Da li se ovo priznaje kad je zaposlenje u Srbiji, nisam mogao potvrditi. Propise
 
 ## 10. Prvih 7 dana
 
-1. Zorić: cijena MirroView 6 mm, 500×700, obrađene ivice, za 1, 5 i 10 komada.
+1. Zorić: cijena za 5 i 10 komada i sa crnom folijom, pismena potvrda debljine od 6 mm. Cijena jednog komada je poznata.
 2. Dva stolara: ponuda za isti ram iz `3D model/za-stolara/`, za 1, 5 i 10 komada.
 3. Naručiti ploču dok je ima i početi snimati od prvog paljenja.
 4. Otvoriti Instagram i TikTok nalog; prije toga provjeriti ime, jer Microsoft ima [registrovan žig "Surface"](https://trademarks.justia.com/856/52/surface-85652976.html) u SAD i prodaje uređaje pod tim imenom. **Za prodaju uzeti drugo ili prošireno ime i provjeriti žigove kod Zavoda za intelektualnu svojinu.**
 5. Pročitati ugovor o radu, dio o dopunskom radu i intelektualnoj svojini.
-6. Pitati 10 poznanika koji opremaju stan: "Da li bi ovo platio 57.900 RSD?" Zapisati tačan razlog svakog "ne".
+6. Pitati 10 poznanika koji opremaju stan: "Da li bi ovo platio 64.900 RSD?" Zapisati tačan razlog svakog "ne".
