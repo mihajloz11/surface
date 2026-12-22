@@ -10,7 +10,7 @@ Stanje 22.12.2026. Kurs: 1 € = 117,75 RSD = 1,95583 KM. **[P]** znači moja pr
 |---|---|
 | Šta prodajemo | Ogledalo od punog drveta, po mjeri, sa diskretnim ekranom i sadržajem za konkretnog kupca. Ne "jeftiniji Android u ogledalu". |
 | Prvi kupac | Dom: useljenje, poklon, hodnik. Saloni su drugi i služe i kao izlog. |
-| Staklo za prodaju | Standardni MirroView. Stopsol je rezerva za jeftiniji model od 490 €, samo ako uporedna proba pokaže dovoljno dobar odraz. |
+| Staklo za prodaju | Standardni MirroView. Stopsol je rezerva za jeftiniji model (sada prijedlog od 390 €), samo ako uporedna proba pokaže dovoljno dobar odraz. |
 | Cijena | **550 €** standard, **od 750 €** po mjeri, **od 1.090 €** veliki ekran. Najviše 5 pilot kupaca po 390 €, bez plaćene reklame. |
 | Reklama | Pravi snimci pravog ogledala. AI samo za uvod, scenu i varijante. |
 | Država | Prvo Srbija. BiH preko lokalnog partnera, jer uvoz diže cijenu na oko 1.260 do 1.385 KM. |
@@ -109,7 +109,9 @@ Piloti su poznanici i saloni do kojih dolaziš lično, pa im reklama nije uraču
 | Ostaje na 550 € | **172 €** | ne preporučujem tu cijenu |
 | Refleksija po tehničkom listu | 65/59% | 34/13% (AGC referenca, premaz ponuđenog stakla nije potvrđen) |
 
-Stopsol štedi 63 € po komadu, ali ima znatno slabiji odraz. **Preporuka: prodavati MirroView za 550 €.** Zorić navodi da se po iskustvu njihovih kupaca pozicija ugašenog ekrana ne vidi, što treba provjeriti na našem. Stopsol staviti pored njega u istu prostoriju. Ako ga ljudi prihvate kao pravo ogledalo, postaje "osnovni" model od 490 €, sa jasno navedenom razlikom.
+Stopsol štedi 63 € po komadu, ali ima znatno slabiji odraz. **Preporuka: prodavati MirroView za 550 €.** Zorić navodi da se po iskustvu njihovih kupaca pozicija ugašenog ekrana ne vidi, što treba provjeriti na našem. Stopsol staviti pored njega u istu prostoriju. Ako ga ljudi prihvate kao pravo ogledalo, postaje "osnovni" model, sa jasno navedenom razlikom.
+
+**Dopuna, jeftiniji model:** uz Stopsol i ram od jele koji praviš sam, materijal pada na oko 126 €. Prijedlog je "Osnovni" za **390 €**, umjesto Stopsol modela od 490 €, ako staklo prođe probu. Od njega ostaje oko 133 €, uz oko 11 sati rada. Standard ostaje 550 €. Računica, AliExpress i carina su u [jeftina-nabavka.md](jeftina-nabavka.md).
 
 Ranija preporuka od 350 do 450 € računala je samo materijal. Sa MirroView staklom 350 € znači minus oko 12 €, a jedno puklo staklo košta još 84 €.
 
