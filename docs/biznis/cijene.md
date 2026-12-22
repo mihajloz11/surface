@@ -10,9 +10,10 @@ Stanje 22.12.2026. (staklo ažurirano po ponudi Zorića od 16.12.). Kurs NBS 14.
 | Obično 50×70 sa masivnim drvenim ramom (ručni rad) | 10.000–30.000 | 85–255 |
 | Pametno ogledalo sa ekranom, kinesko fabričko, do vrata | ~35.000–45.000 | ~300–380 |
 | Pametno ogledalo sa ekranom, maloprodaja (US/EU) | 75.000–165.000 | 650–1.400 |
-| **Surface sa MirroView (za prodaju)** | **~27.600** | **~234** |
-| Surface sa Stopsolom (prototip) | ~20.100 | ~171 |
-| Surface, raspon | 17.600–32.300 | 150–274 |
+| **Surface sa MirroView (za prodaju)** | **~27.700** | **~235** |
+| Surface sa Stopsolom (prototip) | ~20.200 | ~172 |
+| Surface Osnovni: Stopsol, ram od jele koji praviš sam ([nabavka](jeftina-nabavka.md)) | ~14.800 | ~126 |
+| Surface, raspon | 14.800–32.300 | 126–274 |
 
 Materijal sa Stopsolom je **~10×**, a sa MirroView staklom **~14× skuplji od običnog ogledala**. U odnosu na kinesko fabričko, MirroView varijanta je jeftinija za oko 20–40%. To je trošak materijala, ne prodajna cijena. Najveće stavke MirroView varijante su **staklo (~36%)** i **stolar (~29%, i dalje procjena)**.
 
@@ -68,9 +69,9 @@ Prosjek: **u radnji ~700–1.500 $ (650–1.400 €)**. Direktno iz Kine ~300–
 
 | Varijanta | RSD | € |
 |---|---:|---:|
-| Najjeftinije (Stopsol, stolar 6.000) | 17.619 | 150 |
-| Prototip (Stopsol, stolar 8.000) | 20.119 | 171 |
-| **Za prodaju (MirroView, stolar 8.000)** | **27.559** | **234** |
+| Najjeftinije sa stolarom (Stopsol, stolar 6.000) | 17.619 | 150 |
+| Prototip (Stopsol, stolar 8.000) | 20.219 | 172 |
+| **Za prodaju (MirroView, stolar 8.000)** | **27.659** | **235** |
 | Premium (MirroView, stolar 12.000) | 32.259 | 274 |
 | Već potrošeno (radar + DHT11) | 799 | 7 |
 

@@ -7,3 +7,5 @@ Prototip i dalje ide prvi. Prodaja kreće tek kad ogledalo prođe fazu 5 iz [pla
 Bilješke koje već postoje: [istrazivanje/potencijal.md](../istrazivanje/potencijal.md).
 
 Cijene i trošak izrade: [cijene.md](cijene.md).
+
+Najjeftinija nabavka, AliExpress i carina: [jeftina-nabavka.md](jeftina-nabavka.md).
