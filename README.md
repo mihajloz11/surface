@@ -18,7 +18,7 @@ docs/
   odluke/         ADR zapisi: šta smo odlučili i zašto
   softver/        arhitektura, moduli, config/MQTT format, plan faza
   istrazivanje/   postojeći projekti i proizvodi, potencijal
-  biznis/         prazno namjerno, radi se na kraju
+  biznis/         biznis plan, cijene i trošak izrade
 firmware/            BSP napomene i plan ESP-IDF + LVGL
 platform-linux/      Raspberry Pi verzija (opcija B), kasnije
 config/              zajednička JSON šema i profili (važi za C i B)
