@@ -1,5 +1,7 @@
 # Surface — detaljni plan prvog prototipa
 
+> **Zastarjelo od 23.12.2026.** Važi [Surface-plan.md](Surface-plan.md): Raspberry Pi 3, monitor i sivi Stopsol.
+
 **Odluka od 13.12.2026.** Prvo ogledalo je 50 × 70 cm. Koristi Waveshare ESP32-S3-LCD-7 bez dodira (SKU 30406), postojeći HMMD i DHT11, te uzorak sivog Stopsola 4 mm prije narudžbe stakla po mjeri. Plan je za suh unutrašnji prostor.
 
 [Kratki spisak za kupovinu (PDF)](Surface-kupovina.pdf) · [Redoslijed sastavljanja (PDF)](Surface-plan-kupovine.pdf) · [Inventar](Surface-inventar.md) · [Poređenja i izvori](Surface-istrazivanje.md)
