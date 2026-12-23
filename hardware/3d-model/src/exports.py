@@ -14,10 +14,11 @@ ROOT = Path(__file__).resolve().parent.parent
 PRINTED = [
     (P.nosac_ekrana, 1), (P.stezaljka_ekrana, 2), (P.drzac_stakla, 8), (P.nosac_radara, 1),
     (P.nosac_dht11, 1), (P.okvir_otvora, 1), (P.poklopac_otvora, 1), (P.uvodnica_usb, 1),
-    (P.odstojnik_zid, 2), (P.kopca_kabla, 6), (P.podmetac_stakla, 2),
+    (P.odstojnik_zid, 2), (P.kopca_kabla, 3), (P.podmetac_stakla, 2), (P.ugaonik_kutije, 4),
 ]
-WOOD = [W.letva_gornja, W.letva_donja, W.letva_lijeva, W.letva_desna, W.poledjina,
-        W.letvica_ogledalo, W.letvica_zid]
+WOOD = [W.lice_gornje, W.lice_donje, W.lice_lijevo, W.lice_desno,
+        W.kutija_gornja, W.kutija_donja, W.kutija_lijeva, W.kutija_desna,
+        W.poledjina, W.letvica_ogledalo, W.letvica_zid]
 BOUGHT = [C.staklo, C.ekran, C.radar, C.dht11]
 
 if __name__ == "__main__":
@@ -30,4 +31,4 @@ if __name__ == "__main__":
         model.export(fn, ROOT / f"STEP/drvo/{fn.__name__}.step")
     for fn in BOUGHT:
         model.export(fn, ROOT / f"STEP/kupljeno/{fn.__name__}.step")
-    model.export(W.poledjina_2d, ROOT / "za-stolara/DXF/poledjina_562x762.dxf")
+    model.export(W.poledjina_2d, ROOT / "za-stolara/DXF/poledjina_576x776.dxf")

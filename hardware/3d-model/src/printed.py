@@ -84,6 +84,9 @@ def stezaljka_ekrana():
     bar += _box(2 * CR_BOSS_X - 16.0, 2.4, 5.0, z=CL_T)
     for sx in (-1, 1):
         bar -= _cyl(M3_CLEAR / 2, CL_T + 2, sx * CR_BOSS_X, 0, -1)
+        # prorezi za vezicu: kablovi senzora i USB-C se vežu za stezaljku (rasterećenje)
+        for sy in (-1, 1):
+            bar -= _box(4.0, 2.0, CL_T + 2, sx * 45.0, sy * 4.6, -1)
     return _mat(bar, "stezaljka_ekrana")
 
 
@@ -112,29 +115,35 @@ def drzac_stakla():
 
 
 # ---------------------------------------------------------------------------
-# 4. Nosač radara HMMD: cijev koja ulazi u džep 26×26 u gornjoj letvi.
-#    Ploča radara leži u sjedištu na vrhu (ka drvu), J2 igle gore,
-#    žice izlaze kroz prorez na dnu ka kanalu. Poleđina ga drži uz drvo.
+# 4. Nosač radara HMMD: okrugla cijev Ø34 u rupi Ø35 (kroz kutiju + 15 mm u lice).
+#    Ploča radara leži na stepeniku RADAR_AIR (6,2 mm) ispod vrha, pa je ispred
+#    antene vazduh pa 5 mm drveta (Waveshare Radome Design Guide). Vrh cijevi se
+#    naslanja na dno rupe u licu. Žice izlaze kroz prorez na dnu ka kanalu.
+#    Štampa: kraj sa prorezom dole, ploča se ubacuje odozgo.
 # ---------------------------------------------------------------------------
-RH_OUT = RADAR_POCKET - 2 * FIT_WOOD
-RH_LEN = RADAR_POCKET_DEPTH
+RH_D = RADAR_HOLE_D - 2 * FIT_WOOD          # 34
+RH_LEN = RADAR_POCKET_DEPTH                  # 55
 RH_SEAT = RADAR_T + 0.2
+RH_SEAT_Z = RH_LEN - RADAR_AIR - RH_SEAT     # dno sjedišta ploče
+RH_BOARD = RADAR_W + 2 * FIT_SLIDE           # 20,5
 
 
 @model
 def nosac_radara():
-    t = _box(RH_OUT, RH_OUT, RH_LEN)
-    t -= _box(RADAR_W + 2 * FIT_SLIDE, RADAR_H + 2 * FIT_SLIDE, RH_SEAT + 0.01, z=RH_LEN - RH_SEAT)
+    t = _cyl(RH_D / 2, RH_LEN)
+    # uvodna kosina na kraju koji prvi ulazi u rupu
+    t = t.chamfer(LEAD_IN, None, t.edges().group_by(bd.Axis.Z)[-1])
+    # prolaz za ploču odozgo + vazduh ispred antene
+    t -= _box(RH_BOARD, RH_BOARD, RH_LEN - RH_SEAT_Z + 0.01, z=RH_SEAT_Z)
+    # kroz cijev ispod ploče (komponente, igle, žice)
     t -= _box(RADAR_W - 2.0, RADAR_H - 2.0, RH_LEN + 2, z=-1)
-    # prorez za žice ka kanalu (strana -Y, kraj uz poleđinu)
-    t -= _box(GROOVE_W, (RH_OUT - RADAR_H + 2.0) / 2 + 1, GROOVE_D + 2,
-              0, -(RH_OUT / 2), -1)
     # ureži za J2 konektor/dupont iza ploče (strana +Y)
-    t -= _box(15.0, 4.0, RH_LEN - RH_SEAT + 0.5, 0, RADAR_H / 2 - 2.5 + 0.5, -0.01)
-    # uvodna kosina na kraju koji prvi ulazi u džep
-    top = t.edges().filter_by(bd.GeomType.LINE).group_by(bd.Axis.Z)[-1]
-    outer = [e for e in top if max(abs(e.center().X), abs(e.center().Y)) > RH_OUT / 2 - 0.01]
-    t = t.chamfer(LEAD_IN, None, outer)
+    t -= _box(15.0, 4.5, RH_SEAT_Z + 0.5, 0, RADAR_H / 2 - 2.25, -0.01)
+    # prorez za žice ka kanalu u kutiji (strana -Y, kraj uz poleđinu)
+    t -= _box(GROOVE_W, RH_D / 2, GROOVE_D + 2, 0, -RH_D / 4 - 1, -1)
+    # 2 ispupčenja 0,5 mm iznad ploče: ploča uskoči i ne pada ka drvetu
+    for sx in (-1, 1):
+        t += _box(0.5, 8.0, 0.8, sx * (RH_BOARD / 2 - 0.25), 0, RH_SEAT_Z + RH_SEAT)
     return _mat(t, "nosac_radara")
 
 
@@ -195,7 +204,7 @@ def poklopac_otvora():
     for x, y in HR_BOLTS:
         c -= _cyl(M3_CLEAR / 2, HATCH_T + 2, x, y, -1)
     # ventilacioni prorezi iznad ploče
-    for i in range(-4, 5):
+    for i in range(-6, 7):
         c -= bd.Pos(i * 14.0, 0, -1) * bd.extrude(
             bd.SlotCenterToCenter(40.0, 5.0, rotation=90).face(), HATCH_T + 2)
     # vidljiva strana (gore pri štampi = ka zidu, spolja na poleđini): oborene ivice
@@ -248,6 +257,26 @@ def kopca_kabla():
 
 
 # ---------------------------------------------------------------------------
+# 12. Ugaonik kutije (4 kom): L iznutra u svaki ugao kutije, iza stakla.
+#     Drži gering kutije pod 90° dok se ljepilo suši i kasnije nosi težinu.
+#     2 vijka 3,5 × 16 po kraku u kutiju. Štampa: ravno, kraci na podlozi.
+# ---------------------------------------------------------------------------
+@model
+def ugaonik_kutije():
+    leg_a = _box(CB_LEG, CB_T, CB_H, CB_LEG / 2, CB_T / 2)
+    leg_b = _box(CB_T, CB_LEG, CB_H, CB_T / 2, CB_LEG / 2)
+    gusset = bd.extrude(bd.Polygon((CB_T, CB_T), (CB_T + 18, CB_T), (CB_T, CB_T + 18), align=None).face(), CB_H)
+    u = leg_a + leg_b + gusset
+    for d in (35.0, 60.0):
+        # rupe kroz krak, upuštene sa unutrašnje strane
+        u -= bd.Pos(d, CB_T / 2, CB_H / 2) * bd.Rot(90, 0, 0) * bd.Cylinder(WOOD_SCREW_D / 2 + 0.2, CB_T + 2)
+        u -= bd.Pos(d, CB_T - 0.95, CB_H / 2) * bd.Rot(90, 0, 0) * bd.Cone(3.6, 1.95, 1.9)
+        u -= bd.Pos(CB_T / 2, d, CB_H / 2) * bd.Rot(0, 90, 0) * bd.Cylinder(WOOD_SCREW_D / 2 + 0.2, CB_T + 2)
+        u -= bd.Pos(CB_T - 0.95, d, CB_H / 2) * bd.Rot(0, -90, 0) * bd.Cone(3.6, 1.95, 1.9)
+    return _mat(u, "ugaonik_kutije")
+
+
+# ---------------------------------------------------------------------------
 # 11. Podmetač stakla (2 kom): staklo stoji na njima u donjem falcu.
 # ---------------------------------------------------------------------------
 @model
@@ -268,3 +297,4 @@ if __name__ == "__main__":
     odstojnik_zid()
     kopca_kabla()
     podmetac_stakla()
+    ugaonik_kutije()

@@ -12,12 +12,14 @@ Z_LCD_FRONT = Z_CRADLE_FRONT - CR_LEDGE
 Z_BOSS_TOP = Z_CRADLE_FRONT - CR_BOSS_H
 FLIP = bd.Rot(180, 0, 0)
 
-GLASS_CLIP_X = (-180.0, 180.0)        # gornja i donja letva
-GLASS_CLIP_Y = (-220.0, 220.0)        # lijeva i desna letva
+GLASS_CLIP_X = (-150.0, 150.0)        # gornja i donja kutija
+GLASS_CLIP_Y = (-200.0, 200.0)        # lijeva i desna kutija
 SETTING_BLOCK_X = (-150.0, 150.0)
 BUMPER_X = (-220.0, 220.0)
-CABLE_CLIP_LEFT_Y = (-250.0, -50.0, 150.0)
-CABLE_CLIP_BOTTOM_X = (-140.0, -220.0)
+CABLE_CLIP_GLASS_Y = (-230.0, -80.0, 70.0)   # DHT11 kabl pravo gore po staklu do ekrana
+Z_CORNER = Z_BACK + 4.0                       # ugaonici od -56 do -28 (iza stakla)
+CORNERS = [((INNER_W / 2, INNER_H / 2), 180), ((-INNER_W / 2, INNER_H / 2), -90),
+           ((-INNER_W / 2, -INNER_H / 2), 0), ((INNER_W / 2, -INNER_H / 2), 90)]
 
 
 def on_plane(shape, origin, x_dir, z_dir, label):
@@ -41,8 +43,15 @@ def glass_clips(clip):
 @model
 def sklop():
     # --- ram i staklo
-    frame = bd.Compound(children=[W.letva_gornja().shape, W.letva_donja().shape,
-                                  W.letva_lijeva().shape, W.letva_desna().shape], label="ram")
+    lice = [W.lice_gornje().shape, W.lice_donje().shape, W.lice_lijevo().shape, W.lice_desno().shape]
+    kutija = [W.kutija_gornja().shape, W.kutija_donja().shape, W.kutija_lijeva().shape, W.kutija_desna().shape]
+    cb = P.ugaonik_kutije().shape
+    corners = []
+    for i, ((x, y), rot) in enumerate(CORNERS):
+        c = bd.Pos(x, y, Z_CORNER) * bd.Rot(0, 0, rot) * cb
+        c.label = f"ugaonik_kutije_{i + 1}"
+        corners.append(c)
+    frame = bd.Compound(children=[*lice, *kutija, *corners], label="ram")
     glass = C.staklo().shape
     blocks = [on_plane(P.podmetac_stakla().shape, (x, -INNER_H / 2, (Z_GLASS_FRONT + Z_GLASS_BACK) / 2),
                        (1, 0, 0), (0, 1, 0), f"podmetac_stakla_{i + 1}")
@@ -64,19 +73,17 @@ def sklop():
     screen_grp = bd.Compound(children=[cradle, screen, *bars], label="ekran_sklop")
 
     # --- senzori
-    rh = bd.Pos(RADAR_X, W.WOOD_MID, Z_BACK) * P.nosac_radara().shape
+    rh = bd.Pos(RADAR_X, BOX_MID_Y, Z_BACK) * P.nosac_radara().shape
     rh.label = "nosac_radara"
-    rb = bd.Pos(RADAR_X, W.WOOD_MID, Z_BACK + P.RH_LEN - P.RH_SEAT + RADAR_T) * C.radar().shape
+    rb = bd.Pos(RADAR_X, BOX_MID_Y, Z_BACK + P.RH_SEAT_Z + RADAR_T + 0.1) * C.radar().shape
     rb.label = "radar_hmmd"
-    zc = -29.0
+    zc = W.DHT_Z
     dh = on_plane(P.nosac_dht11().shape, (DHT_X, -INNER_H / 2 + P.DH_T, zc), (1, 0, 0), (0, -1, 0),
                   "nosac_dht11")
     dm = on_plane(C.dht11().shape, (DHT_X + 7.0, -INNER_H / 2 + 1.0, zc), (1, 0, 0), (0, -1, 0), "dht11")
     kc = P.kopca_kabla().shape
-    cable_clips = [on_plane(kc, (-INNER_W / 2, y, -35.0), (0, 0, 1), (1, 0, 0), f"kopca_kabla_lijevo_{i + 1}")
-                   for i, y in enumerate(CABLE_CLIP_LEFT_Y)]
-    cable_clips += [on_plane(kc, (x, -INNER_H / 2, -35.0), (0, 0, 1), (0, 1, 0), f"kopca_kabla_dole_{i + 1}")
-                    for i, x in enumerate(CABLE_CLIP_BOTTOM_X)]
+    cable_clips = [on_plane(kc, (DHT_X, y, Z_GLASS_BACK), (1, 0, 0), (0, 0, -1), f"kopca_kabla_{i + 1}")
+                   for i, y in enumerate(CABLE_CLIP_GLASS_Y)]
     sensors = bd.Compound(children=[rh, rb, dh, dm, *cable_clips], label="senzori_i_kablovi")
 
     # --- poleđina
@@ -93,7 +100,7 @@ def sklop():
     bump = P.odstojnik_zid().shape
     bumpers = []
     for i, x in enumerate(BUMPER_X):
-        b = bd.Pos(x, -W.WOOD_MID, Z_BACK - BACK_T) * FLIP * bump
+        b = bd.Pos(x, -BOX_MID_Y, Z_BACK - BACK_T) * FLIP * bump
         b.label = f"odstojnik_zid_{i + 1}"
         bumpers.append(b)
     hang = bd.Compound(children=[W.letvica_ogledalo().shape, W.letvica_zid().shape, *bumpers],
