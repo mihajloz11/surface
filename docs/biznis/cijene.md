@@ -1,6 +1,6 @@
 # Surface: koliko košta ogledalo 50×70
 
-Stanje 16.12.2026. Kurs NBS 14.12.: **1 € = 117,75 RSD**, **1 $ = 109,16 RSD**. Cijene sa PDV-om osim gdje piše drugačije.
+Stanje 22.12.2026. (staklo ažurirano po ponudi Zorića od 16.12.). Kurs NBS 14.12.: **1 € = 117,75 RSD**, **1 $ = 109,16 RSD**. Cijene sa PDV-om osim gdje piše drugačije.
 
 ## Zaključak
 
@@ -10,10 +10,12 @@ Stanje 16.12.2026. Kurs NBS 14.12.: **1 € = 117,75 RSD**, **1 $ = 109,16 RSD**
 | Obično 50×70 sa masivnim drvenim ramom (ručni rad) | 10.000–30.000 | 85–255 |
 | Pametno ogledalo sa ekranom, kinesko fabričko, do vrata | ~35.000–45.000 | ~300–380 |
 | Pametno ogledalo sa ekranom, maloprodaja (US/EU) | 75.000–165.000 | 650–1.400 |
-| **Surface, naša izrada (realno)** | **~20.000** | **~170** |
-| Surface, raspon | 17.600–29.300 | 150–250 |
+| **Surface sa MirroView (za prodaju)** | **~27.700** | **~235** |
+| Surface sa Stopsolom (prototip) | ~20.200 | ~172 |
+| Surface Osnovni: Stopsol, ram od jele koji praviš sam ([nabavka](jeftina-nabavka.md)) | ~14.800 | ~126 |
+| Surface, raspon | 14.800–32.300 | 126–274 |
 
-Surface izlazi **~10× skuplje od običnog ogledala**, **~2× jeftinije od kineskog fabričkog** i **4–8× jeftinije od maloprodajnog**. Najveća stavka i najveća nepoznanica je **stolar (hrastov ram), 35–40% cijene**. Elektronika je samo ~30%.
+Materijal sa Stopsolom je **~10×**, a sa MirroView staklom **~14× skuplji od običnog ogledala**. U odnosu na kinesko fabričko, MirroView varijanta je jeftinija za oko 20–40%. To je trošak materijala, ne prodajna cijena. Najveće stavke MirroView varijante su **staklo (~36%)** i **stolar (~29%, i dalje procjena)**.
 
 Poređenje nije 1:1: gotova pametna ogledala imaju 10–32″ touch ekran i Android, Surface ima 7″ bez toucha. Zato Surface ne prodavati kao "jeftiniji Hilo", nego kao custom ogledalo u masivnom drvetu sa diskretnim ekranom.
 
@@ -58,7 +60,7 @@ Prosjek: **u radnji ~700–1.500 $ (650–1.400 €)**. Direktno iz Kine ~300–
 | Adapter USB-C 5 V / 3 A (Malina314) | 790 | treba kupiti |
 | USB-C produžni ugaoni (Malina314) | 490 | treba kupiti |
 | Staklo 500×700: sivi Stopsol 4 mm, KP ivice (Euro-Profil, ponuda) | 2.500 | ponuda iz mejla |
-| ↳ ili Pilkington MirroView 6 mm (Zorić) | ~5.000–7.000 | **procjena**, čeka ponudu |
+| ↳ ili standardni Pilkington MirroView (Zorić), KP ivice, bez crne folije | **9.940** | **ponuda 16.12.**: 9.939,60 sa PDV-om, 1 kom, 7–10 radnih dana, preuzimanje u magacinu; 6 mm je iz našeg upita |
 | Hrastov ram 45×45, spoj 45°, falc, džep za radar, rupe, lak (stolar) | **6.000–12.000** | **procjena**, treba ponuda |
 | HDF 4 mm 562×762, izrezan | 600–900 | procjena |
 | PETG crni ~300 g za 11 dijelova (Gembird 1 kg [2.149 RSD](https://www.eponuda.com/racunari-stampanje-dodatna-oprema-za-stampace-cene/gembird-3dp-petg1-75-01-bk-petg-filament-za-3d-stampac-1-75mm-kotur-1kg-black-cena-488573)) | 650 | procjena težine |
@@ -67,9 +69,10 @@ Prosjek: **u radnji ~700–1.500 $ (650–1.400 €)**. Direktno iz Kine ~300–
 
 | Varijanta | RSD | € |
 |---|---:|---:|
-| Najjeftinije (Stopsol, stolar 6.000) | 17.619 | 150 |
-| **Realno (Stopsol, stolar 8.000)** | **20.119** | **171** |
-| Premium (MirroView, stolar 12.000) | 29.319 | 249 |
+| Najjeftinije sa stolarom (Stopsol, stolar 6.000) | 17.619 | 150 |
+| Prototip (Stopsol, stolar 8.000) | 20.219 | 172 |
+| **Za prodaju (MirroView, stolar 8.000)** | **27.659** | **235** |
+| Premium (MirroView, stolar 12.000) | 32.259 | 274 |
 | Već potrošeno (radar + DHT11) | 799 | 7 |
 
 Ne ulazi: rad i struja štampača (ako štampa servis: +3.000–5.000 RSD), tvoje vrijeme, električar za utičnicu iza ogledala.
@@ -77,5 +80,5 @@ Ne ulazi: rad i struja štampača (ako štampa servis: +3.000–5.000 RSD), tvoj
 ## Šta uraditi da se brojevi zaključaju
 
 1. **Ponuda stolara** za ram iz `3D model/za-stolara/` (najveća stavka, sad samo procjena).
-2. **Zorić**: cijena MirroView 6 mm za 500×700 sa obradom.
-3. Kad su ta dva broja poznata, ovaj fajl postaje osnova za prodajnu cijenu (materijal ~170 € → prodajna min. 2–2,5× ≈ 350–450 €, i dalje ispod kineskog maloprodajnog).
+2. **Zorić**: jedan komad je poznat (9.939,60 RSD). Tražiti cijenu za 5 i 10 komada i potvrdu debljine.
+3. Prodajna cijena je razrađena u [biznis planu](biznis-plan.md). Raniji prijedlog od 350–450 € ne pokriva dostavu, garanciju, reklamu i rad.
