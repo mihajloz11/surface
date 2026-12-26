@@ -13,5 +13,5 @@ LED trake imaju aluminijumski profil i difuzor, dužine približno 650 mm po str
 Ponovni izvoz iz direktorijuma `3D model`:
 
 ```bash
-/Applications/Blender.app/Contents/MacOS/Blender -b -P v2/build_orrery_models.py -- GLB/surface_sklop.glb v2
+/Applications/Blender.app/Contents/MacOS/Blender -b -P v2/build_dingo_models.py -- GLB/surface_sklop.glb v2
 ```

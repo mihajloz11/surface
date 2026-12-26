@@ -1,5 +1,5 @@
 """Build the original and proposed Surface review models (Blender, metric units).
-Run: Blender -b -P build_orrery_models.py -- <existing GLB> <output directory>.
+Run: Blender -b -P build_dingo_models.py -- <existing GLB> <output directory>.
 The V2 is a packaging concept: the used monitor enclosure is an estimated envelope.
 """
 import bpy, math, sys, pathlib
